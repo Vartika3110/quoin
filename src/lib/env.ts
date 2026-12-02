@@ -193,10 +193,18 @@ const schema = z.object({
    * writes the tag; pasting markup here produces an escaped tag inside a
    * tag and a verification that silently never passes.
    *
-   * Optional, and unset today: quoin.co.in is not verified with Google at
-   * all, which is why there is no Search Console data about it. Setting
-   * this is one half of fixing that and the owner's dashboard is the
-   * other — nothing in this repository can issue a token.
+   * Optional, and unset — because it is no longer needed. `quoin.co.in`
+   * was claimed on 2 December 2026 as a **Domain property**, verified by
+   * a `google-site-verification` TXT record at the DNS root alongside
+   * Zoho's, which covers the apex, `www` and every subdomain at once and
+   * depends on no deploy. The sitemap was submitted the same day and
+   * reports 523 discovered URLs.
+   *
+   * This stays because the HTML-tag method is the fallback the DNS one
+   * cannot cover: claiming a single URL-prefix property (a staging host,
+   * say) where there is no access to the registrar. Setting it adds the
+   * tag; leaving it unset changes nothing. Nothing in this repository can
+   * issue a token either way.
    */
   GOOGLE_SITE_VERIFICATION: z.string().optional(),
 
