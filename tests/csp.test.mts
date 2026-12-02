@@ -64,6 +64,29 @@ describe("contentSecurityPolicy", () => {
     assert.match(directive("report-uri"), /\/api\/v1\/csp-report/);
   });
 
+  it("lets Tag Manager load and GA4 beacon home", () => {
+    /* The policy is enforced, so a host missing here does not degrade
+       analytics — it silently blocks it while the deploy looks healthy.
+       Named hosts rather than a wildcard on purpose: a tag manager is
+       the last thing that should be able to pull script from anywhere
+       Google later decides to put it. */
+    assert.match(directive("script-src"), /https:\/\/www\.googletagmanager\.com/);
+    assert.match(directive("connect-src"), /https:\/\/www\.google-analytics\.com/);
+    assert.match(directive("connect-src"), /https:\/\/\*\.analytics\.google\.com/);
+    /* GA4 posts to /g/collect on the tag-manager host under some
+       container configurations, so it needs connect as well as script. */
+    assert.match(directive("connect-src"), /https:\/\/www\.googletagmanager\.com/);
+  });
+
+  it("does not open frame-src to Tag Manager", () => {
+    /* The conventional GTM snippet carries a <noscript> iframe.
+       `TagManager` omits it rather than widen a *frame* permission on
+       pages that take card details, for a visitor who has JavaScript
+       off and so could not have checked out anyway. If that iframe is
+       ever added back, this test is the argument it has to beat. */
+    assert.doesNotMatch(directive("frame-src"), /googletagmanager/);
+  });
+
   it("leaves Cloudflare Stream allowed for the first clip", () => {
     assert.match(directive("media-src"), /cloudflarestream\.com/);
     assert.match(directive("connect-src"), /cloudflarestream\.com/);

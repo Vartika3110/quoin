@@ -208,6 +208,36 @@ const schema = z.object({
    */
   GOOGLE_SITE_VERIFICATION: z.string().optional(),
 
+  /**
+   * The Google Tag Manager container, e.g. `GTM-ABC1234`.
+   *
+   * `src/lib/analytics.ts` has always pushed `{ event, ...props }` onto
+   * `window.dataLayer` and sent it nowhere, which is Tag Manager's own
+   * queue format — so this is the provider that module was written
+   * against, and wiring it needed no change at any of its call sites.
+   *
+   * Not `NEXT_PUBLIC_`, although the id ends up in the HTML and is in no
+   * way secret. The layout is a server component, so it can read this
+   * module directly and hand the id to the tag; adding a second,
+   * client-side copy of the same value would only create two places for
+   * it to disagree.
+   *
+   * **Unset means no tag, no cookies and no third-party request** — not
+   * a broken page. That is the state every deployment is in until
+   * somebody sets this, and it is the right default: the moment it is
+   * set the site begins sending customer behaviour to Google, which is a
+   * decision with a privacy notice attached (see `/privacy`), not a
+   * configuration detail.
+   *
+   * The shape is checked because a wrong one fails silently. A GA4
+   * measurement id (`G-XXXXXXX`) pasted here looks close enough to be
+   * plausible and loads a container that does not exist.
+   */
+  GTM_CONTAINER_ID: z
+    .string()
+    .regex(/^GTM-[A-Z0-9]{4,10}$/, "must look like GTM-ABC1234")
+    .optional(),
+
   STORAGE_PROVIDER: z.string().optional(),
   SUPABASE_URL: z.string().optional(),
   /**

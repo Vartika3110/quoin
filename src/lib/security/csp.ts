@@ -72,6 +72,36 @@ const RAZORPAY_ANY = "https://*.razorpay.com";
 const CF_STREAM = "https://*.cloudflarestream.com";
 
 /**
+ * Google Tag Manager, and whatever GA4 the container loads behind it.
+ *
+ * Named rather than wildcarded, unlike Razorpay: these two hosts are
+ * stable and documented, and a tag manager is precisely the kind of
+ * thing that should not be able to pull script from anywhere Google
+ * later decides to put it. The container itself can still load other
+ * vendors' tags — that is what a tag manager is for — and those will be
+ * blocked by this policy until their host is added here on purpose,
+ * which is the control worth keeping.
+ *
+ * `GTM_LOADER` is the script host. `GTM_COLLECT` are the endpoints GA4
+ * beacons to: `google-analytics.com` for the classic collect path,
+ * `analytics.google.com` for the regional one, and `googletagmanager.com`
+ * again because GA4 sends to `/g/collect` there under some
+ * configurations. All three are `connect-src` only — none of them may
+ * execute script.
+ *
+ * No `frame-src` entry, deliberately. The conventional GTM snippet
+ * carries a `<noscript>` iframe; `TagManager` omits it rather than open
+ * a frame permission on pages that take card details, for a visitor who
+ * has JavaScript off and therefore could not have checked out anyway.
+ *
+ * `img-src` already allows `https:` wholesale, so the measurement pixel
+ * needs nothing added.
+ */
+const GTM_LOADER = "https://www.googletagmanager.com";
+const GTM_COLLECT =
+  "https://www.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com";
+
+/**
  * The policy, as a single string.
  *
  * `'unsafe-inline'` on `style-src` is not negotiable away here: React
@@ -86,11 +116,11 @@ const CF_STREAM = "https://*.cloudflarestream.com";
 export function contentSecurityPolicy(): string {
   return [
     "default-src 'self'",
-    `script-src 'self' 'unsafe-inline' 'unsafe-eval' ${RAZORPAY_SCRIPT} ${RAZORPAY_ANY}`,
+    `script-src 'self' 'unsafe-inline' 'unsafe-eval' ${RAZORPAY_SCRIPT} ${RAZORPAY_ANY} ${GTM_LOADER}`,
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob: https:",
     "font-src 'self' data:",
-    `connect-src 'self' ${RAZORPAY_ANY} ${CF_STREAM}`,
+    `connect-src 'self' ${RAZORPAY_ANY} ${CF_STREAM} ${GTM_COLLECT}`,
     `frame-src 'self' ${RAZORPAY_ANY} ${CF_STREAM}`,
     `media-src 'self' blob: ${CF_STREAM}`,
     "worker-src 'self' blob:",

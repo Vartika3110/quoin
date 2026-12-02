@@ -2,6 +2,7 @@ import Script from "next/script";
 import type { Metadata, Viewport } from "next";
 import { Fraunces, IBM_Plex_Sans } from "next/font/google";
 import { AppProviders } from "@/components/providers/AppProviders";
+import { TagManager } from "@/components/analytics/TagManager";
 import { getSession } from "@/lib/auth/session";
 import { env, siteOrigin } from "@/lib/env";
 import { SITE_NAME, SITE_OG_IMAGE } from "@/lib/seo/meta";
@@ -245,6 +246,10 @@ export default async function RootLayout({
       </head>
       <body className="min-h-full flex flex-col antialiased">
         <AppProviders isSignedIn={isSignedIn}>{children}</AppProviders>
+        {/* Below the content, and `afterInteractive`: measuring the page
+            must never be in front of painting it. Renders nothing at all
+            when no container is configured — see `TagManager`. */}
+        <TagManager containerId={env.GTM_CONTAINER_ID} />
       </body>
     </html>
   );

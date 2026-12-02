@@ -1,6 +1,17 @@
 import type { Metadata } from "next";
 import { Clause, LegalPage } from "../legal-ui";
 import { COMPANY, POLICY } from "@/lib/company";
+import { env } from "@/lib/env";
+
+/**
+ * Whether this deployment actually measures anything.
+ *
+ * The privacy policy is the one page that must not describe a system
+ * other than the one running. With no container configured there is no
+ * tag, no cookie and no request to Google, and claiming otherwise would
+ * be a false disclosure in the direction people notice least.
+ */
+const MEASUREMENT_ON = Boolean(env.GTM_CONTAINER_ID);
 
 export const metadata: Metadata = {
   title: "Privacy policy — Quoin",
@@ -66,6 +77,37 @@ export default function PrivacyPage() {
         </p>
       </Clause>
 
+      {/* Written only when a container is actually configured.
+          `GTM_CONTAINER_ID` unset means no tag, no cookie and no request
+          to Google — and a policy that described measurement which is
+          not happening would be as wrong as one that stayed silent about
+          measurement that is. The clause and the recipient sentence
+          above it switch on the same value, so the two cannot disagree. */}
+      {MEASUREMENT_ON ? (
+        <Clause heading="Cookies and measurement">
+          <p>
+            We use Google Analytics, through Google Tag Manager, to count
+            how the site is used &mdash; which pages are opened, which
+            products are viewed, and how far an order gets between the cart
+            and a completed payment. It sets cookies in your browser to
+            recognise a return visit.
+          </p>
+          <p>
+            What is sent is deliberately narrow. Quoin&rsquo;s own events
+            carry references, slugs, counts and amounts: never your name,
+            your phone number, your email, your address, or anything you
+            typed into a form. We do not send Google a customer identity and
+            we have not enabled its advertising features, which is what
+            keeps the sentence above &mdash; that we do not share your data
+            for advertising &mdash; true.
+          </p>
+          <p>
+            Your browser&rsquo;s own controls block these cookies if you
+            prefer, and the site works normally without them.
+          </p>
+        </Clause>
+      ) : null}
+
       <Clause heading="Who else sees it">
         {/* This named "our SMS provider" until it was audited, and there
             is no SMS provider — MSG91 was removed and a sign-in code now
@@ -79,8 +121,12 @@ export default function PrivacyPage() {
         <p>
           Our payment gateway, for the amount and the reference of a
           transaction. Meta, when a one-time sign-in code is sent to your
-          number over WhatsApp. Our hosting, database and storage providers,
-          who hold the data on our behalf. Nobody else.
+          number over WhatsApp.{" "}
+          {MEASUREMENT_ON
+            ? "Google, which receives the measurement described below. "
+            : null}
+          Our hosting, database and storage providers, who hold the data on
+          our behalf. Nobody else.
         </p>
       </Clause>
 
