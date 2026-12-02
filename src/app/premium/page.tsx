@@ -10,6 +10,7 @@ import { PREMIUM_FLOOR_RUPEES, floorPrice } from "@/lib/browse-params";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/premium" },
   title: "Architectural Selects — Quoin",
   description:
     "The upper end of the catalogue: sanitaryware, fittings and appliances at ₹5,000 and above.",

@@ -9,6 +9,7 @@ import { getTrending } from "@/lib/data/trending";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/trending" },
   title: "Trending — Quoin",
   description:
     "The interior and exterior products moving fastest on Quoin right now, ranked from real orders and saves over the last 30 days.",
@@ -49,6 +50,7 @@ export default async function TrendingPage() {
     <AppShell>
       <div className="pt-4 lg:pt-6">
         <SectionHead
+          level={1}
           title={basis === "measured" ? "Trending now" : "New in interiors & exteriors"}
           subtitle={
             basis === "measured"

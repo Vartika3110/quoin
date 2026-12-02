@@ -31,6 +31,7 @@ import { addDays, CONSULT_HORIZON_DAYS, istDay } from "@/lib/types/consult";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/consult" },
   title: "Talk to an expert — Quoin",
   description:
     "Book a 15–20 minute video consultation with a Quoin expert from ₹99 — repairs, product selection or interiors — or ask for a free call back.",

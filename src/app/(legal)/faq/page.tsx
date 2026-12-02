@@ -4,6 +4,7 @@ import { SectionHead } from "@/components/ui/Section";
 import { FAQ, SUPPORT_CATEGORIES } from "@/lib/support/faq";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/faq" },
   title: "Frequently asked questions — Quoin",
   description:
     "How ordering, delivery, payment, returns and expert services work at Quoin.",

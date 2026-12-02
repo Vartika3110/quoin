@@ -12,6 +12,7 @@ import { CONSULT_TOPIC_INFO, formatFee } from "@/lib/types/consult";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/experts" },
   title: "Experts — Quoin",
   description:
     "Specialist work: architecture, interior design, bespoke joinery, fine finishes and measured surveys — and the tradespeople who do it.",
@@ -56,6 +57,7 @@ export default async function ExpertsPage() {
     <AppShell>
       <div className="pt-4 lg:pt-6">
         <SectionHead
+          level={1}
           title="Experts"
           subtitle="The work that needs judgement and craft rather than a spanner — design, bespoke joinery, fine finishes and measured survey."
           href="/services"

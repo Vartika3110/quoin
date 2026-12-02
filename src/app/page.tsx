@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { AppShell } from "@/components/storefront/AppShell";
 import { JsonLd } from "@/components/analytics/JsonLd";
 import { organizationSchema, webSiteSchema } from "@/lib/seo";
@@ -38,6 +39,25 @@ import { formatPrice } from "@/lib/types/catalog";
  * cache` with a short `cacheLife` rather than a build-time prerender.
  */
 export const dynamic = "force-dynamic";
+
+/**
+ * The home page's own metadata, which is only a canonical.
+ *
+ * Title, description and the link-preview card all come from the root
+ * layout and are already right for this page — it is the page they
+ * describe. The canonical cannot: `alternates` is inherited like every
+ * other metadata field, so a `canonical` set on the layout would claim
+ * that all 523 URLs in the sitemap are this one.
+ *
+ * It matters here more than on a product page, because the home page is
+ * the URL that gets linked with a query string attached — a campaign
+ * tag, a WhatsApp click id, the `?ref=` somebody pastes. Every one of
+ * those is a separate URL to a crawler until this line tells it
+ * otherwise.
+ */
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 /**
  * Departments that get a rail of their own, in page order.

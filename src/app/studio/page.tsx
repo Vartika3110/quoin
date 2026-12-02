@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_OG_IMAGE } from "@/lib/seo/meta";
 import Link from "next/link";
 import { StudioShell } from "@/components/storefront/studio/StudioShell";
 import { StudioChrome } from "@/components/storefront/studio/StudioChrome";
@@ -20,6 +21,17 @@ export const metadata: Metadata = {
     description: "Rooms people have actually built, and the materials behind them.",
     url: "/studio",
     type: "website",
+    /* The site card. Naming it is not optional on a page that
+       declares its own `openGraph`: that object replaces the root
+       layout's rather than merging into it, so without this line
+       `/studio` shared with no picture at all.
+
+       Quoin's own photograph, not a room from the feed. The per-idea
+       and per-space pages deliberately show their own picture or none
+       (see `studio/idea/[slug]`), and that reasoning — a share card is
+       where a borrowed picture does the most damage — is about an
+       individual room, not about the section's front door. */
+    images: [SITE_OG_IMAGE],
   },
 };
 

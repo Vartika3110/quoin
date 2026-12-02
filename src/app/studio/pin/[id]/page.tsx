@@ -37,6 +37,17 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       description: pin.description,
       url: `/studio/pin/${pin.slug}`,
       type: "article",
+      /* The room's own photograph, exactly as `studio/idea/[slug]` does
+         it and for the reason written there: own picture or none, never
+         a generic fallback, because a share card is where a borrowed
+         picture does the most damage. This page is the same `IdeaView`
+         under a different URL and was simply missing the clause — so a
+         pinned room shared to WhatsApp arrived as a title and no
+         picture, which on a page that *is* a photograph is the whole
+         content of it. */
+      ...(pin.imageUrl
+        ? { images: [{ url: pin.imageUrl, width: pin.width, height: pin.height }] }
+        : {}),
     },
   };
 }

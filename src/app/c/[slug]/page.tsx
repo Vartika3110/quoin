@@ -10,6 +10,8 @@ import {
   listProducts,
 } from "@/lib/data/catalog";
 import { readBrowseParams, toProductQuery } from "@/lib/browse-request";
+import { absolute } from "@/lib/seo";
+import { SITE_NAME, SITE_OG_IMAGE } from "@/lib/seo/meta";
 
 export const dynamic = "force-dynamic";
 
@@ -42,9 +44,25 @@ export async function generateMetadata({ params }: Ctx): Promise<Metadata> {
       description,
       url: `/c/${slug}`,
       type: "website",
-      siteName: "Quoin",
+      siteName: SITE_NAME,
+      locale: "en_IN",
+      /* The department's own tile photograph where there is one, and the
+         site card otherwise. Naming it is not optional: a page that
+         declares `openGraph` replaces the layout's object rather than
+         merging into it, so this block without `images` shared with no
+         picture at all — which is what every `/c/*` link did. */
+      images: [
+        category.photo
+          ? { url: absolute(category.photo), alt: category.title }
+          : SITE_OG_IMAGE,
+      ],
     },
-    twitter: { card: "summary", title, description },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [category.photo ? absolute(category.photo) : SITE_OG_IMAGE.url],
+    },
   };
 }
 

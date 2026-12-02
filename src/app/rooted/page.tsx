@@ -10,6 +10,7 @@ import { listRootedBrands, listRootedProducts } from "@/lib/data/indian-brands";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/rooted" },
   title: "Rooted — Indian brands on Quoin",
   description:
     "Indian manufacturers, and Quoin's own lines. Brands founded and headquartered in India, across materials, fittings, finishes and hardware.",
@@ -66,6 +67,7 @@ export default async function RootedPage() {
     <AppShell>
       <div className="pt-4 lg:pt-6">
         <SectionHead
+          level={1}
           title="Rooted"
           subtitle="Indian manufacturers, and Quoin's own lines — across materials, fittings, finishes and hardware."
         />
@@ -89,7 +91,7 @@ export default async function RootedPage() {
                   title={house.length === 1 ? `${house[0].name} — Quoin's own` : "Quoin's own lines"}
                   subtitle="Made for Quoin and sold only here. Ours, so judge it on the product rather than on the badge."
                   size="sm"
-                  level={3}
+                  level={2}
                 />
                 <div className="rail gap-3 px-5 scroll-pl-5 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0 lg:scroll-pl-0 xl:grid-cols-5">
                   {houseProducts.map((product) => (
@@ -105,7 +107,7 @@ export default async function RootedPage() {
                 title="Indian brands we stock"
                 subtitle="Deepest first. The number is live, sellable lines."
                 size="sm"
-                level={3}
+                level={2}
               />
               <div className="grid grid-cols-2 gap-3 px-5 sm:grid-cols-3 lg:grid-cols-4 lg:px-0">
                 {brands.map((brand) => (
@@ -139,7 +141,7 @@ export default async function RootedPage() {
                   href="/products"
                   linkLabel="All products"
                   size="sm"
-                  level={3}
+                  level={2}
                 />
                 <div className="grid grid-cols-2 gap-3 px-5 sm:grid-cols-3 lg:grid-cols-4 lg:px-0 xl:grid-cols-5">
                   {indianProducts.map((product) => (

@@ -9,6 +9,7 @@ import { listDecorativeLighting } from "@/lib/data/lighting";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/lighting" },
   title: "Lighting — Quoin",
   description:
     "Decorative interior lighting: chandeliers and jhoomar, pendant and hanging lights, lamps, wall lights and cove lighting.",
@@ -43,6 +44,7 @@ export default async function LightingPage() {
     <AppShell>
       <div className="pt-4 lg:pt-6">
         <SectionHead
+          level={1}
           title="Lighting"
           subtitle="Chandeliers and jhoomar, hanging lights, lamps and wall lights — the fittings that decide how a room feels after dark."
           href="/c/electricals-lighting"
@@ -66,7 +68,7 @@ export default async function LightingPage() {
             <div className="space-y-10">
               {groups.map((group) => (
                 <section key={group.title}>
-                  <SectionHead title={group.title} size="sm" level={3} />
+                  <SectionHead title={group.title} size="sm" level={2} />
                   {/* A rail on a phone and a grid above it, the same shape
                       every other departmental shelf on this site uses. */}
                   <div className="rail gap-3 px-5 scroll-pl-5 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0 lg:scroll-pl-0 xl:grid-cols-5">

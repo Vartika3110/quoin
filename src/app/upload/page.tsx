@@ -4,6 +4,7 @@ import { ParchaWorkbench } from "@/components/storefront/parcha/ParchaWorkbench"
 import { CheckCircle, Layers, Rupee } from "@/components/icons";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/upload" },
   title: "Upload a parcha — Quoin",
   description:
     "Turn a handwritten materials list into a priced order, matched line by line against the Quoin catalogue.",

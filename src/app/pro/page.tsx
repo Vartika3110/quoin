@@ -21,6 +21,7 @@ import { db } from "@/lib/db";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/pro" },
   title: "Quoin Pro — Quoin",
   description:
     "Trade pricing, priority dispatch and a dedicated project manager for people who buy for a living.",

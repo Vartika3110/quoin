@@ -10,6 +10,7 @@ import { RecordView } from "@/components/storefront/product/RecordView";
 import { RoomPreview } from "@/components/storefront/product/RoomPreview";
 import { JsonLd } from "@/components/analytics/JsonLd";
 import { absolute, breadcrumbSchema, productSchema } from "@/lib/seo";
+import { SITE_NAME, SITE_OG_IMAGE, productMetaDescription } from "@/lib/seo/meta";
 import { getProductStock } from "@/lib/data/product-stock";
 import { canVisualise, defaultPlacement } from "@/lib/ai/eligibility";
 import { ProductStickyBar } from "@/components/storefront/product/ProductStickyBar";
@@ -27,6 +28,7 @@ import {
 } from "@/components/icons";
 import {
   getCategories,
+  getCategoryTitle,
   getProductBySlug,
   getProductRows,
 } from "@/lib/data/catalog";
@@ -118,7 +120,11 @@ export async function generateMetadata({
   if (!product) return { title: "Not found — Quoin" };
 
   const title = `${product.title} — Quoin`;
-  const description = `${product.title}${product.brand ? ` by ${product.brand}` : ""} on Quoin.`;
+  /* The department, by primary key — see `getCategoryTitle`, which exists
+     because `getCategories` counts and photographs every department and
+     this needs one name. */
+  const categoryTitle = await getCategoryTitle(product.categoryId);
+  const description = productMetaDescription({ product, categoryTitle });
   const path = `/p/${product.slug}`;
 
   /* A photograph only, and only a real one. A generated illustration is
@@ -126,8 +132,16 @@ export async function generateMetadata({
      site; a social card has no room for that caption, so sharing one as
      if it were the product would strip the one thing that keeps it
      honest. Those links fall back to the site-wide card instead. */
-  const image =
+  const photo =
     product.photo && !product.photoIsIllustration ? absolute(product.photo) : undefined;
+
+  /* The fallback has to be named here rather than inherited. Declaring
+     `openGraph` on a page replaces the layout's object outright — it is
+     not merged field by field — so without this line an unphotographed
+     product would share with no picture at all, which is the state the
+     whole site was in. */
+  const image = photo ?? SITE_OG_IMAGE.url;
+  const imageAlt = photo ? product.title : SITE_OG_IMAGE.alt;
 
   return {
     title,
@@ -141,15 +155,25 @@ export async function generateMetadata({
       title,
       description,
       url: path,
+      /* `website`, although this is a product page.
+         Next's `OpenGraph` type admits only the og types it has helper
+         fields for — article, book, profile, the music and video ones —
+         and `product` is not among them, so `type: "product"` does not
+         compile. It is not worth casting around: the thing a shopping
+         surface actually reads here is the `Product` JSON-LD further
+         down this page, which carries the price, the SKU, availability
+         and `valueAddedTaxIncluded`. `og:type` only decides how a chat
+         app titles the card. */
       type: "website",
-      siteName: "Quoin",
-      ...(image ? { images: [{ url: image, alt: product.title }] } : {}),
+      siteName: SITE_NAME,
+      locale: "en_IN",
+      images: [{ url: image, alt: imageAlt }],
     },
     twitter: {
-      card: image ? "summary_large_image" : "summary",
+      card: "summary_large_image",
       title,
       description,
-      ...(image ? { images: [image] } : {}),
+      images: [image],
     },
   };
 }

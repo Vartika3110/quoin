@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { getSession } from "@/lib/auth/session";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/projects" },
   title: "Project Hub — Quoin",
   description:
     "Budget, materials, tasks and deliveries for one site, in one place.",

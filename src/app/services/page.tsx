@@ -7,6 +7,7 @@ import { RosterSearch } from "@/components/storefront/services/RosterSearch";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/services" },
   title: "Services — Quoin",
   description:
     "Architects, designers, contractors and fitters — quoted against a real scope and booked to a slot.",
@@ -34,6 +35,23 @@ export default async function ServicesPage() {
 
   return (
     <AppShell phoneSearch={false}>
+      {/* Read, not drawn — the same arrangement the home page uses, and
+          for the same reason.
+
+          This page deliberately opens with the breadcrumb rather than a
+          heading (see the note below), which left it with no `h1` at
+          all: nothing in the document said what the page is, to a
+          screen reader summarising it or to a crawler deciding what it
+          is about. Both were reading the footer's "Company" as the first
+          heading on a page about Quoin's tradespeople.
+
+          `sr-only` rather than a visible heading, because the heading
+          was taken out on purpose and putting it back would be undoing
+          that decision to fix a different problem. */}
+      <h1 className="sr-only">
+        Expert services — architects, designers, contractors and fitters
+      </h1>
+
       {/* No `pt` on a phone. `PageSections` already pads its own top, so
           this was two paddings stacked — 41px of empty ground between the
           header and the breadcrumb, which read as a gap where something

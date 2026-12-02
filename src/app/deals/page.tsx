@@ -10,6 +10,7 @@ import { readBrowseParams, toProductQuery } from "@/lib/browse-request";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/deals" },
   title: "Deals — Quoin",
   description: "Everything currently priced below its manufacturer list price.",
 };

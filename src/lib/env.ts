@@ -185,6 +185,21 @@ const schema = z.object({
   VERCEL_PROJECT_PRODUCTION_URL: z.string().optional(),
   VERCEL_URL: z.string().optional(),
 
+  /**
+   * The Search Console HTML-tag token, if the property is claimed that way.
+   *
+   * Just the token — the long opaque string out of the `content`
+   * attribute Google shows, not the whole `<meta>` tag. `src/app/layout.tsx`
+   * writes the tag; pasting markup here produces an escaped tag inside a
+   * tag and a verification that silently never passes.
+   *
+   * Optional, and unset today: quoin.co.in is not verified with Google at
+   * all, which is why there is no Search Console data about it. Setting
+   * this is one half of fixing that and the owner's dashboard is the
+   * other — nothing in this repository can issue a token.
+   */
+  GOOGLE_SITE_VERIFICATION: z.string().optional(),
+
   STORAGE_PROVIDER: z.string().optional(),
   SUPABASE_URL: z.string().optional(),
   /**

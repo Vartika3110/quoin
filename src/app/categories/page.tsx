@@ -6,6 +6,7 @@ import { getCategories } from "@/lib/data/catalog";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/categories" },
   title: "Products — Quoin",
   description:
     "Every department Quoin sells from — structure, finishes, fittings, electricals and services.",

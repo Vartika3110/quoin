@@ -3,7 +3,8 @@ import type { Metadata, Viewport } from "next";
 import { Fraunces, IBM_Plex_Sans } from "next/font/google";
 import { AppProviders } from "@/components/providers/AppProviders";
 import { getSession } from "@/lib/auth/session";
-import { siteOrigin } from "@/lib/env";
+import { env, siteOrigin } from "@/lib/env";
+import { SITE_NAME, SITE_OG_IMAGE } from "@/lib/seo/meta";
 import "./globals.css";
 
 /**
@@ -68,15 +69,83 @@ const fraunces = Fraunces({
   display: "swap",
 });
 
+/** Said in three places below, so it is written once. */
+const SITE_TITLE = "Quoin — Materials, Interiors & Expert Services";
+const SITE_DESCRIPTION =
+  "Construction materials, premium interiors and verified expert services, delivered to your project.";
+
 export const metadata: Metadata = {
   /* Open Graph images and canonical links are written as paths on the
      pages that set them; this is what turns those into absolute URLs.
      Without it Next falls back to localhost, and a shared link previews a
      picture only the author's machine can load. */
   metadataBase: siteOrigin(),
-  title: "Quoin — Materials, Interiors & Expert Services",
-  description:
-    "Construction materials, premium interiors and verified expert services, delivered to your project.",
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+
+  /**
+   * The link-preview card every page inherits.
+   *
+   * There was none — not here and not on the home page, so a quoin.co.in
+   * link pasted into WhatsApp arrived as grey underlined text. That is
+   * the channel this business runs on: the order notifications go out
+   * over WhatsApp (`src/lib/whatsapp/`), and a customer forwarding a
+   * product to the person paying for the job is the most common way a
+   * Quoin link ever gets shared.
+   *
+   * Defined on the layout, so it covers every page that has not thought
+   * about the question. Metadata is shallow-merged per field, which is
+   * the part worth knowing: a page that declares its *own* `openGraph`
+   * replaces this object outright rather than adding to it, so every
+   * such page has to name its own `images` — `/p/*` and `/c/*` do.
+   *
+   * No `canonical` here, deliberately. `alternates` is inherited the
+   * same way, and a canonical set on the layout would tell a crawler
+   * that all 523 URLs on this site are the home page.
+   */
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: "/",
+    /* en_IN, not en_US. The prices are in rupees and the delivery area
+       is three neighbourhoods of Delhi. */
+    locale: "en_IN",
+    images: [SITE_OG_IMAGE],
+  },
+  twitter: {
+    /* The wide card, because there is a 1200x630 image to put in it.
+       `summary` would crop it to a square thumbnail. */
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [SITE_OG_IMAGE.url],
+  },
+
+  /**
+   * Search Console verification, when the owner has a token.
+   *
+   * The token is not in this repository and should not be: it is issued
+   * by a Google account the code has no part in, and committing one
+   * would tie the repository to whichever dashboard happened to be open
+   * that day. `GOOGLE_SITE_VERIFICATION` is read from the environment
+   * and this is the whole of the wiring, so claiming the property is a
+   * variable set in Vercel and a redeploy rather than a code change.
+   *
+   * Unset — which is the state today — emits nothing at all. Next omits
+   * the tag rather than writing an empty one, and an empty
+   * `google-site-verification` fails verification rather than skipping
+   * it.
+   *
+   * The DNS TXT route works just as well and needs no deploy; this
+   * exists because the HTML-tag method is the one Search Console offers
+   * first, and the answer to "can we do that?" should be yes.
+   */
+  verification: env.GOOGLE_SITE_VERIFICATION
+    ? { google: env.GOOGLE_SITE_VERIFICATION }
+    : undefined,
+
   manifest: "/manifest.webmanifest",
   /* iOS ignores the manifest entirely: installed appearance, the home
      screen icon and the status bar all come from these instead. */

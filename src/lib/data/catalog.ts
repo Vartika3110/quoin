@@ -13,6 +13,7 @@ import { env } from "@/lib/env";
 import { MONEY_MOVED_STATUSES } from "@/lib/orders/status-groups";
 import { CATEGORY_PHOTOS } from "@/lib/category-photos";
 import { PLAIN_BACKGROUND_PHOTOS } from "@/lib/plain-background-photos";
+import { NON_BRANDS } from "@/lib/seo/meta";
 import {
   classifyProductType,
   productTypeTerms,
@@ -540,6 +541,30 @@ export async function listRailProducts(
     out.set(slug, list);
   }
   return out;
+}
+
+/**
+ * One department's display name, by id.
+ *
+ * `getCategories` answers the same question, but it counts sellable
+ * products per department and fetches a stand-in photograph for any
+ * department without commissioned art — work worth doing once for a
+ * directory and absurd for a single name. `generateMetadata` on the
+ * product page needs exactly the name, so it gets a primary-key lookup
+ * of one column.
+ *
+ * Null for a product filed under nothing, which the meta description
+ * handles by simply not naming a department.
+ */
+export async function getCategoryTitle(
+  categoryId: string | null | undefined,
+): Promise<string | null> {
+  if (!categoryId) return null;
+  const row = await db.category.findUnique({
+    where: { id: categoryId },
+    select: { name: true },
+  });
+  return row?.name ?? null;
 }
 
 /** Null rather than throwing — the route turns a miss into a 404. */
@@ -1167,19 +1192,14 @@ export async function listBrands(): Promise<
 /**
  * Names the catalogue carries but no manufacturer answers for.
  *
- * The source export always writes something in the brand column, so
- * unbranded rows arrive as `Generic`, `Local` or `India`.
- *
- * `homerun` is kept on the list although no product carries it any more —
- * `scripts/rebrand-scraped.ts` moved that stock onto the house brand and
- * onto the manufacturers that actually made it. The entry stays because a
- * re-run of the original import would put the merchant's name back, and a
- * competitor's name on the partner shelf is not a thing to rediscover in
- * production. A denylist rather than an allowlist: a real brand arriving
- * with the next import should appear without a code change, and the long
- * tail of one-off oddities never ranks high enough to show.
+ * Imported rather than restated — `src/lib/seo/meta.ts` owns the list and
+ * carries the reasoning, because a name that is not a brand on the
+ * partner shelf is not a brand in a page's meta description either, and
+ * two copies of a denylist drift. A denylist rather than an allowlist: a
+ * real brand arriving with the next import should appear without a code
+ * change, and the long tail of one-off oddities never ranks high enough
+ * to show.
  */
-const NON_BRANDS = new Set(["generic", "local", "india", "homerun"]);
 
 /** Case- and punctuation-insensitive, so `Dr Fixit` and `Dr. Fixit` collide. */
 function brandKey(name: string): string {
