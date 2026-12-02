@@ -24,6 +24,7 @@
     "docs:readiness": "tsx scripts/count-readiness.ts",
     "images:generate": "tsx scripts/generate-product-images.ts",
     "images:og": "tsx scripts/build-og-image.ts",
+    "gtm:container": "tsx scripts/build-gtm-container.ts",
     "db:import-brand": "tsx prisma/import-brand-catalogue.ts",
     "admin:grant": "tsx scripts/grant-staff.ts",
     "images:pair": "tsx scripts/pair-images-by-code.ts",
