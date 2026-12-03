@@ -34,10 +34,12 @@
  *
  * ## The one thing to get right on import
  *
- * Every event tag references the Google Tag by **name**, and the name
- * it expects is `GA4 base`. If the tag you made in step 4 is called
- * something else, rename it before importing — one rename, against
- * fixing fifteen references afterwards.
+ * Every event tag reads the measurement id from a single constant
+ * variable, `GA4 Measurement ID`. Pass the id to this script and it is
+ * baked in; otherwise set that one variable in Tag Manager after
+ * importing, before publishing. Nothing references the Google Tag by
+ * name any more — an earlier version did, and Tag Manager refused the
+ * whole file for it.
  */
 
 import { execFileSync } from "node:child_process";
@@ -129,8 +131,53 @@ const snake = (s: string): string =>
 /* ------------------------------------------------------------------ */
 
 const CONFIG_TAG_NAME = "GA4 base";
-const ACCOUNT_ID = "0";
-const CONTAINER_ID = "0";
+const MEASUREMENT_VARIABLE = "GA4 Measurement ID";
+
+/**
+ * The measurement id, from the command line when it is known.
+ *
+ *     npm run gtm:container -- G-ABC1234567
+ *
+ * Without one the container still imports; the constant above carries a
+ * placeholder and you set it once in Tag Manager afterwards. The shape
+ * is checked either way, because `GTM-…` pasted here instead of `G-…`
+ * is the same mix-up the environment variable already guards against,
+ * and it would produce fifteen tags quietly reporting to nothing.
+ */
+const MEASUREMENT_ID = (() => {
+  const arg = process.argv[2];
+  if (!arg) return "G-XXXXXXXXXX";
+  if (!/^G-[A-Z0-9]{6,12}$/.test(arg)) {
+    throw new Error(
+      `"${arg}" is not a GA4 measurement id. It looks like G-ABC1234567, ` +
+        `and it is not the GTM-… container id — that one goes in Vercel.`,
+    );
+  }
+  return arg;
+})();
+
+/**
+ * Account and container ids, and why they are not zero.
+ *
+ * The first version of this file used `"0"` on the theory that Tag
+ * Manager rewrites these on import, the way it rewrites them when you
+ * copy a published recipe between containers. It does rewrite them —
+ * but it validates them first, and `"0"` is not a shape any account id
+ * takes, so the import was refused as an invalid format before anything
+ * was read.
+ *
+ * These are therefore plausible ids rather than real ones. They belong
+ * to no account; they exist so the file parses as a container export,
+ * and Tag Manager replaces both with yours while importing. The same
+ * goes for `publicId` below.
+ *
+ * `fingerprint` gets epoch milliseconds for the same reason: every real
+ * export carries one and `"0"` stands out as hand-written.
+ */
+const ACCOUNT_ID = "6000000000";
+const CONTAINER_ID = "100000000";
+const PUBLIC_ID = "GTM-QUOIN01";
+const FINGERPRINT = "1764700000000";
 
 type Param = { type: string; key: string; value?: string; list?: unknown[]; map?: unknown[] };
 
@@ -139,6 +186,8 @@ function dataLayerVariable(prop: string, id: number) {
     accountId: ACCOUNT_ID,
     containerId: CONTAINER_ID,
     variableId: String(id),
+    path: `accounts/${ACCOUNT_ID}/containers/${CONTAINER_ID}/workspaces/0/variables/${id}`,
+    fingerprint: FINGERPRINT,
     name: `dlv - ${prop}`,
     type: "v",
     parameter: [
@@ -151,11 +200,38 @@ function dataLayerVariable(prop: string, id: number) {
   };
 }
 
+/**
+ * One place for the GA4 measurement id.
+ *
+ * A constant, so that after importing there is a single field to set
+ * rather than fifteen. If the generator was given an id on the command
+ * line it is baked in and nothing needs editing at all; otherwise this
+ * carries an obvious placeholder, and a tag firing at `G-XXXXXXXXXX`
+ * reaches no property — which is why the placeholder is shaped to be
+ * unmistakable rather than plausible.
+ */
+function measurementVariable(id: number) {
+  return {
+    accountId: ACCOUNT_ID,
+    containerId: CONTAINER_ID,
+    variableId: String(id),
+    path: `accounts/${ACCOUNT_ID}/containers/${CONTAINER_ID}/workspaces/0/variables/${id}`,
+    fingerprint: FINGERPRINT,
+    name: MEASUREMENT_VARIABLE,
+    type: "c",
+    parameter: [
+      { type: "TEMPLATE", key: "value", value: MEASUREMENT_ID },
+    ] satisfies Param[],
+  };
+}
+
 function customEventTrigger(event: string, id: number) {
   return {
     accountId: ACCOUNT_ID,
     containerId: CONTAINER_ID,
     triggerId: String(id),
+    path: `accounts/${ACCOUNT_ID}/containers/${CONTAINER_ID}/workspaces/0/triggers/${id}`,
+    fingerprint: FINGERPRINT,
     name: `ce - ${event}`,
     type: "CUSTOM_EVENT",
     customEventFilter: [
@@ -184,9 +260,18 @@ function ga4EventTag(event: string, props: string[], id: number, triggerId: numb
     /* The site never pushes a GA4 ecommerce object, so asking GTM to
        look for one on every event is work that can only find nothing. */
     { type: "BOOLEAN", key: "sendEcommerceData", value: "false" },
-    /* By name, not by id: the id differs in every container, the name
-       is whatever step 4 told you to call it. */
-    { type: "TAG_REFERENCE", key: "measurementId", value: CONFIG_TAG_NAME },
+    /* `measurementIdOverride`, not a reference to the config tag.
+       Referencing the Google Tag by name is what the first version did
+       and Tag Manager refused the file outright:
+       "containerVersion.tag[0].vendorTemplate.parameter
+       .measurementIdOverride: The value must not be empty." A GA4 event
+       tag wants the measurement id, and it wants it on that key.
+
+       Pointed at a variable rather than carrying the id literally, so
+       the id lives in exactly one place. Fifteen tags with the value
+       inlined would be fifteen things to edit after an import, and
+       fourteen chances to leave one pointing at the wrong property. */
+    { type: "TEMPLATE", key: "measurementIdOverride", value: `{{${MEASUREMENT_VARIABLE}}}` },
   ];
   if (rows.length > 0) {
     parameter.splice(1, 0, { type: "LIST", key: "eventSettingsTable", list: rows });
@@ -196,10 +281,11 @@ function ga4EventTag(event: string, props: string[], id: number, triggerId: numb
     accountId: ACCOUNT_ID,
     containerId: CONTAINER_ID,
     tagId: String(id),
+    path: `accounts/${ACCOUNT_ID}/containers/${CONTAINER_ID}/workspaces/0/tags/${id}`,
+    fingerprint: FINGERPRINT,
     name: `GA4 - ${event}`,
     type: "gaawe",
     parameter,
-    fingerprint: "0",
     firingTriggerId: [String(triggerId)],
     tagFiringOption: "ONCE_PER_EVENT",
   };
@@ -227,7 +313,10 @@ function build() {
   const props = [...new Set(events.flatMap((e) => EVENT_PARAMS[e]))].sort();
 
   let nextId = 1;
-  const variable = props.map((p) => dataLayerVariable(p, nextId++));
+  const variable = [
+    measurementVariable(nextId++),
+    ...props.map((p) => dataLayerVariable(p, nextId++)),
+  ];
   const trigger = events.map((e) => customEventTrigger(e, nextId++));
   const tag = events.map((e, i) =>
     ga4EventTag(e, EVENT_PARAMS[e], nextId++, Number(trigger[i].triggerId)),
@@ -251,17 +340,18 @@ function build() {
         accountId: ACCOUNT_ID,
         containerId: CONTAINER_ID,
         name: "quoin.co.in",
-        /* Placeholder. GTM rewrites account, container and public ids to
-           the container you import into; they are here because the
-           format requires them, not because they mean anything. */
-        publicId: "GTM-XXXXXXX",
+        /* Plausible, not real — see ACCOUNT_ID. Tag Manager replaces
+           this with your container's own id during the import. */
+        publicId: PUBLIC_ID,
         usageContext: ["WEB"],
-        fingerprint: "0",
+        fingerprint: FINGERPRINT,
+        tagManagerUrl: `https://tagmanager.google.com/#/container/accounts/${ACCOUNT_ID}/containers/${CONTAINER_ID}/workspaces/0`,
       },
       variable,
       trigger,
       tag,
-      fingerprint: "0",
+      fingerprint: FINGERPRINT,
+      tagManagerUrl: `https://tagmanager.google.com/#/versions/accounts/${ACCOUNT_ID}/containers/${CONTAINER_ID}/versions/0`,
     },
   };
 }
@@ -279,5 +369,13 @@ console.log();
 console.log(`Import: Tag Manager → Admin → Import Container → this file →`);
 console.log(`        Existing workspace → **Merge** → Confirm → then Submit.`);
 console.log();
-console.log(`Before importing, make sure your Google Tag is named exactly`);
-console.log(`"${CONFIG_TAG_NAME}" — every tag here points at it by name.`);
+if (MEASUREMENT_ID === "G-XXXXXXXXXX") {
+  console.log(`No measurement id was given, so "${MEASUREMENT_VARIABLE}" holds`);
+  console.log(`a placeholder. After importing, set that one variable to your`);
+  console.log(`G-… id before you publish — all ${tag.length} tags read it.`);
+  console.log();
+  console.log(`Or rebuild with it baked in:  npm run gtm:container -- G-ABC1234567`);
+} else {
+  console.log(`Measurement id ${MEASUREMENT_ID} is baked into "${MEASUREMENT_VARIABLE}".`);
+  console.log(`Nothing to edit after importing.`);
+}
