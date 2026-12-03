@@ -40,8 +40,39 @@
  * fixing fifteen references afterwards.
  */
 
+import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+
+/**
+ * When this container was generated — from the sources, not the clock.
+ *
+ * `new Date()` here meant every run rewrote one line and dirtied the
+ * working tree while the fifteen tags stayed byte-identical, which is
+ * noise that teaches you to ignore the diff. The export format wants a
+ * timestamp, so it gets a true one: the last time either input actually
+ * changed. Re-running now produces no diff unless something did.
+ *
+ * Falls back to a fixed date outside a git checkout — a wrong-but-stable
+ * timestamp is better than a right-but-churning one, and nothing reads
+ * this field except a human wondering how old the file is.
+ */
+function sourceTimestamp(): string {
+  try {
+    const out = execFileSync(
+      "git",
+      [
+        "log", "-1", "--format=%cI", "--",
+        "src/lib/analytics.ts", "scripts/build-gtm-container.ts",
+      ],
+      { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] },
+    ).trim();
+    if (out) return new Date(out).toISOString().replace(/\.\d+Z$/, "Z");
+  } catch {
+    /* not a checkout, or no git — fall through */
+  }
+  return "2026-12-03T00:00:00Z";
+}
 
 /* ------------------------------------------------------------------ */
 /* The event list, read from the application rather than restated      */
@@ -204,7 +235,7 @@ function build() {
 
   return {
     exportFormatVersion: 2,
-    exportTime: new Date().toISOString().replace(/\.\d+Z$/, "Z"),
+    exportTime: sourceTimestamp(),
     containerVersion: {
       path: `accounts/${ACCOUNT_ID}/containers/${CONTAINER_ID}/versions/0`,
       accountId: ACCOUNT_ID,
