@@ -1,5 +1,6 @@
 import { siteOrigin } from "@/lib/env";
 import type { Category, Product } from "@/lib/types/catalog";
+import { COMPANY } from "@/lib/company";
 
 /**
  * Structured data.
@@ -38,25 +39,111 @@ function rupees(paise: number): string {
 }
 
 /**
- * Organization, for the home page only.
+ * The registered address, in the parts `PostalAddress` wants.
  *
- * Deliberately thin. `sameAs` (social profiles), `logo` beyond the app
- * icon, a telephone and a postal address all belong here eventually — and
- * all of them are facts about a legal entity that this codebase does not
- * yet hold. The legal pages carry the same gap as explicit
- * `[LEGAL TO CONFIRM]` markers rather than filled-in guesses, and this
- * follows the same discipline: an incomplete Organization block is
- * honest, an invented one is a false statement about a real company.
+ * `COMPANY.registeredAddress` is one string, because that is what a
+ * legal page prints. Schema.org needs it split, and the split lives
+ * here rather than in `company.ts` for a reason worth stating: that
+ * file is the legal record and its single string is what `/privacy`
+ * and `/grievance` publish verbatim. Two representations of one address
+ * can drift, so `tests/seo-business.test.mts` asserts that every part
+ * below appears in the string above it — a correction made in one place
+ * fails the suite until it is made in both.
+ *
+ * `addressLocality` is "New Delhi" rather than "West Delhi": the
+ * locality is the city, and West Delhi is the district the string
+ * already carries in `streetAddress`.
+ */
+const REGISTERED_ADDRESS = {
+  "@type": "PostalAddress",
+  streetAddress: "Second Floor, D-30, Surya Enclave, Multan Nagar, West Delhi",
+  addressLocality: "New Delhi",
+  addressRegion: "Delhi",
+  postalCode: "110063",
+  addressCountry: "IN",
+} as const;
+
+/**
+ * `COMPANY.supportHours` in the notation schema.org specifies.
+ *
+ * "Mon–Sun, 9am–9pm" is for a person to read; `Mo-Su 09:00-21:00` is
+ * the same fact in the format a crawler parses. Written out rather than
+ * computed from the prose, because parsing an en dash and a twelve-hour
+ * clock to save one line would be the kind of cleverness that fails
+ * silently the first time somebody writes "9.30am".
+ */
+const OPENING_HOURS = "Mo-Su 09:00-21:00";
+
+/**
+ * The business, for the home page only.
+ *
+ * ## Why this stopped being thin
+ *
+ * It used to emit a name, a URL, a logo and a description, and its own
+ * comment explained that a telephone and a postal address "belong here
+ * eventually" but were "facts about a legal entity that this codebase
+ * does not yet hold". That discipline was right and the premise has
+ * expired: `COMPANY_DETAILS_ARE_SAMPLE` is `false`, and `company.ts`
+ * carries a real legal name, a real registered address and a real
+ * support line — all three already published on `/contact`, `/privacy`
+ * and in the footer. Withholding from a search engine what the footer
+ * states is not caution, it is just a quieter listing.
+ *
+ * ## Why it matters more here than on most sites
+ *
+ * Searching "quoin" in Delhi returns a 24-hour bar at Novotel Aerocity
+ * with a knowledge panel and 648 reviews. There are two organisations
+ * called Quoin in this city and, until this block carried an address
+ * and a phone number, nothing in the markup said they were different
+ * things. An address is the strongest disambiguating signal available
+ * without a Google Business Profile, which is the owner's to claim.
+ *
+ * ## `LocalBusiness`, not `Organization`
+ *
+ * The owner's call, and the right one: `LocalBusiness` is what carries
+ * `address`, `telephone`, `openingHours` and `areaServed` as
+ * first-class properties. `HardwareStore` is a narrower subtype that
+ * would also fit the materials half, and is a one-word change here if
+ * the catalogue ever becomes the whole business — but Quoin sells
+ * expert services as well, and the broader type does not misdescribe
+ * either half.
+ *
+ * ## What is still left out, on purpose
+ *
+ * `sameAs` needs social profiles that do not exist yet; `geo` needs
+ * coordinates nobody has verified; `priceRange` would be a guess about
+ * a catalogue spanning ₹29 to six figures. The old comment's rule still
+ * governs: an incomplete block is honest, an invented one is a false
+ * statement about a real company.
  */
 export function organizationSchema() {
   return {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "Quoin",
+    "@type": "LocalBusiness",
+    /* A stable identifier for the entity, so a later `Product` or
+       `BreadcrumbList` can point at *this* business rather than leave a
+       crawler to infer which Quoin it belongs to. */
+    "@id": `${absolute("/")}#business`,
+    name: COMPANY.tradingName,
+    legalName: COMPANY.legalName,
     url: absolute("/"),
     logo: absolute("/icon-512.png"),
+    /* The share card, which is a photograph of a real site rather than
+       an icon — what a knowledge panel would show. */
+    image: absolute("/og/quoin.jpg"),
     description:
       "Construction materials, premium interiors and verified expert services, delivered to your project.",
+    telephone: COMPANY.supportPhone,
+    email: COMPANY.supportEmail,
+    address: REGISTERED_ADDRESS,
+    areaServed: { "@type": "City", name: "New Delhi" },
+    /* Derived from `COMPANY.supportHours`, which is the same string the
+       footer, `/contact` and `/grievance` already show a customer. It
+       describes when Quoin can be reached, which for a business that
+       delivers rather than receives visitors is the honest reading of
+       this property. */
+    openingHours: OPENING_HOURS,
+    currenciesAccepted: "INR",
   };
 }
 
