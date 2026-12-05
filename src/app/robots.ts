@@ -29,6 +29,22 @@ import { siteOrigin } from "@/lib/env";
  * do no harm even if it did.
  *
  * Nothing else is excluded. The catalogue is the whole point.
+ *
+ * ## This file is not the pre-launch hide switch, deliberately
+ *
+ * `SEARCH_VISIBILITY` keeps the whole site out of search results
+ * (`@/lib/seo/search-visibility`), and it does **not** touch this file.
+ * That is not an oversight. `Disallow: /` here would forbid crawling,
+ * and a page Google may not crawl is a page whose `noindex` Google can
+ * never read — so URLs already in the index would stay in it, shown
+ * without a title, for as long as they liked. Hiding the site requires
+ * the crawl to stay open so that the `noindex` on every page gets
+ * fetched and acted on.
+ *
+ * The sitemap below keeps being served while hidden for the same
+ * reason: 523 URLs a crawler can walk at speed is how 523 URLs get
+ * dropped. Search Console will report them as "Submitted URL marked
+ * noindex", which is the switch working rather than a fault.
  */
 export default function robots(): MetadataRoute.Robots {
   const origin = siteOrigin().toString().replace(/\/$/, "");

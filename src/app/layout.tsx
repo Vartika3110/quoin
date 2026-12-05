@@ -5,6 +5,10 @@ import { AppProviders } from "@/components/providers/AppProviders";
 import { TagManager } from "@/components/analytics/TagManager";
 import { getSession } from "@/lib/auth/session";
 import { env, siteOrigin } from "@/lib/env";
+import {
+  HIDDEN_ROBOTS_META,
+  isHiddenFromSearch,
+} from "@/lib/seo/search-visibility";
 import { SITE_NAME, SITE_OG_IMAGE } from "@/lib/seo/meta";
 import "./globals.css";
 
@@ -123,6 +127,30 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     images: [SITE_OG_IMAGE.url],
   },
+
+  /**
+   * Hidden from search until somebody says otherwise.
+   *
+   * The authoritative copy of this instruction is the `X-Robots-Tag`
+   * header in `src/proxy.ts`, which cannot be forgotten by a page. This
+   * is the HTML half, and it is worth having both: a header is invisible
+   * in a browser's view-source, so the meta tag is what makes the state
+   * of this switch obvious to whoever next wonders why the site is not
+   * in Google.
+   *
+   * Metadata is shallow-merged per field, so a page declaring its own
+   * `robots` replaces this rather than adding to it. Every page that
+   * does so declares something *stricter* (`index: false`), and the
+   * header covers them regardless — but that is the reason this cannot
+   * be the only copy.
+   *
+   * `undefined` when visible, not `{ index: true }`: indexable is the
+   * absence of an instruction, and writing one would override the
+   * per-page `noindex` on `/checkout`, `/account` and the rest.
+   */
+  robots: isHiddenFromSearch(env.SEARCH_VISIBILITY)
+    ? HIDDEN_ROBOTS_META
+    : undefined,
 
   /**
    * Search Console verification, when the owner has a token.

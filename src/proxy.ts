@@ -7,6 +7,10 @@ import {
 } from "@/lib/auth/admin-host";
 import { SESSION_COOKIE } from "@/lib/auth/session-cookie";
 import { contentSecurityPolicy, cspHeaderName } from "@/lib/security/csp";
+import {
+  HIDDEN_ROBOTS_HEADER,
+  isHiddenFromSearch,
+} from "@/lib/seo/search-visibility";
 
 /*
  * Was `src/middleware.ts` until Next 16.4 deprecated that convention in
@@ -276,6 +280,17 @@ export async function proxy(request: NextRequest) {
     cspHeaderName({ CSP_REPORT_ONLY: process.env.CSP_REPORT_ONLY }),
     contentSecurityPolicy(),
   );
+
+  /* Pre-launch, the whole site is hidden from search. Set on every
+     response rather than left to page metadata because this must not
+     depend on a page having remembered to declare it, and because a
+     header reaches the responses — files, feeds, redirects — that have
+     no HTML to carry a meta tag. `SEARCH_VISIBILITY=public` lifts it
+     without a code change; `@/lib/seo/search-visibility` records why
+     the default is hidden and why this is not a `robots.txt` rule. */
+  if (isHiddenFromSearch(process.env.SEARCH_VISIBILITY)) {
+    response.headers.set("X-Robots-Tag", HIDDEN_ROBOTS_HEADER);
+  }
 
   /* Nothing on the admin host is for a search engine, and `robots.txt`
      alone would not say so: it is served by the storefront's own route,

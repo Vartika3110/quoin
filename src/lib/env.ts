@@ -238,6 +238,28 @@ const schema = z.object({
     .regex(/^GTM-[A-Z0-9]{4,10}$/, "must look like GTM-ABC1234")
     .optional(),
 
+  /**
+   * Whether this deployment may appear in search results.
+   *
+   * `public` — and only that exact value — permits indexing. Anything
+   * else, **unset included**, serves `noindex` site-wide from
+   * `src/proxy.ts` and from the root layout's metadata.
+   *
+   * The default is the unusual direction on purpose, and
+   * `@/lib/seo/search-visibility` carries the reasoning: an
+   * accidentally-missing variable hiding the site costs an afternoon,
+   * where an accidentally-indexed half-built storefront costs weeks of
+   * waiting for Google to drop pages it has already taken. The site was
+   * claimed in Search Console and had a 523-URL sitemap submitted while
+   * the terms page was still a placeholder, which is the state this
+   * exists to undo.
+   *
+   * Not validated as an enum: the whole point is that an unrecognised
+   * value is hidden rather than an error. A typo must fail closed, not
+   * take the deployment down.
+   */
+  SEARCH_VISIBILITY: z.string().optional(),
+
   STORAGE_PROVIDER: z.string().optional(),
   SUPABASE_URL: z.string().optional(),
   /**
