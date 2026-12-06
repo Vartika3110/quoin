@@ -19,6 +19,19 @@ export type AnalyticsEvent =
   | "payment_started"
   | "payment_success"
   | "payment_failed"
+  /**
+   * Pay was pressed, the order was written, and the gateway was *not*
+   * opened because it would have asked for a different figure than the
+   * button offered — see `checkout/amount-gate.ts`.
+   *
+   * Its own event rather than a `payment_failed` with a new `reason`:
+   * nothing failed, no money was attempted, and `payment_started` is
+   * never emitted on this path, so filing it as a failure would report a
+   * payment that failed without ever having started and quietly spoil
+   * the started→success rate. How often a price moves under a customer
+   * mid-checkout is worth knowing on its own terms.
+   */
+  | "payment_reprice"
   | "project_created"
   | "order_added_to_project"
   | "service_viewed"

@@ -1,10 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { Steps } from "@/components/ui/Progress";
 import { Badge } from "@/components/ui/Badge";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { InlineError } from "@/components/ui/ErrorState";
@@ -21,8 +20,6 @@ import { estimateFor } from "@/lib/orders/delivery-estimate";
 import { cn } from "@/components/ui/cn";
 import {
   Alert,
-  ArrowRight,
-  Back,
   Calendar,
   Cart,
   Check,
@@ -38,6 +35,21 @@ import { GROUP_PROMISE, useCart } from "@/lib/store/cart";
 import { formatPrice, type FulfilmentType } from "@/lib/types/catalog";
 import type { Quote } from "@/lib/data/checkout";
 import { basketKey } from "@/components/storefront/checkout/idempotency";
+import {
+  itemCount,
+  shipmentsFromQuote,
+} from "@/components/storefront/checkout/shipments";
+import {
+  SECTION_COPY,
+  checkoutReadiness,
+  type SectionId,
+  type SectionState,
+} from "@/components/storefront/checkout/sections";
+import {
+  amountGate,
+  priceMoves,
+  type PriceMove,
+} from "@/components/storefront/checkout/amount-gate";
 import { useRenderLoopGuard } from "@/lib/dev/render-loop-guard";
 import { track } from "@/lib/analytics";
 
@@ -74,8 +86,6 @@ import { track } from "@/lib/analytics";
  * the handoff was genuine. Only the Razorpay webhook, elsewhere entirely,
  * moves an order to PAID.
  */
-
-const STEP_LABELS = ["Address", "Delivery", "Payment", "Confirm"];
 
 const GROUP_ICON: Record<FulfilmentType, typeof Clock> = {
   instant: Clock,
@@ -301,7 +311,11 @@ export function CheckoutFlow({
   googleEnabled: boolean;
   smsEnabled: boolean;
 }) {
-  const { lines, groups, ready, subtotalPaise, clear } = useCart();
+  /* `groups` is deliberately not taken from the cart any more. It splits
+     the basket the same way but prices it from the display snapshots,
+     which is the defect `shipments.ts` was written to fix; the drawer
+     still uses it, where showing the last known price is fine. */
+  const { lines, ready, subtotalPaise, clear } = useCart();
 
   /* Phase 0's second report was this screen going unresponsive after
      "Proceed to checkout". It does not reproduce, and the one thing
@@ -309,15 +323,16 @@ export function CheckoutFlow({
      screen re-prices a basket and opens a payment modal. */
   useRenderLoopGuard("CheckoutFlow");
 
-  const [step, setStep] = useState(0);
   const [address, setAddress] = useState<Address | null>(null);
   const [contactPhone, setContactPhone] = useState("");
   const [contactPhoneError, setContactPhoneError] = useState<string | null>(null);
-  /* Set only by pressing Continue with something outstanding. See
-     `blocker` and `advance` below for why this is not a disabled
-     button. */
-  const [advanceAttempted, setAdvanceAttempted] = useState(false);
-  const stepZeroRef = useRef<HTMLDivElement>(null);
+  /* Set only by pressing Pay with something outstanding — see
+     `checkoutReadiness` for why this is not a disabled button. */
+  const [attempted, setAttempted] = useState(false);
+  /* One entry per section, so pressing Pay can scroll to whichever is
+     unfinished. A map rather than four separate refs because which one
+     to scroll to is chosen by id at runtime. */
+  const sectionRefs = useRef<Partial<Record<SectionId, HTMLElement | null>>>({});
   /* Checked by default: a customer who is typing this in specifically so
      Quoin can reach them almost always wants it remembered, and unchecking
      one box is a lighter ask than checking one — see the order route for
@@ -329,6 +344,30 @@ export function CheckoutFlow({
   );
   const [quote, setQuote] = useState<Quote | null>(null);
   const [quoteError, setQuoteError] = useState<string | null>(null);
+  /* Lines whose unit price moved between the quote this screen was
+     showing and the one that priced the order. Held apart from `quote`
+     because it is a fact about the pair, not about either one — see
+     `priceMoves`. */
+  const [moved, setMoved] = useState<PriceMove[]>([]);
+
+  /**
+   * The shipments, priced from the quote rather than from the cart's
+   * display snapshots — see `shipments.ts` for why that distinction is
+   * the whole bug. Falls back to empty while the first quote is in
+   * flight, so the step shows nothing rather than a figure it cannot
+   * stand behind; `groups` from the cart is still used by the drawer,
+   * which is display-only and may say what it last saw.
+   */
+  const shipments = useMemo(
+    () =>
+      quote
+        ? shipmentsFromQuote(
+            quote,
+            new Map(lines.map((l) => [l.variantId, l.snapshot.title])),
+          )
+        : { groups: [], dropped: [] },
+    [quote, lines],
+  );
   const [placedState, setPlacedState] = useState<PlacedState | null>(null);
   /* Captured when the order is written, not read off the cart at render:
      by the time the confirmation screen is on screen the basket has been
@@ -400,16 +439,23 @@ export function CheckoutFlow({
     };
   }, [ready, lines]);
 
-  /* Fetched once the customer is on or past the payment step — not
-     sooner, so a visitor who never gets this far never pays for it. */
+  /* Fetched once there is a real basket to pay for.
+
+     The wizard could wait until `step >= 2`, which was a good proxy for
+     intent: a visitor who never reached the payment step never paid for
+     the script. One page has no steps to wait for, so the proxy becomes
+     "the server has priced something", which happens after the first
+     quote lands rather than on arrival. A browser that bounces off an
+     empty or unpriceable checkout still fetches nothing. */
   useEffect(() => {
-    if (!paymentsConfigured || step < 2) return;
+    if (!paymentsConfigured) return;
+    if ((quote?.lines.length ?? 0) === 0) return;
     loadRazorpayScript().catch(() => {
       /* Swallowed here on purpose: a genuine failure surfaces again,
          loudly, when `placeOrder` awaits this same promise at the
          moment it actually matters. This is only a prefetch. */
     });
-  }, [paymentsConfigured, step]);
+  }, [paymentsConfigured, quote]);
 
   /**
    * Writes the order and, for online payment, gets a Razorpay order back
@@ -427,6 +473,15 @@ export function CheckoutFlow({
    */
   async function placeOrder() {
     if (!address) return;
+
+    /* What the button said, captured before the request goes out.
+       Deliberately the same expression the `Pay …` label is formatted
+       from, so the comparison further down is against the figure this
+       customer actually pressed. It cannot be re-read after the response
+       lands: this function replaces `quote` on the way through, which
+       would make that later read the *new* price and the comparison
+       always agree with itself. */
+    const shownPaise = quote?.subtotalPaise ?? subtotalPaise;
 
     setOrderError(null);
     setContactPhoneError(null);
@@ -471,11 +526,16 @@ export function CheckoutFlow({
       };
       if (!res.ok || !body.data) {
         if (body.error?.fields?.contactPhone) {
-          /* The field lives on the address step, not this one — send the
-             customer back to it rather than leaving the error stranded on
-             a review screen with no matching input. */
+          /* The field is on the same page now, so there is nowhere to
+             send anybody back to — but it may well be scrolled off the
+             top, which is the same problem the wizard solved by changing
+             step. Scroll to it and put the cursor in it. */
           setContactPhoneError(body.error.fields.contactPhone);
-          setStep(0);
+          sectionRefs.current.contact?.scrollIntoView({
+            block: "center",
+            behavior: "smooth",
+          });
+          document.getElementById("contact-phone")?.focus();
           setPlacing(false);
           return;
         }
@@ -494,8 +554,22 @@ export function CheckoutFlow({
       /* Surfaced the same way the pre-checkout quote is: this request
          re-priced the basket one more time, against the catalogue at the
          exact moment it became an order, and this may be the request that
-         discovers a move. */
-      if (order.quote.changed) setQuote(order.quote);
+         discovers a move.
+
+         Unconditional, where it used to be `if (order.quote.changed)`.
+         That flag only ever means "a line was dropped or a quantity was
+         normalised" — a price move sets no issue on any line and so
+         leaves it false (see `amount-gate.ts`), which meant the freshest
+         pricing this screen will ever hold was being thrown away in
+         exactly the case the customer most needed to see. This quote is
+         newer than the one in state by construction, so there is no case
+         where keeping the older one is right.
+
+         The diff is taken first, against the quote still in state: once
+         `setQuote` has run there is nothing left to compare the new one
+         against. */
+      setMoved(priceMoves(quote, order.quote));
+      setQuote(order.quote);
 
       if (order.paymentMode === "callback") {
         /* No gateway, no modal — the order itself is the whole outcome.
@@ -514,6 +588,33 @@ export function CheckoutFlow({
         throw new Error(
           "Online payment is not available right now. Please try again shortly.",
         );
+      }
+
+      /* The last thing checked before the gateway is handed the customer,
+         and the only one of these guards that is about money rather than
+         about plumbing: is the modal about to ask for the figure that was
+         on the button?
+
+         Not an error, so not `throw` — nothing failed, and the order is
+         real and saved. The customer is being asked to agree to a
+         different number than the one they agreed to a moment ago, which
+         is a decision and not a fault. `setQuote(order.quote)` above has
+         already moved the sticky bar and the Pay label to the new figure,
+         so the second press compares equal and opens the modal. */
+      const verdict = amountGate({
+        shownPaise,
+        chargePaise: order.razorpay.amountPaise,
+        reference: order.reference,
+      });
+      if (verdict.kind === "reprice") {
+        setPlacing(false);
+        setOrderError(verdict.message);
+        track("payment_reprice", {
+          reference: order.reference,
+          shownPaise: verdict.shownPaise,
+          chargePaise: verdict.chargePaise,
+        });
+        return;
       }
 
       await loadRazorpayScript();
@@ -657,35 +758,52 @@ export function CheckoutFlow({
    * itself the moment the customer fixes the thing — an error that
    * outlives its cause is read as a second, new failure.
    */
-  const blocker: { message: string; focus?: "address" | "phone" } | null =
-    step !== 0
-      ? null
-      : !isSignedIn
-        ? { message: "Sign in above to continue — your delivery addresses live on your account." }
-        : !address
-          ? { message: "Choose where this is going.", focus: "address" }
-          : needsContactPhone && contactPhone.trim().length === 0
-            ? {
-                message: "Add a mobile number so the driver or store can reach you.",
-                focus: "phone",
-              }
-            : null;
+  const readiness = checkoutReadiness({
+    isSignedIn,
+    hasAddress: address !== null,
+    needsContactPhone,
+    contactPhone,
+    hasQuote: quote !== null,
+    hasSellableLines: (quote?.lines.length ?? 0) > 0,
+  });
 
-  function advance() {
-    if (blocker) {
-      setAdvanceAttempted(true);
-      if (blocker.focus === "phone") {
-        setContactPhoneError(blocker.message);
+  /**
+   * What the Pay button does, whether or not the page is finished.
+   *
+   * The wizard could lean on sequence — you could not reach payment
+   * without passing the address step — and a single page cannot. So the
+   * check happens here, once, at the only moment it matters, and a press
+   * with something missing *answers the question* rather than doing
+   * nothing: it scrolls to the section at fault and says what it needs.
+   */
+  function attemptPlace() {
+    if (!readiness.canPlace) {
+      setAttempted(true);
+
+      /* The phone is the one outstanding thing that is a single input,
+         so it gets a cursor. Everything else is a region — a list of
+         address cards, a sign-in panel — with no one control to focus,
+         and is scrolled to instead. */
+      const phoneMissing =
+        isSignedIn && address !== null && needsContactPhone && contactPhone.trim().length === 0;
+
+      if (phoneMissing) {
+        setContactPhoneError("Add a mobile number so the driver or store can reach you.");
         document.getElementById("contact-phone")?.focus();
-      } else if (blocker.focus === "address") {
-        /* Scrolled to rather than focused: the picker is a list of
-           cards, and there is no one control to put a cursor in. */
-        stepZeroRef.current?.scrollIntoView({ block: "center", behavior: "smooth" });
+        return;
+      }
+
+      const target = readiness.firstOutstanding;
+      if (target) {
+        sectionRefs.current[target.id]?.scrollIntoView({
+          block: "center",
+          behavior: "smooth",
+        });
       }
       return;
     }
-    setAdvanceAttempted(false);
-    setStep((s) => s + 1);
+    setAttempted(false);
+    void placeOrder();
   }
 
   /* Truthful for whichever sign-in methods are actually live — mirrors
@@ -701,106 +819,134 @@ export function CheckoutFlow({
           : "Sign-in isn't available yet, so a saved address can't be used right now.";
 
   const online = payment === "online";
-  const confirmAction = placeOrder;
-  const confirmLabel = online ? `Pay ${formatPrice(total)}` : "Confirm";
+  const confirmLabel = online ? `Pay ${formatPrice(total)}` : "Confirm order";
 
   return (
     <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start lg:gap-8">
-      <div className="min-w-0 pb-4">
-        <Steps steps={STEP_LABELS} current={step} className="mb-8" />
+      <div className="min-w-0 space-y-8 pb-4">
+        {quoteError && <InlineError>{quoteError}</InlineError>}
 
-        {quoteError && (
-          <div className="mb-4">
-            <InlineError>{quoteError}</InlineError>
-          </div>
+        {/* `changed` covers dropped lines and normalised quantities; a
+            price move sets no issue on any line and so leaves it false,
+            which is why `moved` is asked separately rather than folded
+            into it. */}
+        {(quote?.changed || moved.length > 0) && quote && (
+          <QuoteChanges quote={quote} moved={moved} />
         )}
 
-        {quote?.changed && <QuoteChanges quote={quote} />}
-
-        {step === 0 && (
-          <StepPanel
-            title="Where is it going?"
-            detail="Serviceability and delivery time are decided on the exact spot, not the PIN code."
-          >
-            {isSignedIn ? (
-              <div className="space-y-5">
-                <div ref={stepZeroRef}>
-                  <AddressPicker
-                    selectedId={address?.id ?? null}
-                    onSelect={setAddress}
+        <Section
+          state={readiness.sections[0]}
+          attempted={attempted}
+          innerRef={(el) => {
+            sectionRefs.current.contact = el;
+          }}
+        >
+          {isSignedIn ? (
+            <div className="space-y-5">
+              <AddressPicker selectedId={address?.id ?? null} onSelect={setAddress} />
+              {needsContactPhone ? (
+                <div>
+                  <Field
+                    label="Mobile number"
+                    htmlFor="contact-phone"
+                    hint="Indian numbers only, with or without +91. Needed so a driver or store can reach you — Google did not give Quoin one."
+                    error={contactPhoneError}
+                    required
+                  >
+                    <Input
+                      id="contact-phone"
+                      name="contactPhone"
+                      type="tel"
+                      inputMode="tel"
+                      autoComplete="tel"
+                      placeholder="98765 43210"
+                      value={contactPhone}
+                      onChange={(e) => {
+                        setContactPhone(e.target.value);
+                        if (contactPhoneError) setContactPhoneError(null);
+                      }}
+                      leading={<Phone className="size-4" />}
+                      aria-invalid={contactPhoneError ? true : undefined}
+                    />
+                  </Field>
+                  <CheckRow
+                    className="mt-2"
+                    label="Save this number for future deliveries"
+                    checked={saveContactPhone}
+                    onChange={(e) => setSaveContactPhone(e.target.checked)}
                   />
                 </div>
-                {needsContactPhone ? (
-                  <div>
-                    <Field
-                      label="Mobile number"
-                      htmlFor="contact-phone"
-                      hint="Indian numbers only, with or without +91. Needed so a driver or store can reach you — Google did not give Quoin one."
-                      error={contactPhoneError}
-                      required
-                    >
-                      <Input
-                        id="contact-phone"
-                        name="contactPhone"
-                        type="tel"
-                        inputMode="tel"
-                        autoComplete="tel"
-                        placeholder="98765 43210"
-                        value={contactPhone}
-                        onChange={(e) => {
-                          setContactPhone(e.target.value);
-                          if (contactPhoneError) setContactPhoneError(null);
-                        }}
-                        leading={<Phone className="size-4" />}
-                        aria-invalid={contactPhoneError ? true : undefined}
-                      />
-                    </Field>
-                    <CheckRow
-                      className="mt-2"
-                      label="Save this number for future deliveries"
-                      checked={saveContactPhone}
-                      onChange={(e) => setSaveContactPhone(e.target.checked)}
-                    />
-                  </div>
-                ) : (
-                  savedDeliveryPhone && (
-                    <p className="text-caption text-muted">
-                      Deliveries to <span className="nums text-ink">{savedDeliveryPhone}</span> ·{" "}
-                      <Link href="/account/settings" className="text-accent">
-                        Change in settings
-                      </Link>
-                    </p>
-                  )
-                )}
-              </div>
-            ) : (
-              <div>
-                <p className="mb-4 text-body-sm leading-relaxed text-muted">
-                  {checkoutSignInCopy}
-                </p>
-                <SignInPanel
-                  next="/checkout"
-                  googleEnabled={googleEnabled}
-                  smsEnabled={smsEnabled}
-                />
-              </div>
-            )}
-          </StepPanel>
-        )}
+              ) : (
+                savedDeliveryPhone && (
+                  <p className="text-caption text-muted">
+                    Deliveries to <span className="nums text-ink">{savedDeliveryPhone}</span> ·{" "}
+                    <Link href="/account/settings" className="text-accent">
+                      Change in settings
+                    </Link>
+                  </p>
+                )
+              )}
+            </div>
+          ) : (
+            <div>
+              <p className="mb-4 text-body-sm leading-relaxed text-muted">
+                {checkoutSignInCopy}
+              </p>
+              <SignInPanel
+                next="/checkout"
+                googleEnabled={googleEnabled}
+                smsEnabled={smsEnabled}
+              />
+            </div>
+          )}
+        </Section>
 
-        {step === 1 && (
-          <StepPanel
-            title="How it reaches you"
-            detail="Your cart travels in separate shipments. Each keeps its own real promise."
-          >
+        <Section
+          state={readiness.sections[1]}
+          attempted={attempted}
+          innerRef={(el) => {
+            sectionRefs.current.delivery = el;
+          }}
+        >
+          {/* Anything the catalogue could not price, lifted out of the
+              shipments entirely rather than left to be inferred from a
+              missing row. It is in no group and in no total, so saying
+              so here is the only place a customer learns it. */}
+          {shipments.dropped.length > 0 && (
+            <div className="mb-4 rounded-card border border-warning/25 bg-warning-wash p-4">
+              <p className="flex items-center gap-2 text-body-sm font-semibold text-warning">
+                <Alert className="size-4" />
+                {shipments.dropped.length === 1
+                  ? "One item is not available"
+                  : `${shipments.dropped.length} items are not available`}
+              </p>
+              <ul className="mt-2 space-y-1 text-caption text-muted">
+                {shipments.dropped.map((line) => (
+                  <li key={line.variantId}>
+                    <span className="text-ink">{line.title}</span> — not available
+                    right now, and left out of the total below.
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {shipments.groups.length === 0 ? (
+            <ListSkeleton rows={2} />
+          ) : (
             <ul className="space-y-3">
-              {groups.map((group) => {
+              {shipments.groups.map((group) => {
                 const Icon = GROUP_ICON[group.fulfilment];
                 const promise = GROUP_PROMISE[group.fulfilment];
-                const leadDays = group.lines.reduce(
-                  (max, l) => Math.max(max, l.snapshot.leadTimeDays ?? 0),
-                  0,
-                );
+                const count = itemCount(group);
+                /* Lead time still comes from the cart's snapshot: it is a
+                   catalogue attribute the quote does not carry, and it
+                   shapes a sentence rather than a figure. Money is the
+                   thing that had to stop coming from there. */
+                const leadDays = group.lines.reduce((max, l) => {
+                  const snapshot = lines.find((c) => c.variantId === l.variantId);
+                  return Math.max(max, snapshot?.snapshot.leadTimeDays ?? 0);
+                }, 0);
                 return (
                   <li
                     key={group.fulfilment}
@@ -817,8 +963,7 @@ export function CheckoutFlow({
                         {promise.detail(leadDays || undefined)}
                       </p>
                       <p className="nums mt-2 text-micro text-faint">
-                        {group.lines.length}{" "}
-                        {group.lines.length === 1 ? "item" : "items"} ·{" "}
+                        {count} {count === 1 ? "item" : "items"} ·{" "}
                         {formatPrice(group.subtotalPaise)}
                       </p>
                     </div>
@@ -826,119 +971,88 @@ export function CheckoutFlow({
                 );
               })}
             </ul>
-
-            <p className="mt-4 flex items-start gap-2 text-micro leading-relaxed text-faint">
-              <Alert className="mt-0.5 size-3.5 shrink-0" />
-              Exact dates are confirmed when the order is placed — a slot is
-              only real once the store and the driver are both held.
-            </p>
-          </StepPanel>
-        )}
-
-        {step === 2 && (
-          <StepPanel
-            title="How you would like to pay"
-            detail={
-              paymentsConfigured
-                ? "Quoin does not hold card details. Payment happens on Razorpay's own screen."
-                : "Quoin does not hold card details. Nothing is charged on this screen."
-            }
-          >
-            <ul className="space-y-2">
-              {paymentMethods(paymentsConfigured).map((method) => {
-                const on = method.id === payment;
-                return (
-                  <li key={method.id}>
-                    <button
-                      type="button"
-                      disabled={!method.available}
-                      onClick={() => setPayment(method.id)}
-                      aria-pressed={on}
-                      className={cn(
-                        "flex w-full items-start gap-3 rounded-card border p-4 text-left transition-colors",
-                        !method.available && "cursor-not-allowed opacity-55",
-                        on && method.available
-                          ? "border-accent bg-accent-wash"
-                          : "border-line-soft bg-surface",
-                        method.available && !on && "hover:border-line-strong",
-                      )}
-                    >
-                      <span className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-lg bg-raised text-muted">
-                        <method.Icon className="size-4.5" />
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="flex flex-wrap items-center gap-2">
-                          <span className="text-body-sm font-semibold text-ink">
-                            {method.title}
-                          </span>
-                          {!method.available && <Badge>Not yet</Badge>}
-                        </span>
-                        <span className="mt-1 block text-caption leading-relaxed text-muted">
-                          {method.detail}
-                        </span>
-                      </span>
-                      {on && method.available && (
-                        <Check className="mt-1 size-4 shrink-0 text-accent" />
-                      )}
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          </StepPanel>
-        )}
-
-        {step === 3 && (
-          <StepPanel
-            title="Check it over"
-            detail="Prices below were confirmed against the catalogue moments ago."
-          >
-            <Review
-              address={address}
-              quote={quote}
-              subtotalPaise={total}
-              savingsPaise={savings}
-              online={online}
-              placing={placing}
-              orderError={orderError}
-              onConfirm={confirmAction}
-              confirmLabel={confirmLabel}
-            />
-          </StepPanel>
-        )}
-
-        {/* Rendered only while the reason is still true, so fixing the
-            field clears the message without anything having to remember
-            to clear it. */}
-        {advanceAttempted && blocker && (
-          <div className="mt-4">
-            <InlineError>{blocker.message}</InlineError>
-          </div>
-        )}
-
-        <div className="mt-6 flex items-center gap-3">
-          {step > 0 && (
-            <Button variant="ghost" onClick={() => setStep((s) => s - 1)}>
-              <Back className="size-4" />
-              Back
-            </Button>
           )}
-          {/* Desktop only: below `lg` the sticky bar carries Continue, and
-              rendering this one too puts the same action on screen twice.
-              Back stays at every width — the bar has no room for it.
 
-              Hidden on a wrapper, not on the Button: `hidden` on the Button
-              itself loses to its own `inline-flex`, which Tailwind emits
-              later in the stylesheet. */}
-          {step < 3 && (
-            <div className="ml-auto hidden lg:block">
-              <Button onClick={advance}>
-                Continue
-                <ArrowRight className="size-4" />
-              </Button>
-            </div>
-          )}
-        </div>
+          <p className="mt-4 flex items-start gap-2 text-micro leading-relaxed text-faint">
+            <Alert className="mt-0.5 size-3.5 shrink-0" />
+            Exact dates are confirmed when the order is placed — a slot is only
+            real once the store and the driver are both held.
+          </p>
+        </Section>
+
+        <Section
+          state={readiness.sections[2]}
+          attempted={attempted}
+          detail={
+            paymentsConfigured
+              ? "Quoin never holds card details. Payment happens on Razorpay's own screen."
+              : "Quoin never holds card details. Nothing is charged on this screen."
+          }
+          innerRef={(el) => {
+            sectionRefs.current.payment = el;
+          }}
+        >
+          <ul className="space-y-2">
+            {paymentMethods(paymentsConfigured).map((method) => {
+              const on = method.id === payment;
+              return (
+                <li key={method.id}>
+                  <button
+                    type="button"
+                    disabled={!method.available}
+                    onClick={() => setPayment(method.id)}
+                    aria-pressed={on}
+                    className={cn(
+                      "flex w-full items-start gap-3 rounded-card border p-4 text-left transition-colors",
+                      !method.available && "cursor-not-allowed opacity-55",
+                      on && method.available
+                        ? "border-accent bg-accent-wash"
+                        : "border-line-soft bg-surface",
+                      method.available && !on && "hover:border-line-strong",
+                    )}
+                  >
+                    <span className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-lg bg-raised text-muted">
+                      <method.Icon className="size-4.5" />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="flex flex-wrap items-center gap-2">
+                        <span className="text-body-sm font-semibold text-ink">
+                          {method.title}
+                        </span>
+                        {!method.available && <Badge>Not yet</Badge>}
+                      </span>
+                      <span className="mt-1 block text-caption leading-relaxed text-muted">
+                        {method.detail}
+                      </span>
+                    </span>
+                    {on && method.available && (
+                      <Check className="mt-1 size-4 shrink-0 text-accent" />
+                    )}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </Section>
+
+        <Section
+          state={readiness.sections[3]}
+          attempted={attempted}
+          innerRef={(el) => {
+            sectionRefs.current.summary = el;
+          }}
+        >
+          <OrderSummary
+            quote={quote}
+            subtotalPaise={total}
+            savingsPaise={savings}
+            online={online}
+            placing={placing}
+            orderError={orderError}
+            onConfirm={attemptPlace}
+            confirmLabel={confirmLabel}
+          />
+        </Section>
       </div>
 
       <Card padding="lg" className="mt-8 hidden lg:sticky lg:top-24 lg:mt-0 lg:block">
@@ -955,24 +1069,22 @@ export function CheckoutFlow({
             {formatPrice(total)}
           </p>
           <p className="text-micro text-muted">
-            Step {step + 1} of {STEP_LABELS.length} · {STEP_LABELS[step]}
+            {readiness.canPlace
+              ? online
+                ? "Opens Razorpay — nothing charged yet"
+                : "An expert calls back within the hour"
+              : (readiness.firstOutstanding?.outstanding ?? "Finish the sections above")}
           </p>
         </div>
-        {step < 3 ? (
-          <Button size="lg" className="shrink-0" onClick={advance}>
-            Continue
-          </Button>
-        ) : (
-          <Button
-            size="lg"
-            className="shrink-0"
-            loading={placing}
-            disabled={placing}
-            onClick={confirmAction}
-          >
-            {confirmLabel}
-          </Button>
-        )}
+        <Button
+          size="lg"
+          className="shrink-0"
+          loading={placing}
+          disabled={placing}
+          onClick={attemptPlace}
+        >
+          {confirmLabel}
+        </Button>
       </StickyBar>
     </div>
   );
@@ -980,34 +1092,69 @@ export function CheckoutFlow({
 
 /* ----------------------------------------------------------------- parts */
 
-function StepPanel({
-  title,
+/**
+ * One section of the single-page checkout.
+ *
+ * Deliberately **not** numbered. The wizard had `<Steps>` above it
+ * saying where you were, and the first draft of this page kept that idea
+ * as a numbered badge per section with a tick once finished. It read
+ * badly for two reasons. A number implies a sequence, which is the exact
+ * thing a single page removes — the customer may fill these in any order
+ * and the page does not care. And the ticks made the column of numbers
+ * incoherent: payment always has a valid default selected, so it showed
+ * a tick before the customer had even looked at it, and the spine ran
+ * 1, tick, tick, 4.
+ *
+ * So the heading is a heading, and state is shown only where there is
+ * something to say — after Pay has been pressed, under the section at
+ * fault. Blinkit does the same thing: cards down a page, no numbering,
+ * nothing ticked for you.
+ *
+ * `attempted` is threaded in rather than read from context because the
+ * message must appear only once Pay has been pressed. Telling somebody
+ * "choose where this is going" when they have simply not scrolled there
+ * yet is scolding them for reading in order.
+ */
+function Section({
+  state,
+  attempted,
   detail,
+  innerRef,
   children,
 }: {
-  title: string;
-  detail: string;
+  state: SectionState;
+  attempted: boolean;
+  /** Overrides the standard copy — only payment varies, on whether the
+      gateway is configured. */
+  detail?: string;
+  innerRef: (el: HTMLElement | null) => void;
   children: React.ReactNode;
 }) {
+  const copy = SECTION_COPY[state.id];
+  const problem = attempted ? state.outstanding : null;
+
   return (
-    <section className="anim-rise">
-      <h2 className="font-display text-title font-semibold text-ink">{title}</h2>
-      <p className="mt-1 max-w-prose text-body-sm leading-relaxed text-muted">
-        {detail}
+    <section ref={innerRef} className="anim-rise scroll-mt-24">
+      <h2 className="font-display text-title-sm font-semibold text-ink">
+        {copy.title}
+      </h2>
+      <p className="mt-0.5 max-w-prose text-caption leading-relaxed text-muted">
+        {detail ?? copy.detail}
       </p>
-      <div className="mt-5">{children}</div>
+
+      <div className="mt-4">
+        {children}
+        {problem && (
+          <div className="mt-3">
+            <InlineError>{problem}</InlineError>
+          </div>
+        )}
+      </div>
     </section>
   );
 }
 
-/**
- * What moved since the browser last looked.
- *
- * Shown at the top of every step rather than only at review: the earlier a
- * customer sees a price change, the cheaper it is for them to walk away,
- * and a change discovered on the confirmation screen reads as a trick.
- */
-function QuoteChanges({ quote }: { quote: Quote }) {
+function QuoteChanges({ quote, moved }: { quote: Quote; moved: PriceMove[] }) {
   const adjusted = quote.lines.filter((l) => l.issues.length > 0);
 
   return (
@@ -1017,6 +1164,18 @@ function QuoteChanges({ quote }: { quote: Quote }) {
         Some lines changed
       </p>
       <ul className="mt-2 space-y-1 text-caption text-muted">
+        {/* First, because it is the one that costs money. A dropped line
+            or a snapped quantity is visible in the basket itself; a price
+            that moved under the customer is not visible anywhere else. */}
+        {moved.map((line) => (
+          <li key={`moved-${line.variantId}`}>
+            <span className="text-ink">{line.title}</span>
+            {line.variantLabel ? ` (${line.variantLabel})` : ""} —{" "}
+            {line.toPaise > line.fromPaise ? "went up" : "came down"} from{" "}
+            <span className="nums">{formatPrice(line.fromPaise)}</span> to{" "}
+            <span className="nums">{formatPrice(line.toPaise)}</span> each.
+          </li>
+        ))}
         {quote.unavailable.map((line) => (
           <li key={line.variantId}>
             <span className="text-ink">{line.productSlug}</span> is no longer
@@ -1035,8 +1194,17 @@ function QuoteChanges({ quote }: { quote: Quote }) {
   );
 }
 
-function Review({
-  address,
+/**
+ * The order as it stands, and the button that places it.
+ *
+ * Was `Review`, the wizard's fourth step. Two things changed with the
+ * page: the "Delivering to" card is gone, because the address picker is
+ * now visible a few centimetres above it and repeating a chosen address
+ * on the same screen is noise; and the button calls `attemptPlace`
+ * rather than `placeOrder`, so pressing it with something unfinished
+ * explains itself instead of silently doing nothing.
+ */
+function OrderSummary({
   quote,
   subtotalPaise,
   savingsPaise,
@@ -1046,7 +1214,6 @@ function Review({
   onConfirm,
   confirmLabel,
 }: {
-  address: Address | null;
   quote: Quote | null;
   subtotalPaise: number;
   savingsPaise: number;
@@ -1058,28 +1225,10 @@ function Review({
 }) {
   return (
     <div className="space-y-5">
-      {address && (
-        <div className="rounded-card border border-line-soft bg-surface p-4">
-          <p className="text-micro font-semibold uppercase tracking-wide text-muted">
-            Delivering to
-          </p>
-          <p className="mt-1.5 text-body-sm leading-relaxed text-ink">
-            {address.line1}
-            {address.line2 ? `, ${address.line2}` : ""}
-            <br />
-            {address.city}, {address.state}{" "}
-            <span className="nums">{address.pincode}</span>
-          </p>
-        </div>
-      )}
-
       {quote && quote.lines.length > 0 && (
         <ul className="divide-y divide-line-hair overflow-hidden rounded-card border border-line-soft bg-surface">
           {quote.lines.map((line) => (
-            <li
-              key={line.variantId}
-              className="flex items-baseline gap-3 px-4 py-3"
-            >
+            <li key={line.variantId} className="flex items-baseline gap-3 px-4 py-3">
               <span className="min-w-0 flex-1">
                 <Link
                   href={`/p/${line.productSlug}`}
@@ -1088,8 +1237,7 @@ function Review({
                   {line.title}
                 </Link>
                 <span className="nums mt-0.5 block text-micro text-faint">
-                  {line.variantLabel} · {formatPrice(line.unitPricePaise)} ×{" "}
-                  {line.qty}
+                  {line.variantLabel} · {formatPrice(line.unitPricePaise)} × {line.qty}
                 </span>
               </span>
               <span className="nums shrink-0 text-body-sm font-semibold text-ink">
@@ -1100,51 +1248,43 @@ function Review({
         </ul>
       )}
 
-      <OrderTotals
-        subtotalPaise={subtotalPaise}
-        savingsPaise={savingsPaise}
-        lineCount={quote?.lines.length ?? 0}
-      />
+      {/* Phones only. On desktop the sticky sidebar carries the same
+          block, and a single page shows both at once — the wizard never
+          did, because the sidebar sat beside a different step. */}
+      <div className="lg:hidden">
+        <OrderTotals
+          subtotalPaise={subtotalPaise}
+          savingsPaise={savingsPaise}
+          lineCount={quote?.lines.length ?? 0}
+        />
+      </div>
 
       {orderError && <InlineError>{orderError}</InlineError>}
 
-      {online ? (
-        <div className="rounded-card border border-accent-edge bg-accent-wash p-4">
-          <p className="flex items-start gap-2 text-body-sm leading-relaxed text-ink">
+      <div className="rounded-card border border-accent-edge bg-accent-wash p-4">
+        <p className="flex items-start gap-2 text-body-sm leading-relaxed text-ink">
+          {online ? (
             <CreditCard className="mt-0.5 size-4 shrink-0 text-accent" />
-            <span>
-              Payment opens in a secure Razorpay window — UPI, card or
-              netbanking, whichever you choose there. Your order is created
-              the moment you press Pay; nothing is charged until you finish
-              in that window.
-            </span>
-          </p>
-          {/* Desktop only, like the step buttons: below `lg` the sticky
-              bar already carries this action. Hidden on the wrapper for the
-              same reason. */}
-          <div className="mt-4 hidden lg:block">
-            <Button block size="lg" loading={placing} onClick={onConfirm}>
-              {confirmLabel}
-            </Button>
-          </div>
-        </div>
-      ) : (
-        <div className="rounded-card border border-accent-edge bg-accent-wash p-4">
-          <p className="flex items-start gap-2 text-body-sm leading-relaxed text-ink">
+          ) : (
             <Headset className="mt-0.5 size-4 shrink-0 text-accent" />
-            <span>
-              Quoin cannot take card payments yet, so this order is confirmed by
-              a person: press below and an expert calls back within the hour to
-              take payment and lock your delivery slots.
-            </span>
-          </p>
-          <div className="mt-4 hidden lg:block">
-            <Button block size="lg" loading={placing} onClick={onConfirm}>
-              Confirm this order
-            </Button>
-          </div>
+          )}
+          <span>
+            {online
+              ? "Payment opens in a secure Razorpay window — UPI, card or netbanking, whichever you choose there. Your order is created the moment you press Pay; nothing is charged until you finish in that window."
+              : "Quoin cannot take card payments yet, so this order is confirmed by a person: press below and an expert calls back within the hour to take payment and lock your delivery slots."}
+          </span>
+        </p>
+        {/* Desktop only: below `lg` the sticky bar already carries this
+            action, and rendering both puts the same button on screen
+            twice. Hidden on a wrapper, not on the Button — `hidden` on
+            the Button loses to its own `inline-flex`, which Tailwind
+            emits later in the stylesheet. */}
+        <div className="mt-4 hidden lg:block">
+          <Button block size="lg" loading={placing} onClick={onConfirm}>
+            {confirmLabel}
+          </Button>
         </div>
-      )}
+      </div>
     </div>
   );
 }

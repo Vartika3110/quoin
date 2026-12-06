@@ -124,6 +124,90 @@ export const COMPANY: CompanyDetails = {
   grievanceOfficer: null,
 };
 
+/** ---- Where a customer paying offline sends the money ----------------- */
+
+/**
+ * The account an offline payment is made into.
+ *
+ * Needed because "Confirm with an expert" is a real payment path and not
+ * a placeholder one: the order is written, nothing is charged, and
+ * `src/lib/support/faq.ts` tells the customer they may settle it "by
+ * UPI, cash, bank transfer or cheque". The site has never said where a
+ * bank transfer should go. Today an expert reads it down the phone,
+ * which works and does not scale, and leaves nothing a customer can
+ * check against later.
+ *
+ * Shape-valid placeholders, so every surface that formats or validates
+ * these lays out correctly before the real values arrive —
+ * `isAccountNumberShaped` and `isIfscShaped` in
+ * `src/lib/vendors/identifiers.ts` both accept what is below. They are
+ * also unmistakably fake, which is the other half of the job.
+ */
+export interface BankDetails {
+  /** The name the bank holds for the account, not the trading name. */
+  accountName: string;
+  /** Nine to eighteen digits. Never formatted with spaces here. */
+  accountNumber: string;
+  /** Four letters, a zero, then six alphanumerics. */
+  ifsc: string;
+  bankName: string;
+  branch: string;
+  /** `null` where no UPI ID is published for collections. */
+  upiVpa: string | null;
+}
+
+/**
+ * True while the values below are placeholders.
+ *
+ * A third manual switch alongside `COMPANY_DETAILS_ARE_SAMPLE` and
+ * `POLICY_IS_SAMPLE`, and for the same reason those are two and not one:
+ * these come from a bank, on a different day, from a different person.
+ *
+ * **This flag carries more weight than the other two.** A placeholder
+ * registered address is a page that reads badly. A placeholder account
+ * number is a customer sending real money into a void, or — worse, since
+ * eleven-digit IFSCs and twelve-digit account numbers are not unique to
+ * this business — into somebody else's account. So it is not enough to
+ * flag these on the page the way the other two are flagged; nothing may
+ * print them at all. That is `publishedBankDetails()` below, and every
+ * surface must go through it rather than reading `BANK_DETAILS` directly.
+ */
+export const BANK_DETAILS_ARE_SAMPLE = true;
+
+export const BANK_DETAILS: BankDetails = {
+  accountName: "SAMPLE — the name the bank holds, from the account opening form",
+  /* Twelve zeros. Shape-valid for `isAccountNumberShaped`, and not a
+     number any bank issues. */
+  accountNumber: "000000000000",
+  /* Shape-valid for `isIfscShaped` — four letters, a zero, six more.
+     "XXXX" is not an allotted bank code. */
+  ifsc: "XXXX0000000",
+  bankName: "SAMPLE — bank not chosen",
+  branch: "SAMPLE — branch not chosen",
+  /* Shape-valid for `isVpaShaped`. Replace or set to null if collections
+     will not take UPI. */
+  upiVpa: "sample@upi",
+};
+
+/**
+ * The bank details, or `null` while they are still placeholders.
+ *
+ * The only sanctioned way to read them for display. Returning `null`
+ * rather than the object with a flag beside it is deliberate: a flag can
+ * be ignored by the next person writing a template, and the failure mode
+ * of ignoring it is a customer paying a stranger. A `null` cannot be
+ * rendered by accident — the caller has to decide what to show instead,
+ * and "ring us for the account details" is a perfectly good answer while
+ * this is unfilled.
+ *
+ * Admin and internal surfaces that need to *show the operator what is
+ * configured* may read `BANK_DETAILS` directly. Nothing a customer can
+ * reach may.
+ */
+export function publishedBankDetails(): BankDetails | null {
+  return BANK_DETAILS_ARE_SAMPLE ? null : BANK_DETAILS;
+}
+
 /**
  * The periods the policy pages quote.
  *

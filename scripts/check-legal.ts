@@ -92,6 +92,13 @@ async function main() {
   const flags = [
     { name: "COMPANY_DETAILS_ARE_SAMPLE", who: "registered name, address, GSTIN, support and grievance contacts" },
     { name: "POLICY_IS_SAMPLE", who: "refund, damage, cancellation and data-retention periods" },
+    /* Not printed on a legal page, unlike the two above, and reported
+       here anyway: this script is what anybody runs to ask "what is
+       still unfilled", and an account number nobody has supplied belongs
+       in that answer. Unlike the others it cannot reach a customer while
+       it is true — `publishedBankDetails()` returns null — so this is a
+       reminder rather than a leak. */
+    { name: "BANK_DETAILS_ARE_SAMPLE", who: "the account offline payments are made into — name, number, IFSC, bank, branch, UPI" },
   ].filter((f) => new RegExp(`export const ${f.name} = true`).test(companySource));
 
   if (outstanding.length === 0 && flags.length === 0) {
@@ -105,9 +112,26 @@ async function main() {
       console.error(`  ${f.name} = true`);
       console.error(`      ${f.who}`);
     }
+    /* Named rather than positional ("the first two…"), because which
+       flags are listed depends on which are still true — and a note
+       describing flags that are not in the list above is exactly the
+       kind of stale instruction this script exists to stop shipping. */
+    const printed = flags.filter((f) => f.name !== "BANK_DETAILS_ARE_SAMPLE");
+    console.error("");
+    if (printed.length > 0) {
+      console.error(
+        `        ${printed.map((f) => f.name).join(" and ")} ${printed.length === 1 ? "is" : "are"} printed on every legal page.`,
+      );
+    }
+    if (flags.some((f) => f.name === "BANK_DETAILS_ARE_SAMPLE")) {
+      console.error(
+        "        BANK_DETAILS_ARE_SAMPLE is withheld from customers while it is\n" +
+          "        true — publishedBankDetails() returns null — so this one is a\n" +
+          "        reminder, not a leak.",
+      );
+    }
     console.error(
-      "\n        Every legal page prints these. Replace the values and set the\n" +
-        "        flag to false in the same commit.\n",
+      "        Replace the values and set the flag to false in the same commit.\n",
     );
   }
 
