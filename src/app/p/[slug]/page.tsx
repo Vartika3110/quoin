@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
 import { AppShell } from "@/components/storefront/AppShell";
 import { ProductCard } from "@/components/storefront/ProductCard";
@@ -12,6 +12,7 @@ import { JsonLd } from "@/components/analytics/JsonLd";
 import { absolute, breadcrumbSchema, productSchema } from "@/lib/seo";
 import { SITE_NAME, SITE_OG_IMAGE, productMetaDescription } from "@/lib/seo/meta";
 import { getProductStock } from "@/lib/data/product-stock";
+import { retiredSlug } from "@/lib/data/retired-slugs";
 import { canVisualise, defaultPlacement } from "@/lib/ai/eligibility";
 import { ProductStickyBar } from "@/components/storefront/product/ProductStickyBar";
 import { Badge } from "@/components/ui/Badge";
@@ -180,12 +181,31 @@ export async function generateMetadata({
 
 export default async function ProductPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<{ option?: string }>;
 }) {
   const { slug } = await params;
   const product = await getProductBySlug(slug);
-  if (!product) notFound();
+  if (!product) {
+    /* A product folded into another listing kept its URL: somebody may
+       have saved it, sent it to a site, or pasted it into a quote. The
+       thing is still for sale, as an option of the listing that
+       absorbed it, so send the reader there with that option chosen
+       rather than telling them it is gone. 308, because it is. */
+    const moved = retiredSlug(slug);
+    if (moved) {
+      permanentRedirect(
+        moved.option
+          ? `/p/${moved.to}?option=${encodeURIComponent(moved.option)}`
+          : `/p/${moved.to}`,
+      );
+    }
+    notFound();
+  }
+  /* Which option to open on, when a link named one. */
+  const { option } = await searchParams;
 
   /* The department first, because the rails are split by its shelves —
      see `getProductRows`. */
@@ -404,7 +424,7 @@ export default async function ProductPage({
               {/* `id` is the sticky bar's scroll target for products
                   whose options must be chosen before adding. */}
               <div id="buy" className="mt-6 scroll-mt-24">
-                <PurchasePanel product={product} />
+                <PurchasePanel product={product} option={option} />
               </div>
 
               {/* Under the buy panel rather than above it: somebody who

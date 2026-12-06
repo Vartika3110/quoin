@@ -42,15 +42,25 @@ import {
 export function PurchasePanel({
   product,
   isPro = false,
+  option,
 }: {
   product: Product;
   isPro?: boolean;
+  /** The variant's SKU to open on, for a link that named one option of
+      several — a redirect from a product that is now an option here, or
+      a shared link to a particular size. Unknown SKUs fall back to the
+      cheapest, which is the price the page quotes. */
+  option?: string;
 }) {
   const router = useRouter();
   const { add } = useCart();
   const toast = useToast();
 
-  const [variantId, setVariantId] = useState(product.variants[0].id);
+  const [variantId, setVariantId] = useState(
+    () =>
+      (option && product.variants.find((v) => v.sku === option)?.id) ||
+      product.variants[0].id,
+  );
   const variant =
     product.variants.find((v) => v.id === variantId) ?? product.variants[0];
 

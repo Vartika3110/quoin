@@ -37,6 +37,7 @@
     "db:copy": "tsx scripts/copy-database.ts",
     "studio:clip": "tsx scripts/attach-studio-clip.ts",
     "catalogue:lists": "tsx scripts/dump-catalogue-lists.ts",
+    "catalogue:retired-slugs": "tsx scripts/write-retired-slugs.ts",
     "db:import-sheet": "tsx prisma/import-approved-sheet.ts"
   },
   "dependencies": {
