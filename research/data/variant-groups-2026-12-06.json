@@ -1,0 +1,1389 @@
+[
+ {
+  "brand": "Supreme",
+  "category": "CPVC, PVC & GI fittings",
+  "varying": [
+   "Size"
+  ],
+  "parentSku": "PIPSUPELB7446K",
+  "parentSlug": "supreme-elbow-pvc-1-inch-pipsupelb7446k",
+  "parentNameWas": "Elbow PVC 1 inch",
+  "parentName": "Elbow PVC",
+  "children": [
+   {
+    "sku": "PIPSUPELB7446K",
+    "name": "Elbow PVC 1 inch",
+    "label": "1 inch",
+    "isParent": true,
+    "price": 18.0
+   },
+   {
+    "sku": "PIPSUPELB0OQFW",
+    "name": "Elbow PVC 5/4 inch",
+    "label": "5/4 inch",
+    "isParent": false,
+    "price": 20.0
+   },
+   {
+    "sku": "PIPSUPELBT5NSS",
+    "name": "Elbow PVC 1.5 inch",
+    "label": "1.5 inch",
+    "isParent": false,
+    "price": 22.0
+   },
+   {
+    "sku": "PIPSUPELBCHP7K",
+    "name": "Elbow PVC 2 inch",
+    "label": "2 inch",
+    "isParent": false,
+    "price": 38.0
+   },
+   {
+    "sku": "PIPSUPELBHGMOV",
+    "name": "Elbow PVC 2.5 inch",
+    "label": "2.5 inch",
+    "isParent": false,
+    "price": 44.0
+   },
+   {
+    "sku": "PIPSUPELB5MS0S",
+    "name": "Elbow PVC 3 inch",
+    "label": "3 inch",
+    "isParent": false,
+    "price": 75.0
+   },
+   {
+    "sku": "PIPSUPELBKJVS4",
+    "name": "Elbow PVC 4 inch",
+    "label": "4 inch",
+    "isParent": false,
+    "price": 191.0
+   },
+   {
+    "sku": "PIPSUPBENHIMIN",
+    "name": "Elbow PVC 6 inch",
+    "label": "6 inch",
+    "isParent": false,
+    "price": 270.0
+   }
+  ]
+ },
+ {
+  "brand": "Supreme",
+  "category": "CPVC, PVC & GI fittings",
+  "varying": [
+   "Size"
+  ],
+  "parentSku": "PIPSUPPIP41TBM",
+  "parentSlug": "supreme-pipe-1ft-pvc-pipsuppip41tbm",
+  "parentNameWas": "Pipe 1ft PVC 5/4 inch",
+  "parentName": "Pipe 1ft PVC",
+  "children": [
+   {
+    "sku": "PIPSUPPIPZGWDB",
+    "name": "Pipe 1ft PVC 1 inch",
+    "label": "1 inch",
+    "isParent": false,
+    "price": 14.0
+   },
+   {
+    "sku": "PIPSUPPIP41TBM",
+    "name": "Pipe 1ft PVC 5/4 inch",
+    "label": "5/4 inch",
+    "isParent": true,
+    "price": 31.0
+   },
+   {
+    "sku": "PIPSUPPIPE07QQ",
+    "name": "Pipe 1ft PVC 1.5 inch",
+    "label": "1.5 inch",
+    "isParent": false,
+    "price": 63.0
+   },
+   {
+    "sku": "PIPSUPPIP6Y2LJ",
+    "name": "Pipe 1ft PVC 2 inch",
+    "label": "2 inch",
+    "isParent": false,
+    "price": 35.0
+   },
+   {
+    "sku": "PIPSUPPIPNYPQ4",
+    "name": "Pipe 1ft PVC 2.5 inch",
+    "label": "2.5 inch",
+    "isParent": false,
+    "price": 47.0
+   },
+   {
+    "sku": "PIPSUPPIPQNFHZ",
+    "name": "Pipe 1ft PVC 3 inch",
+    "label": "3 inch",
+    "isParent": false,
+    "price": 55.0
+   },
+   {
+    "sku": "PIPSUPPIPVQQ07",
+    "name": "Pipe 1ft PVC 4 inch",
+    "label": "4 inch",
+    "isParent": false,
+    "price": 85.0
+   },
+   {
+    "sku": "PIPSUPPIPOHM79",
+    "name": "Pipe 1ft PVC 6 inch",
+    "label": "6 inch",
+    "isParent": false,
+    "price": 200.0
+   }
+  ]
+ },
+ {
+  "brand": "Supreme",
+  "category": "CPVC, PVC & GI fittings",
+  "varying": [
+   "Size"
+  ],
+  "parentSku": "PIPASTENDCW2KL",
+  "parentSlug": "supreme-end-cap-pvc-pipastendcw2kl",
+  "parentNameWas": "End Cap PVC 1.5 inch",
+  "parentName": "End Cap PVC",
+  "children": [
+   {
+    "sku": "PIPASTENDA5TIS",
+    "name": "End Cap PVC 5/4 inch",
+    "label": "5/4 inch",
+    "isParent": false,
+    "price": 41.0
+   },
+   {
+    "sku": "PIPASTENDCW2KL",
+    "name": "End Cap PVC 1.5 inch",
+    "label": "1.5 inch",
+    "isParent": true,
+    "price": 10.0
+   },
+   {
+    "sku": "PIPSUPENDMYJIF",
+    "name": "End Cap PVC 2 inch",
+    "label": "2 inch",
+    "isParent": false,
+    "price": 16.0
+   },
+   {
+    "sku": "PIPSUPENDH2224",
+    "name": "End Cap PVC 3 inch",
+    "label": "3 inch",
+    "isParent": false,
+    "price": 33.0
+   },
+   {
+    "sku": "PIPSUPENDBKYDJ",
+    "name": "End Cap PVC 4 inch",
+    "label": "4 inch",
+    "isParent": false,
+    "price": 62.0
+   },
+   {
+    "sku": "PIPSUPENDXZB8B",
+    "name": "End Cap PVC 6 inch",
+    "label": "6 inch",
+    "isParent": false,
+    "price": 130.0
+   }
+  ]
+ },
+ {
+  "brand": "Astral",
+  "category": "CPVC, PVC & GI fittings",
+  "varying": [
+   "Size"
+  ],
+  "parentSku": "PIPASTSOCWUT74",
+  "parentSlug": "astral-socket-coupler-cpvc-pipastsocwut74",
+  "parentNameWas": "Socket Coupler CPVC 3/4 inch",
+  "parentName": "Socket Coupler CPVC",
+  "children": [
+   {
+    "sku": "PIPASTSOCWJN5Q",
+    "name": "Socket Coupler CPVC 1/2 inch",
+    "label": "1/2 inch",
+    "isParent": false,
+    "price": 12.0
+   },
+   {
+    "sku": "PIPASTSOCWUT74",
+    "name": "Socket Coupler CPVC 3/4 inch",
+    "label": "3/4 inch",
+    "isParent": true,
+    "price": 14.0
+   },
+   {
+    "sku": "PIPASTCOUWAWP2",
+    "name": "Socket Coupler CPVC 1 inch",
+    "label": "1 inch",
+    "isParent": false,
+    "price": 22.0
+   },
+   {
+    "sku": "PIPASTCOUQ49LB",
+    "name": "Socket Coupler CPVC 5/4 inch",
+    "label": "5/4 inch",
+    "isParent": false,
+    "price": 46.0
+   },
+   {
+    "sku": "PIPASTSOCWILVX",
+    "name": "Socket Coupler CPVC 1.5 inch",
+    "label": "1.5 inch",
+    "isParent": false,
+    "price": 83.0
+   },
+   {
+    "sku": "PIPASTSOCKMO10",
+    "name": "Socket Coupler CPVC 2 inch",
+    "label": "2 inch",
+    "isParent": false,
+    "price": 167.0
+   }
+  ]
+ },
+ {
+  "brand": "Supreme",
+  "category": "CPVC, PVC & GI fittings",
+  "varying": [
+   "Size"
+  ],
+  "parentSku": "PIPSUPSOCT289X",
+  "parentSlug": "supreme-socket-coupler-pvc-pipsupsoct289x",
+  "parentNameWas": "Socket Coupler PVC 2 inch",
+  "parentName": "Socket Coupler PVC",
+  "children": [
+   {
+    "sku": "PIPSUPSOC8NE22",
+    "name": "Socket Coupler PVC 1 inch",
+    "label": "1 inch",
+    "isParent": false,
+    "price": 19.0
+   },
+   {
+    "sku": "PIPSUPSOCZ40D0",
+    "name": "Socket Coupler PVC 1.5 inch",
+    "label": "1.5 inch",
+    "isParent": false,
+    "price": 17.0
+   },
+   {
+    "sku": "PIPSUPSOCT289X",
+    "name": "Socket Coupler PVC 2 inch",
+    "label": "2 inch",
+    "isParent": true,
+    "price": 19.0
+   },
+   {
+    "sku": "PIPSUPSOC27CJO",
+    "name": "Socket Coupler PVC 2.5 inch",
+    "label": "2.5 inch",
+    "isParent": false,
+    "price": 45.0
+   },
+   {
+    "sku": "PIPSUPSOCBQD4B",
+    "name": "Socket Coupler PVC 3 inch",
+    "label": "3 inch",
+    "isParent": false,
+    "price": 39.0
+   },
+   {
+    "sku": "PIPSUPSOCUWBX1",
+    "name": "Socket Coupler PVC 4 inch",
+    "label": "4 inch",
+    "isParent": false,
+    "price": 85.0
+   }
+  ]
+ },
+ {
+  "brand": "Astral",
+  "category": "CPVC, PVC & GI fittings",
+  "varying": [
+   "Size"
+  ],
+  "parentSku": "PIPASTTEEC6TNT",
+  "parentSlug": "astral-tee-cpvc-pipastteec6tnt",
+  "parentNameWas": "Tee CPVC 1/2 inch",
+  "parentName": "Tee CPVC",
+  "children": [
+   {
+    "sku": "PIPASTTEEC6TNT",
+    "name": "Tee CPVC 1/2 inch",
+    "label": "1/2 inch",
+    "isParent": true,
+    "price": 19.0
+   },
+   {
+    "sku": "PIPASTTEEH65ZT",
+    "name": "Tee CPVC 3/4 inch",
+    "label": "3/4 inch",
+    "isParent": false,
+    "price": 27.0
+   },
+   {
+    "sku": "PIPASTTEESEB5L",
+    "name": "Tee CPVC 1 inch",
+    "label": "1 inch",
+    "isParent": false,
+    "price": 39.0
+   },
+   {
+    "sku": "PIPASTTEE1VKFU",
+    "name": "Tee CPVC 5/4 inch",
+    "label": "5/4 inch",
+    "isParent": false,
+    "price": 90.0
+   },
+   {
+    "sku": "PIPASTTEE1BFA8",
+    "name": "Tee CPVC 1.5 inch",
+    "label": "1.5 inch",
+    "isParent": false,
+    "price": 159.0
+   },
+   {
+    "sku": "PIPASTTEEM6BEG",
+    "name": "Tee CPVC 2 inch",
+    "label": "2 inch",
+    "isParent": false,
+    "price": 332.0
+   }
+  ]
+ },
+ {
+  "brand": "Supreme",
+  "category": "CPVC, PVC & GI fittings",
+  "varying": [
+   "Size"
+  ],
+  "parentSku": "PIPSUPBENT71OC",
+  "parentSlug": "supreme-bend-45-pvc-pipsupbent71oc",
+  "parentNameWas": "Bend 45 PVC 5/4 inch",
+  "parentName": "Bend 45 PVC",
+  "children": [
+   {
+    "sku": "PIPSUPBENT71OC",
+    "name": "Bend 45 PVC 5/4 inch",
+    "label": "5/4 inch",
+    "isParent": true,
+    "price": 17.0
+   },
+   {
+    "sku": "PIPSUPBEN3KHN7",
+    "name": "Bend 45 PVC 1.5 inch",
+    "label": "1.5 inch",
+    "isParent": false,
+    "price": 39.0
+   },
+   {
+    "sku": "PIPSUPBENZP057",
+    "name": "Bend 45 PVC 3 inch",
+    "label": "3 inch",
+    "isParent": false,
+    "price": 55.0
+   },
+   {
+    "sku": "PIPSUPBENQTB3G",
+    "name": "Bend 45 PVC 4 inch",
+    "label": "4 inch",
+    "isParent": false,
+    "price": 95.0
+   },
+   {
+    "sku": "PIPSUPHAL92SCU",
+    "name": "Bend 45 PVC 6 inch",
+    "label": "6 inch",
+    "isParent": false,
+    "price": 200.0
+   }
+  ]
+ },
+ {
+  "brand": "Dorset",
+  "category": "Hardware & locks",
+  "varying": [
+   "Size"
+  ],
+  "parentSku": "DRADORCHA61HMQ",
+  "parentSlug": "dorset-channel-12-inch-dradorcha61hmq",
+  "parentNameWas": "Channel 12 inch",
+  "parentName": "Channel",
+  "children": [
+   {
+    "sku": "DRADORCHA61HMQ",
+    "name": "Channel 12 inch",
+    "label": "12 inch",
+    "isParent": true,
+    "price": 189.0
+   },
+   {
+    "sku": "DRADORCHAVJ7IS",
+    "name": "Channel 14 inch",
+    "label": "14 inch",
+    "isParent": false,
+    "price": 223.0
+   },
+   {
+    "sku": "CHADOOCHACYESZ",
+    "name": "Channel 16 inch",
+    "label": "16 inch",
+    "isParent": false,
+    "price": 242.0
+   },
+   {
+    "sku": "CHADOOCHALNO24",
+    "name": "Channel 18 inch",
+    "label": "18 inch",
+    "isParent": false,
+    "price": 258.0
+   },
+   {
+    "sku": "CHADOOCHAP2MK4",
+    "name": "Channel 20 inch",
+    "label": "20 inch",
+    "isParent": false,
+    "price": 289.0
+   }
+  ]
+ },
+ {
+  "brand": "Astral",
+  "category": "CPVC, PVC & GI fittings",
+  "varying": [
+   "Size"
+  ],
+  "parentSku": "PIPASTELBN8UB2",
+  "parentSlug": "astral-elbow-cpvc-pipastelbn8ub2",
+  "parentNameWas": "Elbow CPVC 3/4 inch",
+  "parentName": "Elbow CPVC",
+  "children": [
+   {
+    "sku": "PIPASTELBN8UB2",
+    "name": "Elbow CPVC 3/4 inch",
+    "label": "3/4 inch",
+    "isParent": true,
+    "price": 16.0
+   },
+   {
+    "sku": "PIPASTELB445GI",
+    "name": "Elbow CPVC 1 inch",
+    "label": "1 inch",
+    "isParent": false,
+    "price": 31.0
+   },
+   {
+    "sku": "PIPASTELBWBRKU",
+    "name": "Elbow CPVC 5/4 inch",
+    "label": "5/4 inch",
+    "isParent": false,
+    "price": 71.0
+   },
+   {
+    "sku": "PIPASTELBRD5N4",
+    "name": "Elbow CPVC 1.5 inch",
+    "label": "1.5 inch",
+    "isParent": false,
+    "price": 133.0
+   },
+   {
+    "sku": "PIPASTELB0O2VP",
+    "name": "Elbow CPVC 2 inch",
+    "label": "2 inch",
+    "isParent": false,
+    "price": 263.0
+   }
+  ]
+ },
+ {
+  "brand": "Astral",
+  "category": "CPVC, PVC & GI fittings",
+  "varying": [
+   "Size"
+  ],
+  "parentSku": "PIPASTMTAO5FB4",
+  "parentSlug": "astral-mta-brass-cpvc-1-inch-pipastmtao5fb4",
+  "parentNameWas": "MTA Brass CPVC 1 inch",
+  "parentName": "MTA Brass CPVC",
+  "children": [
+   {
+    "sku": "PIPASTMTARA1LU",
+    "name": "MTA Brass CPVC 1/2 inch",
+    "label": "1/2 inch",
+    "isParent": false,
+    "price": 155.0
+   },
+   {
+    "sku": "PIPASTMTAYDK59",
+    "name": "MTA Brass CPVC 3/4 inch",
+    "label": "3/4 inch",
+    "isParent": false,
+    "price": 189.0
+   },
+   {
+    "sku": "PIPASTMTAO5FB4",
+    "name": "MTA Brass CPVC 1 inch",
+    "label": "1 inch",
+    "isParent": true,
+    "price": 354.0
+   },
+   {
+    "sku": "PIPASTMTAV5PJT",
+    "name": "MTA Brass CPVC 5/4 inch",
+    "label": "5/4 inch",
+    "isParent": false,
+    "price": 733.0
+   },
+   {
+    "sku": "PIPASTMTACB93M",
+    "name": "MTA Brass CPVC 2 inch",
+    "label": "2 inch",
+    "isParent": false,
+    "price": 1613.0
+   }
+  ]
+ },
+ {
+  "brand": "Astral",
+  "category": "CPVC, PVC & GI fittings",
+  "varying": [
+   "Size"
+  ],
+  "parentSku": "PIPASTPIP0SQUV",
+  "parentSlug": "astral-pipe-10ft-cpvc-pipastpip0squv",
+  "parentNameWas": "Pipe 10ft CPVC 3/4 inch",
+  "parentName": "Pipe 10ft CPVC",
+  "children": [
+   {
+    "sku": "PIPASTPIP0SQUV",
+    "name": "Pipe 10ft CPVC 3/4 inch",
+    "label": "3/4 inch",
+    "isParent": true,
+    "price": 225.0
+   },
+   {
+    "sku": "PIPASTPIP7ADTF",
+    "name": "Pipe 10ft CPVC 1 inch",
+    "label": "1 inch",
+    "isParent": false,
+    "price": 343.0
+   },
+   {
+    "sku": "PIPASTPIP0Z3D0",
+    "name": "Pipe 10ft CPVC 5/4 inch",
+    "label": "5/4 inch",
+    "isParent": false,
+    "price": 601.0
+   },
+   {
+    "sku": "PIPASTPIPGIX6L",
+    "name": "Pipe 10ft CPVC 1.5 inch",
+    "label": "1.5 inch",
+    "isParent": false,
+    "price": 772.0
+   },
+   {
+    "sku": "PIPASTPIPD5ENC",
+    "name": "Pipe 10ft CPVC 2 inch",
+    "label": "2 inch",
+    "isParent": false,
+    "price": 1340.0
+   }
+  ]
+ },
+ {
+  "brand": "Supreme",
+  "category": "CPVC, PVC & GI fittings",
+  "varying": [
+   "Size"
+  ],
+  "parentSku": "PIPSUPPIP4FNP6",
+  "parentSlug": "supreme-pipe-10ft-pvc-3-inch-pipsuppip4fnp6",
+  "parentNameWas": "Pipe 10ft PVC 3 inch",
+  "parentName": "Pipe 10ft PVC",
+  "children": [
+   {
+    "sku": "PIPSUPPIPRP5O3",
+    "name": "Pipe 10ft PVC 1.5 inch",
+    "label": "1.5 inch",
+    "isParent": false,
+    "price": 598.0
+   },
+   {
+    "sku": "PIPSUPPIPP2GYO",
+    "name": "Pipe 10ft PVC 2.5 inch",
+    "label": "2.5 inch",
+    "isParent": false,
+    "price": 667.0
+   },
+   {
+    "sku": "PIPSUPPIP4FNP6",
+    "name": "Pipe 10ft PVC 3 inch",
+    "label": "3 inch",
+    "isParent": true,
+    "price": 667.0
+   },
+   {
+    "sku": "PIPSUPPIPC6LU2",
+    "name": "Pipe 10ft PVC 4 inch",
+    "label": "4 inch",
+    "isParent": false,
+    "price": 889.0
+   },
+   {
+    "sku": "PIPSUPPIP8I9FO",
+    "name": "Pipe 10ft PVC 6 inch",
+    "label": "6 inch",
+    "isParent": false,
+    "price": 2056.0
+   }
+  ]
+ },
+ {
+  "brand": "Supreme",
+  "category": "CPVC, PVC & GI fittings",
+  "varying": [
+   "Pack"
+  ],
+  "parentSku": "PIPSUPUPVKEKGV",
+  "parentSlug": "supreme-solvent-pvc-60ml-pipsupupvkekgv",
+  "parentNameWas": "Solvent PVC 60ml",
+  "parentName": "Solvent PVC",
+  "children": [
+   {
+    "sku": "PIPSUPUPVKEKGV",
+    "name": "Solvent PVC 60ml",
+    "label": "60ml",
+    "isParent": true,
+    "price": 92.0
+   },
+   {
+    "sku": "PIPSUPUPVOXGQG",
+    "name": "Solvent PVC 100ml",
+    "label": "100ml",
+    "isParent": false,
+    "price": 129.0
+   },
+   {
+    "sku": "PIPSUPUPVO2PA0",
+    "name": "Solvent PVC 250ml",
+    "label": "250ml",
+    "isParent": false,
+    "price": 147.0
+   },
+   {
+    "sku": "PIPSUPUPV30W0X",
+    "name": "Solvent PVC 500ml",
+    "label": "500ml",
+    "isParent": false,
+    "price": 322.0
+   },
+   {
+    "sku": "PIPSUPUPVSV0H0",
+    "name": "Solvent PVC 1000ml",
+    "label": "1000ml",
+    "isParent": false,
+    "price": 572.0
+   }
+  ]
+ },
+ {
+  "brand": "Supreme",
+  "category": "CPVC, PVC & GI fittings",
+  "varying": [
+   "Size"
+  ],
+  "parentSku": "PIPSUPTEEXGR2V",
+  "parentSlug": "supreme-tee-pvc-pipsupteexgr2v",
+  "parentNameWas": "Tee PVC 2 inch",
+  "parentName": "Tee PVC",
+  "children": [
+   {
+    "sku": "PIPSUPTEEPNJMW",
+    "name": "Tee PVC 5/4 inch",
+    "label": "5/4 inch",
+    "isParent": false,
+    "price": 56.0
+   },
+   {
+    "sku": "PIPSUPTEEJD016",
+    "name": "Tee PVC 1.5 inch",
+    "label": "1.5 inch",
+    "isParent": false,
+    "price": 45.0
+   },
+   {
+    "sku": "PIPSUPTEEXGR2V",
+    "name": "Tee PVC 2 inch",
+    "label": "2 inch",
+    "isParent": true,
+    "price": 44.0
+   },
+   {
+    "sku": "PIPSUPTEE6HWT3",
+    "name": "Tee PVC 3 inch",
+    "label": "3 inch",
+    "isParent": false,
+    "price": 91.0
+   },
+   {
+    "sku": "PIPSUPTEEV8QS3",
+    "name": "Tee PVC 4 inch",
+    "label": "4 inch",
+    "isParent": false,
+    "price": 247.0
+   }
+  ]
+ },
+ {
+  "brand": "Astral",
+  "category": "CPVC, PVC & GI fittings",
+  "varying": [
+   "Size"
+  ],
+  "parentSku": "TANASTBALXM2AZ",
+  "parentSlug": "astral-ball-valve-long-handle-cpvc-1-inch-tanastbalxm2az",
+  "parentNameWas": "Ball Valve Long Handle CPVC 1 inch",
+  "parentName": "Ball Valve Long Handle CPVC",
+  "children": [
+   {
+    "sku": "TANASTBALWRM8R",
+    "name": "Ball Valve Long Handle CPVC 3/4 inch",
+    "label": "3/4 inch",
+    "isParent": false,
+    "price": 130.0
+   },
+   {
+    "sku": "TANASTBALXM2AZ",
+    "name": "Ball Valve Long Handle CPVC 1 inch",
+    "label": "1 inch",
+    "isParent": true,
+    "price": 244.0
+   },
+   {
+    "sku": "TANASTBALCVNQQ",
+    "name": "Ball Valve Long Handle CPVC 5/4 inch",
+    "label": "5/4 inch",
+    "isParent": false,
+    "price": 392.0
+   },
+   {
+    "sku": "PIPASTBALC0T8J",
+    "name": "Ball Valve Long Handle CPVC 1.5 inch",
+    "label": "1.5 inch",
+    "isParent": false,
+    "price": 699.0
+   }
+  ]
+ },
+ {
+  "brand": "Supreme",
+  "category": "CPVC, PVC & GI fittings",
+  "varying": [
+   "Size"
+  ],
+  "parentSku": "PIPSUPRED64BKP",
+  "parentSlug": "supreme-reducing-bush-pvc-pipsupred64bkp",
+  "parentNameWas": "Reducing Bush PVC 1.5*5/4 inch",
+  "parentName": "Reducing Bush PVC",
+  "children": [
+   {
+    "sku": "PIPSUPRED64BKP",
+    "name": "Reducing Bush PVC 1.5*5/4 inch",
+    "label": "1.5*5/4 inch",
+    "isParent": true,
+    "price": 26.0
+   },
+   {
+    "sku": "PIPSUPREDS5FFS",
+    "name": "Reducing Bush PVC 2.5*2 inch",
+    "label": "2.5*2 inch",
+    "isParent": false,
+    "price": 34.0
+   },
+   {
+    "sku": "PIPSUPREDMCYGE",
+    "name": "Reducing Bush PVC 3*2.5 inch",
+    "label": "3*2.5 inch",
+    "isParent": false,
+    "price": 34.0
+   },
+   {
+    "sku": "PIPSUPREDIZK9U",
+    "name": "Reducing Bush PVC 4*1.5 inch",
+    "label": "4*1.5 inch",
+    "isParent": false,
+    "price": 78.0
+   }
+  ]
+ },
+ {
+  "brand": "Astral",
+  "category": "CPVC, PVC & GI fittings",
+  "varying": [
+   "Pack"
+  ],
+  "parentSku": "PIPASTSOL5H7AH",
+  "parentSlug": "astral-solvent-cpvc-50ml-pipastsol5h7ah",
+  "parentNameWas": "Solvent CPVC 50ml",
+  "parentName": "Solvent CPVC",
+  "children": [
+   {
+    "sku": "PIPASTSOL5H7AH",
+    "name": "Solvent CPVC 50ml",
+    "label": "50ml",
+    "isParent": true,
+    "price": 109.0
+   },
+   {
+    "sku": "PIPASTSOLON40D",
+    "name": "Solvent CPVC 100ml",
+    "label": "100ml",
+    "isParent": false,
+    "price": 151.0
+   },
+   {
+    "sku": "PIPASTSOLY4PP8",
+    "name": "Solvent CPVC 200ml",
+    "label": "200ml",
+    "isParent": false,
+    "price": 267.0
+   },
+   {
+    "sku": "PIPASTSOLYMGQ2",
+    "name": "Solvent CPVC 500ml",
+    "label": "500ml",
+    "isParent": false,
+    "price": 535.0
+   }
+  ]
+ },
+ {
+  "brand": "Dorset",
+  "category": "Hardware & locks",
+  "varying": [
+   "Finish"
+  ],
+  "parentSku": "DOODORZAMABH5K",
+  "parentSlug": "dorset-zamor-mortise-handle-with-lock-cb-doodorzamabh5k",
+  "parentNameWas": "Zamor mortise handle with lock CB",
+  "parentName": "Zamor mortise handle with lock",
+  "children": [
+   {
+    "sku": "DOODORZAMNSMIJ",
+    "name": "Zamor mortise handle with lock Antique",
+    "label": "Antique",
+    "isParent": false,
+    "price": 1889.0
+   },
+   {
+    "sku": "DOODORZAMIC3G1",
+    "name": "Zamor mortise handle with lock Black",
+    "label": "Black",
+    "isParent": false,
+    "price": 2112.0
+   },
+   {
+    "sku": "DOODORZAMABH5K",
+    "name": "Zamor mortise handle with lock CB",
+    "label": "CB",
+    "isParent": true,
+    "price": 2223.0
+   },
+   {
+    "sku": "DOODORZAMZMXM0",
+    "name": "Zamor mortise handle with lock SN",
+    "label": "SN",
+    "isParent": false,
+    "price": 1889.0
+   }
+  ]
+ },
+ {
+  "brand": "Astral",
+  "category": "CPVC, PVC & GI fittings",
+  "varying": [
+   "Size"
+  ],
+  "parentSku": "PIPASTFTA54E49",
+  "parentSlug": "astral-fta-brass-cpvc-pipastfta54e49",
+  "parentNameWas": "FTA Brass CPVC 3/4 inch",
+  "parentName": "FTA Brass CPVC",
+  "children": [
+   {
+    "sku": "PIPASTFTA54E49",
+    "name": "FTA Brass CPVC 3/4 inch",
+    "label": "3/4 inch",
+    "isParent": true,
+    "price": 192.0
+   },
+   {
+    "sku": "PIPASTFTADQSL6",
+    "name": "FTA Brass CPVC 1 inch",
+    "label": "1 inch",
+    "isParent": false,
+    "price": 417.0
+   },
+   {
+    "sku": "PIPASTFTACBGBY",
+    "name": "FTA Brass CPVC 2 inch",
+    "label": "2 inch",
+    "isParent": false,
+    "price": 1396.0
+   }
+  ]
+ },
+ {
+  "brand": "Dorset",
+  "category": "Hardware & locks",
+  "varying": [
+   "Crank"
+  ],
+  "parentSku": "HINDOOHINBM5UH",
+  "parentSlug": "dorset-hinge-hindoohinbm5uh",
+  "parentNameWas": "Hinge 0 crank",
+  "parentName": "Hinge",
+  "children": [
+   {
+    "sku": "HINDOOHINBM5UH",
+    "name": "Hinge 0 crank",
+    "label": "0 crank",
+    "isParent": true,
+    "price": 160.0
+   },
+   {
+    "sku": "HINDORHINCM1RD",
+    "name": "Hinge 8 crank",
+    "label": "8 crank",
+    "isParent": false,
+    "price": 170.0
+   },
+   {
+    "sku": "HINDOOHINDZCF1",
+    "name": "Hinge 18 crank",
+    "label": "18 crank",
+    "isParent": false,
+    "price": 236.0
+   }
+  ]
+ },
+ {
+  "brand": "Supreme",
+  "category": "CPVC, PVC & GI fittings",
+  "varying": [
+   "Size"
+  ],
+  "parentSku": "PIPSUPNAHQMZR4",
+  "parentSlug": "supreme-nahani-trap-pvc-3-inch-pipsupnahqmzr4",
+  "parentNameWas": "Nahani Trap PVC 3 inch",
+  "parentName": "Nahani Trap PVC",
+  "children": [
+   {
+    "sku": "PIPSUPNTRP6KOW",
+    "name": "Nahani Trap PVC 2.5 inch",
+    "label": "2.5 inch",
+    "isParent": false,
+    "price": 65.0
+   },
+   {
+    "sku": "PIPSUPNAHQMZR4",
+    "name": "Nahani Trap PVC 3 inch",
+    "label": "3 inch",
+    "isParent": true,
+    "price": 96.0
+   },
+   {
+    "sku": "PIPSUPNAHLGCNX",
+    "name": "Nahani Trap PVC 4 inch",
+    "label": "4 inch",
+    "isParent": false,
+    "price": 97.0
+   }
+  ]
+ },
+ {
+  "brand": "Astral",
+  "category": "CPVC, PVC & GI fittings",
+  "varying": [
+   "Length"
+  ],
+  "parentSku": "PIPASTPIPNCHX7",
+  "parentSlug": "astral-pipe-10ft-pvc-pipastpipnchx7",
+  "parentNameWas": "Pipe 10ft PVC 4 inch",
+  "parentName": "Pipe PVC 4 inch",
+  "children": [
+   {
+    "sku": "PIPASTPIPAMMDH",
+    "name": "Pipe 1ft PVC 4 inch",
+    "label": "1ft",
+    "isParent": false,
+    "price": 73.0
+   },
+   {
+    "sku": "PIPASTPIPNCHX7",
+    "name": "Pipe 10ft PVC 4 inch",
+    "label": "10ft",
+    "isParent": true,
+    "price": 850.0
+   },
+   {
+    "sku": "PIPASTPIP2B1EZ",
+    "name": "Pipe 20ft PVC 4 inch",
+    "label": "20ft",
+    "isParent": false,
+    "price": 1475.0
+   }
+  ]
+ },
+ {
+  "brand": "Astral",
+  "category": "CPVC, PVC & GI fittings",
+  "varying": [
+   "Size"
+  ],
+  "parentSku": "PIPASTREDCBHB9",
+  "parentSlug": "astral-reducing-bush-cpvc-pipastredcbhb9",
+  "parentNameWas": "Reducing Bush CPVC 3/4*1/2 inch",
+  "parentName": "Reducing Bush CPVC",
+  "children": [
+   {
+    "sku": "PIPASTREDCBHB9",
+    "name": "Reducing Bush CPVC 3/4*1/2 inch",
+    "label": "3/4*1/2 inch",
+    "isParent": true,
+    "price": 12.0
+   },
+   {
+    "sku": "PIPASTREDODQBN",
+    "name": "Reducing Bush CPVC 1*3/4 inch",
+    "label": "1*3/4 inch",
+    "isParent": false,
+    "price": 19.0
+   },
+   {
+    "sku": "PIPASTREDYEY5P",
+    "name": "Reducing Bush CPVC 5/4*1 inch",
+    "label": "5/4*1 inch",
+    "isParent": false,
+    "price": 31.0
+   }
+  ]
+ },
+ {
+  "brand": "Supreme",
+  "category": "CPVC, PVC & GI fittings",
+  "varying": [
+   "Size"
+  ],
+  "parentSku": "pvc tee",
+  "parentSlug": "supreme-reducing-tee-pvc-3-2-inch-pvc-tee",
+  "parentNameWas": "Reducing Tee PVC 3*2 inch",
+  "parentName": "Reducing Tee PVC",
+  "children": [
+   {
+    "sku": "pvc tee",
+    "name": "Reducing Tee PVC 3*2 inch",
+    "label": "3*2 inch",
+    "isParent": true,
+    "price": 106.0
+   },
+   {
+    "sku": "PIPSUPREDH7BSV",
+    "name": "Reducing Tee PVC 4*3 inch",
+    "label": "4*3 inch",
+    "isParent": false,
+    "price": 155.0
+   },
+   {
+    "sku": "PIPSUPRED26JB2",
+    "name": "Reducing Tee PVC 6*4 inch",
+    "label": "6*4 inch",
+    "isParent": false,
+    "price": 370.0
+   }
+  ]
+ },
+ {
+  "brand": "Astral",
+  "category": "CPVC, PVC & GI fittings",
+  "varying": [
+   "Size"
+  ],
+  "parentSku": "PIPASTUNIE01IM",
+  "parentSlug": "astral-union-cpvc-1-inch-pipastunie01im",
+  "parentNameWas": "Union CPVC 1 inch",
+  "parentName": "Union CPVC",
+  "children": [
+   {
+    "sku": "PIPASTUNIE01IM",
+    "name": "Union CPVC 1 inch",
+    "label": "1 inch",
+    "isParent": true,
+    "price": 91.0
+   },
+   {
+    "sku": "PIPASTUNIVF9M7",
+    "name": "Union CPVC 1.5 inch",
+    "label": "1.5 inch",
+    "isParent": false,
+    "price": 244.0
+   },
+   {
+    "sku": "PIPASTUNIZ170Q",
+    "name": "Union CPVC 2 inch",
+    "label": "2 inch",
+    "isParent": false,
+    "price": 440.0
+   }
+  ]
+ },
+ {
+  "brand": "Asian Paints",
+  "category": "Paints & finishes",
+  "varying": [
+   "Finish"
+  ],
+  "parentSku": "M2GQK",
+  "parentSlug": "asian-paints-asian-paints-woodtech-melamyne-matt-m2gqk",
+  "parentNameWas": "Asian Paints WoodTech Melamyne Matt",
+  "parentName": "Asian Paints WoodTech Melamyne",
+  "children": [
+   {
+    "sku": "DJSHS",
+    "name": "Asian Paints WoodTech Melamyne Glossy",
+    "label": "Glossy",
+    "isParent": false,
+    "price": 370.0
+   },
+   {
+    "sku": "M2GQK",
+    "name": "Asian Paints WoodTech Melamyne Matt",
+    "label": "Matt",
+    "isParent": true,
+    "price": 390.0
+   }
+  ]
+ },
+ {
+  "brand": "Asian Paints",
+  "category": "Paints & finishes",
+  "varying": [
+   "Finish"
+  ],
+  "parentSku": "X7P3F",
+  "parentSlug": "asian-paints-asian-paints-woodtech-pu-exterior-matt-x7p3f",
+  "parentNameWas": "Asian Paints WoodTech PU Exterior Matt",
+  "parentName": "Asian Paints WoodTech PU Exterior",
+  "children": [
+   {
+    "sku": "4AUUJ",
+    "name": "Asian Paints WoodTech PU Exterior Glossy",
+    "label": "Glossy",
+    "isParent": false,
+    "price": 920.0
+   },
+   {
+    "sku": "X7P3F",
+    "name": "Asian Paints WoodTech PU Exterior Matt",
+    "label": "Matt",
+    "isParent": true,
+    "price": 900.0
+   }
+  ]
+ },
+ {
+  "brand": "Asian Paints",
+  "category": "Paints & finishes",
+  "varying": [
+   "Finish"
+  ],
+  "parentSku": "5NWJ2",
+  "parentSlug": "asian-paints-asian-paints-woodtech-pu-interior-matt-5nwj2",
+  "parentNameWas": "Asian Paints WoodTech PU Interior Matt",
+  "parentName": "Asian Paints WoodTech PU Interior",
+  "children": [
+   {
+    "sku": "Z4YGS",
+    "name": "Asian Paints WoodTech PU Interior Glossy",
+    "label": "Glossy",
+    "isParent": false,
+    "price": 800.0
+   },
+   {
+    "sku": "5NWJ2",
+    "name": "Asian Paints WoodTech PU Interior Matt",
+    "label": "Matt",
+    "isParent": true,
+    "price": 820.0
+   }
+  ]
+ },
+ {
+  "brand": "Astral",
+  "category": "CPVC, PVC & GI fittings",
+  "varying": [
+   "Size"
+  ],
+  "parentSku": "PIPASTENDM83BN",
+  "parentSlug": "astral-end-cap-cpvc-pipastendm83bn",
+  "parentNameWas": "End Cap CPVC 3/4 inch",
+  "parentName": "End Cap CPVC",
+  "children": [
+   {
+    "sku": "PIPASTENDM83BN",
+    "name": "End Cap CPVC 3/4 inch",
+    "label": "3/4 inch",
+    "isParent": true,
+    "price": 13.0
+   },
+   {
+    "sku": "PIPASTENDPNBE4",
+    "name": "End Cap CPVC 1 inch",
+    "label": "1 inch",
+    "isParent": false,
+    "price": 20.0
+   }
+  ]
+ },
+ {
+  "brand": "Dorset",
+  "category": "Hardware & locks",
+  "varying": [
+   "Size"
+  ],
+  "parentSku": "DOODORKAI259E4",
+  "parentSlug": "dorset-kaira-mortise-handle-with-lock-8-inch-doodorkai259e4",
+  "parentNameWas": "Kaira mortise handle with lock 8 inch",
+  "parentName": "Kaira mortise handle with lock",
+  "children": [
+   {
+    "sku": "DOODORKAI259E4",
+    "name": "Kaira mortise handle with lock 8 inch",
+    "label": "8 inch",
+    "isParent": true,
+    "price": 1834.0
+   },
+   {
+    "sku": "DOODORKAI8ZSWF",
+    "name": "Kaira mortise handle with lock 10 inch",
+    "label": "10 inch",
+    "isParent": false,
+    "price": 2389.0
+   }
+  ]
+ },
+ {
+  "brand": "Astral",
+  "category": "CPVC, PVC & GI fittings",
+  "varying": [
+   "Size"
+  ],
+  "parentSku": "PIPASTREDMT9AR",
+  "parentSlug": "astral-reducing-mta-brass-cpvc-1-3-4-inch-pipastredmt9ar",
+  "parentNameWas": "Reducing MTA Brass CPVC 1*3/4 inch",
+  "parentName": "Reducing MTA Brass CPVC",
+  "children": [
+   {
+    "sku": "PIPASTREDO9CCP",
+    "name": "Reducing MTA Brass CPVC 3/4*1/2 inch",
+    "label": "3/4*1/2 inch",
+    "isParent": false,
+    "price": 149.0
+   },
+   {
+    "sku": "PIPASTREDMT9AR",
+    "name": "Reducing MTA Brass CPVC 1*3/4 inch",
+    "label": "1*3/4 inch",
+    "isParent": true,
+    "price": 215.0
+   }
+  ]
+ },
+ {
+  "brand": "Astral",
+  "category": "CPVC, PVC & GI fittings",
+  "varying": [
+   "Size"
+  ],
+  "parentSku": "PIPASTTANR8PI0",
+  "parentSlug": "astral-tank-nipple-cpvc-1-inch-pipasttanr8pi0",
+  "parentNameWas": "Tank nipple CPVC 1 inch",
+  "parentName": "Tank nipple CPVC",
+  "children": [
+   {
+    "sku": "PIPASTTANR8PI0",
+    "name": "Tank nipple CPVC 1 inch",
+    "label": "1 inch",
+    "isParent": true,
+    "price": 83.0
+   },
+   {
+    "sku": "TANASTTANY9CCE",
+    "name": "Tank nipple CPVC 2 inch",
+    "label": "2 inch",
+    "isParent": false,
+    "price": 268.0
+   }
+  ]
+ },
+ {
+  "brand": "Dorset",
+  "category": "Hardware & locks",
+  "varying": [
+   "Size"
+  ],
+  "parentSku": "DOODORTEXIQ7TL",
+  "parentSlug": "dorset-texa-mortise-handle-with-lock-8-inch-doodortexiq7tl",
+  "parentNameWas": "Texa mortise handle with lock 8 inch",
+  "parentName": "Texa mortise handle with lock",
+  "children": [
+   {
+    "sku": "DOODORTEXIQ7TL",
+    "name": "Texa mortise handle with lock 8 inch",
+    "label": "8 inch",
+    "isParent": true,
+    "price": 1834.0
+   },
+   {
+    "sku": "DOODORTEXGMX84",
+    "name": "Texa mortise handle with lock 10 inch",
+    "label": "10 inch",
+    "isParent": false,
+    "price": 2389.0
+   }
+  ]
+ },
+ {
+  "brand": "Supreme",
+  "category": "CPVC, PVC & GI fittings",
+  "varying": [
+   "Size"
+  ],
+  "parentSku": "PIPSUPYTELWOUU",
+  "parentSlug": "supreme-y-tee-pvc-pipsupytelwouu",
+  "parentNameWas": "Y Tee PVC 4 inch",
+  "parentName": "Y Tee PVC",
+  "children": [
+   {
+    "sku": "PIPSUPYTE24EEZ",
+    "name": "Y Tee PVC 3 inch",
+    "label": "3 inch",
+    "isParent": false,
+    "price": 112.0
+   },
+   {
+    "sku": "PIPSUPYTELWOUU",
+    "name": "Y Tee PVC 4 inch",
+    "label": "4 inch",
+    "isParent": true,
+    "price": 172.0
+   }
+  ]
+ }
+]

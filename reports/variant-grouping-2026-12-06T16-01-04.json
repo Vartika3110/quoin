@@ -1,0 +1,1628 @@
+{
+ "writtenAt": "2026-12-06T15:59:47.094Z",
+ "plan": "research/data/variant-groups-2026-12-06.json",
+ "products": [
+  {
+   "sku": "PIPSUPELB7446K",
+   "name": "Elbow PVC 1 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPELB0OQFW",
+   "name": "Elbow PVC 5/4 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPELBT5NSS",
+   "name": "Elbow PVC 1.5 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPELBCHP7K",
+   "name": "Elbow PVC 2 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPELBHGMOV",
+   "name": "Elbow PVC 2.5 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPELB5MS0S",
+   "name": "Elbow PVC 3 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPELBKJVS4",
+   "name": "Elbow PVC 4 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPBENHIMIN",
+   "name": "Elbow PVC 6 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPPIP41TBM",
+   "name": "Pipe 1ft PVC 5/4 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPPIPZGWDB",
+   "name": "Pipe 1ft PVC 1 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPPIPE07QQ",
+   "name": "Pipe 1ft PVC 1.5 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPPIP6Y2LJ",
+   "name": "Pipe 1ft PVC 2 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPPIPNYPQ4",
+   "name": "Pipe 1ft PVC 2.5 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPPIPQNFHZ",
+   "name": "Pipe 1ft PVC 3 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPPIPVQQ07",
+   "name": "Pipe 1ft PVC 4 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPPIPOHM79",
+   "name": "Pipe 1ft PVC 6 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTENDCW2KL",
+   "name": "End Cap PVC 1.5 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTENDA5TIS",
+   "name": "End Cap PVC 5/4 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPENDMYJIF",
+   "name": "End Cap PVC 2 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPENDH2224",
+   "name": "End Cap PVC 3 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPENDBKYDJ",
+   "name": "End Cap PVC 4 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPENDXZB8B",
+   "name": "End Cap PVC 6 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTSOCWUT74",
+   "name": "Socket Coupler CPVC 3/4 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTSOCWJN5Q",
+   "name": "Socket Coupler CPVC 1/2 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTCOUWAWP2",
+   "name": "Socket Coupler CPVC 1 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTCOUQ49LB",
+   "name": "Socket Coupler CPVC 5/4 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTSOCWILVX",
+   "name": "Socket Coupler CPVC 1.5 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTSOCKMO10",
+   "name": "Socket Coupler CPVC 2 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPSOCT289X",
+   "name": "Socket Coupler PVC 2 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPSOC8NE22",
+   "name": "Socket Coupler PVC 1 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPSOCZ40D0",
+   "name": "Socket Coupler PVC 1.5 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPSOC27CJO",
+   "name": "Socket Coupler PVC 2.5 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPSOCBQD4B",
+   "name": "Socket Coupler PVC 3 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPSOCUWBX1",
+   "name": "Socket Coupler PVC 4 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTTEEC6TNT",
+   "name": "Tee CPVC 1/2 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTTEEH65ZT",
+   "name": "Tee CPVC 3/4 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTTEESEB5L",
+   "name": "Tee CPVC 1 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTTEE1VKFU",
+   "name": "Tee CPVC 5/4 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTTEE1BFA8",
+   "name": "Tee CPVC 1.5 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTTEEM6BEG",
+   "name": "Tee CPVC 2 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPBENT71OC",
+   "name": "Bend 45 PVC 5/4 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPBEN3KHN7",
+   "name": "Bend 45 PVC 1.5 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPBENZP057",
+   "name": "Bend 45 PVC 3 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPBENQTB3G",
+   "name": "Bend 45 PVC 4 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPHAL92SCU",
+   "name": "Bend 45 PVC 6 inch",
+   "isActive": true
+  },
+  {
+   "sku": "DRADORCHA61HMQ",
+   "name": "Channel 12 inch",
+   "isActive": true
+  },
+  {
+   "sku": "DRADORCHAVJ7IS",
+   "name": "Channel 14 inch",
+   "isActive": true
+  },
+  {
+   "sku": "CHADOOCHACYESZ",
+   "name": "Channel 16 inch",
+   "isActive": true
+  },
+  {
+   "sku": "CHADOOCHALNO24",
+   "name": "Channel 18 inch",
+   "isActive": true
+  },
+  {
+   "sku": "CHADOOCHAP2MK4",
+   "name": "Channel 20 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTELBN8UB2",
+   "name": "Elbow CPVC 3/4 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTELB445GI",
+   "name": "Elbow CPVC 1 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTELBWBRKU",
+   "name": "Elbow CPVC 5/4 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTELBRD5N4",
+   "name": "Elbow CPVC 1.5 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTELB0O2VP",
+   "name": "Elbow CPVC 2 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTMTAO5FB4",
+   "name": "MTA Brass CPVC 1 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTMTARA1LU",
+   "name": "MTA Brass CPVC 1/2 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTMTAYDK59",
+   "name": "MTA Brass CPVC 3/4 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTMTAV5PJT",
+   "name": "MTA Brass CPVC 5/4 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTMTACB93M",
+   "name": "MTA Brass CPVC 2 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTPIP0SQUV",
+   "name": "Pipe 10ft CPVC 3/4 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTPIP7ADTF",
+   "name": "Pipe 10ft CPVC 1 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTPIP0Z3D0",
+   "name": "Pipe 10ft CPVC 5/4 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTPIPGIX6L",
+   "name": "Pipe 10ft CPVC 1.5 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTPIPD5ENC",
+   "name": "Pipe 10ft CPVC 2 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPPIP4FNP6",
+   "name": "Pipe 10ft PVC 3 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPPIPRP5O3",
+   "name": "Pipe 10ft PVC 1.5 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPPIPP2GYO",
+   "name": "Pipe 10ft PVC 2.5 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPPIPC6LU2",
+   "name": "Pipe 10ft PVC 4 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPPIP8I9FO",
+   "name": "Pipe 10ft PVC 6 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPUPVKEKGV",
+   "name": "Solvent PVC 60ml",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPUPVOXGQG",
+   "name": "Solvent PVC 100ml",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPUPVO2PA0",
+   "name": "Solvent PVC 250ml",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPUPV30W0X",
+   "name": "Solvent PVC 500ml",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPUPVSV0H0",
+   "name": "Solvent PVC 1000ml",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPTEEXGR2V",
+   "name": "Tee PVC 2 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPTEEPNJMW",
+   "name": "Tee PVC 5/4 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPTEEJD016",
+   "name": "Tee PVC 1.5 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPTEE6HWT3",
+   "name": "Tee PVC 3 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPTEEV8QS3",
+   "name": "Tee PVC 4 inch",
+   "isActive": true
+  },
+  {
+   "sku": "TANASTBALXM2AZ",
+   "name": "Ball Valve Long Handle CPVC 1 inch",
+   "isActive": true
+  },
+  {
+   "sku": "TANASTBALWRM8R",
+   "name": "Ball Valve Long Handle CPVC 3/4 inch",
+   "isActive": true
+  },
+  {
+   "sku": "TANASTBALCVNQQ",
+   "name": "Ball Valve Long Handle CPVC 5/4 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTBALC0T8J",
+   "name": "Ball Valve Long Handle CPVC 1.5 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPRED64BKP",
+   "name": "Reducing Bush PVC 1.5*5/4 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPREDS5FFS",
+   "name": "Reducing Bush PVC 2.5*2 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPREDMCYGE",
+   "name": "Reducing Bush PVC 3*2.5 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPREDIZK9U",
+   "name": "Reducing Bush PVC 4*1.5 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTSOL5H7AH",
+   "name": "Solvent CPVC 50ml",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTSOLON40D",
+   "name": "Solvent CPVC 100ml",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTSOLY4PP8",
+   "name": "Solvent CPVC 200ml",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTSOLYMGQ2",
+   "name": "Solvent CPVC 500ml",
+   "isActive": true
+  },
+  {
+   "sku": "DOODORZAMABH5K",
+   "name": "Zamor mortise handle with lock CB",
+   "isActive": true
+  },
+  {
+   "sku": "DOODORZAMNSMIJ",
+   "name": "Zamor mortise handle with lock Antique",
+   "isActive": true
+  },
+  {
+   "sku": "DOODORZAMIC3G1",
+   "name": "Zamor mortise handle with lock Black",
+   "isActive": true
+  },
+  {
+   "sku": "DOODORZAMZMXM0",
+   "name": "Zamor mortise handle with lock SN",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTFTA54E49",
+   "name": "FTA Brass CPVC 3/4 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTFTADQSL6",
+   "name": "FTA Brass CPVC 1 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTFTACBGBY",
+   "name": "FTA Brass CPVC 2 inch",
+   "isActive": true
+  },
+  {
+   "sku": "HINDOOHINBM5UH",
+   "name": "Hinge 0 crank",
+   "isActive": true
+  },
+  {
+   "sku": "HINDORHINCM1RD",
+   "name": "Hinge 8 crank",
+   "isActive": true
+  },
+  {
+   "sku": "HINDOOHINDZCF1",
+   "name": "Hinge 18 crank",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPNAHQMZR4",
+   "name": "Nahani Trap PVC 3 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPNTRP6KOW",
+   "name": "Nahani Trap PVC 2.5 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPNAHLGCNX",
+   "name": "Nahani Trap PVC 4 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTPIPNCHX7",
+   "name": "Pipe 10ft PVC 4 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTPIPAMMDH",
+   "name": "Pipe 1ft PVC 4 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTPIP2B1EZ",
+   "name": "Pipe 20ft PVC 4 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTREDCBHB9",
+   "name": "Reducing Bush CPVC 3/4*1/2 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTREDODQBN",
+   "name": "Reducing Bush CPVC 1*3/4 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTREDYEY5P",
+   "name": "Reducing Bush CPVC 5/4*1 inch",
+   "isActive": true
+  },
+  {
+   "sku": "pvc tee",
+   "name": "Reducing Tee PVC 3*2 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPREDH7BSV",
+   "name": "Reducing Tee PVC 4*3 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPRED26JB2",
+   "name": "Reducing Tee PVC 6*4 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTUNIE01IM",
+   "name": "Union CPVC 1 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTUNIVF9M7",
+   "name": "Union CPVC 1.5 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTUNIZ170Q",
+   "name": "Union CPVC 2 inch",
+   "isActive": true
+  },
+  {
+   "sku": "M2GQK",
+   "name": "Asian Paints WoodTech Melamyne Matt",
+   "isActive": true
+  },
+  {
+   "sku": "DJSHS",
+   "name": "Asian Paints WoodTech Melamyne Glossy",
+   "isActive": true
+  },
+  {
+   "sku": "X7P3F",
+   "name": "Asian Paints WoodTech PU Exterior Matt",
+   "isActive": true
+  },
+  {
+   "sku": "4AUUJ",
+   "name": "Asian Paints WoodTech PU Exterior Glossy",
+   "isActive": true
+  },
+  {
+   "sku": "5NWJ2",
+   "name": "Asian Paints WoodTech PU Interior Matt",
+   "isActive": true
+  },
+  {
+   "sku": "Z4YGS",
+   "name": "Asian Paints WoodTech PU Interior Glossy",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTENDM83BN",
+   "name": "End Cap CPVC 3/4 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTENDPNBE4",
+   "name": "End Cap CPVC 1 inch",
+   "isActive": true
+  },
+  {
+   "sku": "DOODORKAI259E4",
+   "name": "Kaira mortise handle with lock 8 inch",
+   "isActive": true
+  },
+  {
+   "sku": "DOODORKAI8ZSWF",
+   "name": "Kaira mortise handle with lock 10 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTREDMT9AR",
+   "name": "Reducing MTA Brass CPVC 1*3/4 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTREDO9CCP",
+   "name": "Reducing MTA Brass CPVC 3/4*1/2 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPASTTANR8PI0",
+   "name": "Tank nipple CPVC 1 inch",
+   "isActive": true
+  },
+  {
+   "sku": "TANASTTANY9CCE",
+   "name": "Tank nipple CPVC 2 inch",
+   "isActive": true
+  },
+  {
+   "sku": "DOODORTEXIQ7TL",
+   "name": "Texa mortise handle with lock 8 inch",
+   "isActive": true
+  },
+  {
+   "sku": "DOODORTEXGMX84",
+   "name": "Texa mortise handle with lock 10 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPYTELWOUU",
+   "name": "Y Tee PVC 4 inch",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPYTE24EEZ",
+   "name": "Y Tee PVC 3 inch",
+   "isActive": true
+  }
+ ],
+ "variants": [
+  {
+   "id": "cmxamn2ce0082id40ajwozifz",
+   "sku": "PIPSUPELB7446K-STD",
+   "productId": "cmxamn2890080id40o20fykg9",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamn2ow0086id40ncf6r6vt",
+   "sku": "PIPSUPELB0OQFW-STD",
+   "productId": "cmxamn2kp0084id40ppcd2z1q",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamn31n008aid40kghvbuhd",
+   "sku": "PIPSUPELBT5NSS-STD",
+   "productId": "cmxamn2xa0088id40t7zbisbd",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamn3eb008eid408q9c45of",
+   "sku": "PIPSUPELBCHP7K-STD",
+   "productId": "cmxamn3a4008cid40p6ehqh5e",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamn3qv008iid407bp6k4wk",
+   "sku": "PIPSUPELBHGMOV-STD",
+   "productId": "cmxamn3mo008gid40s6ydzzua",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamn442008mid4002yg03o4",
+   "sku": "PIPSUPELB5MS0S-STD",
+   "productId": "cmxamn3zx008kid40ecst80a4",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamn4gj008qid40jfjyjaqt",
+   "sku": "PIPSUPELBKJVS4-STD",
+   "productId": "cmxamn4cb008oid40cz8kkt9a",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamn4sw008uid40j49o1gfe",
+   "sku": "PIPSUPBENHIMIN-STD",
+   "productId": "cmxamn4op008sid40c505t7wy",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamnbhn00aoid40q7th617z",
+   "sku": "PIPSUPPIPZGWDB-STD",
+   "productId": "cmxamnbdg00amid40nuvodju8",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmty2l48w00bxidmer7fytcqq",
+   "sku": "PIPSUPPIP41TBM-STD",
+   "productId": "cmty2l44c00bvidmexj5203kz",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamnd7u00b6id4096g23wht",
+   "sku": "PIPSUPPIPE07QQ-STD",
+   "productId": "cmxamnd3q00b4id40fdpu1r12",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamnc6s00auid40r5pldrxy",
+   "sku": "PIPSUPPIP6Y2LJ-STD",
+   "productId": "cmxamnc2i00asid40wowhnh3w",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamncj700ayid40qei1qzod",
+   "sku": "PIPSUPPIPNYPQ4-STD",
+   "productId": "cmxamncf100awid4040rkaha5",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamncvl00b2id40lv0erly8",
+   "sku": "PIPSUPPIPQNFHZ-STD",
+   "productId": "cmxamncre00b0id40roql4j03",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamndka00baid40zxawzp3b",
+   "sku": "PIPSUPPIPVQQ07-STD",
+   "productId": "cmxamndg800b8id40sw9bbm38",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamndwt00beid40604pukzc",
+   "sku": "PIPSUPPIPOHM79-STD",
+   "productId": "cmxamndsm00bcid4049k9c24i",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamn67y0098id40a6xhz4do",
+   "sku": "PIPASTENDA5TIS-STD",
+   "productId": "cmxamn63h0096id40euiptast",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmty2ld6y00eaidmewr1prz61",
+   "sku": "PIPASTENDCW2KL-STD",
+   "productId": "cmty2ld2j00e8idmeg21buize",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamn5ic0090id40hdmvt578",
+   "sku": "PIPSUPENDMYJIF-STD",
+   "productId": "cmxamn5e0008yid40qe5q1zet",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamn5uu0094id40shc3dcre",
+   "sku": "PIPSUPENDH2224-STD",
+   "productId": "cmxamn5qp0092id40tyk463ea",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamn6ke009cid40s7i1f0ol",
+   "sku": "PIPSUPENDBKYDJ-STD",
+   "productId": "cmxamn6g7009aid40bllrv0t0",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamn6wx009gid40sbdo2343",
+   "sku": "PIPSUPENDXZB8B-STD",
+   "productId": "cmxamn6sn009eid40wcddem2s",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxammpd5004oid40mq95xij7",
+   "sku": "PIPASTSOCWJN5Q-STD",
+   "productId": "cmxammp90004mid40vr17pojc",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmty2la0i00diidme9tmovmp8",
+   "sku": "PIPASTSOCWUT74-STD",
+   "productId": "cmty2l9vp00dgidmepf1tc0kj",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxammq20004uid400w18sw1e",
+   "sku": "PIPASTCOUWAWP2-STD",
+   "productId": "cmxammpxt004sid406c5imfxq",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxammqeh004yid40ool36sjb",
+   "sku": "PIPASTCOUQ49LB-STD",
+   "productId": "cmxammqa9004wid40w3ct78e7",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxammqr20052id40apsymla7",
+   "sku": "PIPASTSOCWILVX-STD",
+   "productId": "cmxammqmy0050id40nct0fvyw",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxammr3w0056id40h8nyugwd",
+   "sku": "PIPASTSOCKMO10-STD",
+   "productId": "cmxammqzm0054id40q545flc8",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamniti00cqid40123g0rnq",
+   "sku": "PIPSUPSOC8NE22-STD",
+   "productId": "cmxamnipa00coid404b2v25h4",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamni4000ckid40d12amgoa",
+   "sku": "PIPSUPSOCZ40D0-STD",
+   "productId": "cmxamnhzp00ciid40ghyv25qc",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmty2l7bi00cqidmeqp4zgmlf",
+   "sku": "PIPSUPSOCT289X-STD",
+   "productId": "cmty2l77400coidme0e730fwm",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamnjim00cyid40dzs5uho3",
+   "sku": "PIPSUPSOC27CJO-STD",
+   "productId": "cmxamnjed00cwid407reg2noh",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamnj6400cuid404nvdpd5r",
+   "sku": "PIPSUPSOCBQD4B-STD",
+   "productId": "cmxamnj1x00csid40s8yaytvk",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamnjv800d2id40vm45hxg9",
+   "sku": "PIPSUPSOCUWBX1-STD",
+   "productId": "cmxamnjr000d0id40smb0ogrx",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmty2l7p700cuidmekfcurz3j",
+   "sku": "PIPASTTEEC6TNT-STD",
+   "productId": "cmty2l7kt00csidmek90tnlw7",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxammvvv006cid40sivtyjr3",
+   "sku": "PIPASTTEEH65ZT-STD",
+   "productId": "cmxammvrk006aid408tcwfl46",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxammw8l006gid40g8iwcaye",
+   "sku": "PIPASTTEESEB5L-STD",
+   "productId": "cmxammw49006eid40k8z1quzn",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxammwld006kid40ci79dx9o",
+   "sku": "PIPASTTEE1VKFU-STD",
+   "productId": "cmxammwh3006iid4065z3772q",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxammwxx006oid40kgsv9kl7",
+   "sku": "PIPASTTEE1BFA8-STD",
+   "productId": "cmxammwtr006mid40syc0qxid",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxammxaq006sid40qsyphqo6",
+   "sku": "PIPASTTEEM6BEG-STD",
+   "productId": "cmxammx6f006qid404fgr8rrh",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmty2l8vu00d6idmezkn9by42",
+   "sku": "PIPSUPBENT71OC-STD",
+   "productId": "cmty2l8ps00d4idme58owg93p",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxammzvr007eid40fozp3v0u",
+   "sku": "PIPSUPBEN3KHN7-STD",
+   "productId": "cmxammzrm007cid40b5ycko0s",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamn08b007iid409emnotod",
+   "sku": "PIPSUPBENZP057-STD",
+   "productId": "cmxamn044007gid40pk4n73qv",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamn0kx007mid40n6kii4td",
+   "sku": "PIPSUPBENQTB3G-STD",
+   "productId": "cmxamn0go007kid40kjui25wh",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamn0xj007qid40t8kqrxkx",
+   "sku": "PIPSUPHAL92SCU-STD",
+   "productId": "cmxamn0t8007oid40h04ivfza",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxar5aez0005idbpij4ms5dt",
+   "sku": "DRADORCHA61HMQ-STD",
+   "productId": "cmxar5aa00003idbp7cdrcksq",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxar5at10009idbpw8rfa6ey",
+   "sku": "DRADORCHAVJ7IS-STD",
+   "productId": "cmxar5aod0007idbphor9pa74",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxar5b79000didbpxogzn5jq",
+   "sku": "CHADOOCHACYESZ-STD",
+   "productId": "cmxar5b2j000bidbpmvax7q9a",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxar5bld000hidbpvuqlep4v",
+   "sku": "CHADOOCHALNO24-STD",
+   "productId": "cmxar5bgl000fidbpsrqj8nea",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxar5bzl000lidbpqqnof58g",
+   "sku": "CHADOOCHAP2MK4-STD",
+   "productId": "cmxar5buv000jidbpfv7u379b",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmty2l9ml00deidme9bmm0z21",
+   "sku": "PIPASTELBN8UB2-STD",
+   "productId": "cmty2l9i900dcidmef22dnj09",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxammad80010id406j66avyt",
+   "sku": "PIPASTELB445GI-STD",
+   "productId": "cmxamma90000yid40m2qvj8ah",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxammaq60014id404a0hqrsy",
+   "sku": "PIPASTELBWBRKU-STD",
+   "productId": "cmxammalw0012id4081r8rcjq",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxammb3g0018id403gzwxvbj",
+   "sku": "PIPASTELBRD5N4-STD",
+   "productId": "cmxammayy0016id40jd0mw1xu",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxammbhf001cid407b7itw9k",
+   "sku": "PIPASTELB0O2VP-STD",
+   "productId": "cmxammbc5001aid40ixsijupv",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmty2klyt007aidmeyqwysowd",
+   "sku": "PIPASTMTARA1LU-STD",
+   "productId": "cmty2kluj0078idme76mn58y6",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxammfpw002cid403h6c1x6r",
+   "sku": "PIPASTMTAYDK59-STD",
+   "productId": "cmxammfl9002aid40k6pek8v3",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxammg43002gid40oc9le969",
+   "sku": "PIPASTMTAO5FB4-STD",
+   "productId": "cmxammfz8002eid40ktqqldjv",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxammgj1002kid40hp85icb5",
+   "sku": "PIPASTMTAV5PJT-STD",
+   "productId": "cmxammgdm002iid40it80s4aj",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxammgvr002oid40a1l704kf",
+   "sku": "PIPASTMTACB93M-STD",
+   "productId": "cmxammgrg002mid40zp4f2y21",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmty2kf5x005tidmejxls0z82",
+   "sku": "PIPASTPIP0SQUV-STD",
+   "productId": "cmty2kewv005ridmemd7ruqff",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxammhzh002wid40i9qqqfxj",
+   "sku": "PIPASTPIP7ADTF-STD",
+   "productId": "cmxammhtl002uid401pbsv07v",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxammibx0030id40ew2hdz7m",
+   "sku": "PIPASTPIP0Z3D0-STD",
+   "productId": "cmxammi7p002yid40doqk6340",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxammiou0034id401pb18q64",
+   "sku": "PIPASTPIPGIX6L-STD",
+   "productId": "cmxammike0032id40js3eqqt2",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxammj1t0038id40hcaxueyy",
+   "sku": "PIPASTPIPD5ENC-STD",
+   "productId": "cmxammixi0036id4011n4klv5",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamn9q200a4id40qsi2yx3h",
+   "sku": "PIPSUPPIPRP5O3-STD",
+   "productId": "cmxamn9lv00a2id40jt23qn22",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamna3l00a8id40sfxr7k9r",
+   "sku": "PIPSUPPIPP2GYO-STD",
+   "productId": "cmxamn9z800a6id40qhx5k9md",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamnagf00acid40svb1bbe7",
+   "sku": "PIPSUPPIP4FNP6-STD",
+   "productId": "cmxamnac900aaid40y0x5zjet",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamnast00agid40thskdh2p",
+   "sku": "PIPSUPPIPC6LU2-STD",
+   "productId": "cmxamnaom00aeid40macrtdsk",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamnb5700akid40zgrhl3yt",
+   "sku": "PIPSUPPIP8I9FO-STD",
+   "productId": "cmxamnb1200aiid40jnmtnehj",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamnk7n00d6id408287bmbl",
+   "sku": "PIPSUPUPVKEKGV-STD",
+   "productId": "cmxamnk3h00d4id40u64grnnj",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamnkkj00daid40qbs0fbya",
+   "sku": "PIPSUPUPVOXGQG-STD",
+   "productId": "cmxamnkga00d8id40t5hpfkpk",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamnkx100deid404htetvwo",
+   "sku": "PIPSUPUPVO2PA0-STD",
+   "productId": "cmxamnksv00dcid40sehmu1wg",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamnl9h00diid40uf2llqf7",
+   "sku": "PIPSUPUPV30W0X-STD",
+   "productId": "cmxamnl5a00dgid40z6tgf7vm",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamnlm000dmid40b2pek0k8",
+   "sku": "PIPSUPUPVSV0H0-STD",
+   "productId": "cmxamnlhv00dkid4009ygso74",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamnmno00dwid40nh8t5fff",
+   "sku": "PIPSUPTEEPNJMW-STD",
+   "productId": "cmxamnmjf00duid40z91mfw4m",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamnmb400dsid40lkeycr10",
+   "sku": "PIPSUPTEEJD016-STD",
+   "productId": "cmxamnm6x00dqid40altcwyro",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmty2l34m00blidmepnfj24du",
+   "sku": "PIPSUPTEEXGR2V-STD",
+   "productId": "cmty2l30e00bjidmegqblk5ku",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamnn0e00e0id4071usmbh7",
+   "sku": "PIPSUPTEE6HWT3-STD",
+   "productId": "cmxamnmw600dyid40vwetm3o5",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamnnd300e4id40c45ekh7z",
+   "sku": "PIPSUPTEEV8QS3-STD",
+   "productId": "cmxamnn8w00e2id405tctqotw",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmty2knu4007qidme2ih77a3w",
+   "sku": "TANASTBALWRM8R-STD",
+   "productId": "cmty2knpi007oidmelqy3hdae",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamm6cq0006id40znynru7q",
+   "sku": "TANASTBALXM2AZ-STD",
+   "productId": "cmxamm68d0004id401wbgq0s6",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamm6pj000aid40qa2s24cp",
+   "sku": "TANASTBALCVNQQ-STD",
+   "productId": "cmxamm6l40008id40bv6rssba",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamm71u000eid40dn3eoacp",
+   "sku": "PIPASTBALC0T8J-STD",
+   "productId": "cmxamm6xn000cid40ltz1jdzf",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmty2l5n600caidme3m3rhvkv",
+   "sku": "PIPSUPRED64BKP-STD",
+   "productId": "cmty2l5if00c8idme2mq7g34i",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamnfai00bqid402ixfhh8g",
+   "sku": "PIPSUPREDS5FFS-STD",
+   "productId": "cmxamnf6b00boid405pjrbqxb",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamnfnh00buid406rgp105p",
+   "sku": "PIPSUPREDMCYGE-STD",
+   "productId": "cmxamnfjh00bsid40yxdzeqkh",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamnfzu00byid405f4xszvk",
+   "sku": "PIPSUPREDIZK9U-STD",
+   "productId": "cmxamnfvp00bwid401o10ru3l",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxammrt4005eid40qqk22jqw",
+   "sku": "PIPASTSOL5H7AH-STD",
+   "productId": "cmxammrox005cid40cbyxlw6a",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmty2kj42006uidme8ldhllmv",
+   "sku": "PIPASTSOLON40D-STD",
+   "productId": "cmty2kiyg006sidmeolpj8j67",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxammsjb005kid40cf3fdd0n",
+   "sku": "PIPASTSOLY4PP8-STD",
+   "productId": "cmxammsey005iid406v1jjmtl",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxammsw1005oid40vkvatp5a",
+   "sku": "PIPASTSOLYMGQ2-STD",
+   "productId": "cmxammsru005mid40vepxpnke",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxar5fxn001jidbph058zpxt",
+   "sku": "DOODORZAMNSMIJ-STD",
+   "productId": "cmxar5fsu001hidbp62c27m19",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxar5gce001nidbpdnf829b9",
+   "sku": "DOODORZAMIC3G1-STD",
+   "productId": "cmxar5g78001lidbpwpwo2mro",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxar5gqx001ridbp6lj7qaql",
+   "sku": "DOODORZAMABH5K-STD",
+   "productId": "cmxar5glz001pidbpikt3o4ll",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxar5h5a001vidbpoyubtsgd",
+   "sku": "DOODORZAMZMXM0-STD",
+   "productId": "cmxar5h0b001tidbpc6iwrak3",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmty2kic3006midmeeqm18ppl",
+   "sku": "PIPASTFTA54E49-STD",
+   "productId": "cmty2ki37006kidmedq26y1bi",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxammdy6001wid40uc2xcsbl",
+   "sku": "PIPASTFTADQSL6-STD",
+   "productId": "cmxammdto001uid40y4w0u66j",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxammeas0020id40nfrkvt1o",
+   "sku": "PIPASTFTACBGBY-STD",
+   "productId": "cmxamme6k001yid40s6sj5lkg",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmty2n31000uridmeglh34rm3",
+   "sku": "HINDOOHINBM5UH-STD",
+   "productId": "cmty2n2w400upidmehs9eg2iq",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxar5dyq000zidbpe5v9xdyx",
+   "sku": "HINDORHINCM1RD-STD",
+   "productId": "cmxar5dtr000xidbp2guv6a62",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxar5dkd000vidbpsot7ftwh",
+   "sku": "HINDOOHINDZCF1-STD",
+   "productId": "cmxar5dfp000tidbpe3h4gs7s",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamn7ym009oid40qodghb90",
+   "sku": "PIPSUPNTRP6KOW-STD",
+   "productId": "cmxamn7uh009mid40m71d95gg",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamn8ba009sid40ry9np911",
+   "sku": "PIPSUPNAHQMZR4-STD",
+   "productId": "cmxamn874009qid401t1dj3jt",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamn8ns009wid40rtramx69",
+   "sku": "PIPSUPNAHLGCNX-STD",
+   "productId": "cmxamn8jm009uid40542ssk3i",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxammjqo003eid40js2d9h27",
+   "sku": "PIPASTPIPAMMDH-STD",
+   "productId": "cmxammjmg003cid400qj16s0o",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmty2k5ls003midmempbqlhg0",
+   "sku": "PIPASTPIPNCHX7-STD",
+   "productId": "cmty2k5hc003kidmefn0wu81s",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmty2jgit002jidmegxw9hyif",
+   "sku": "PIPASTPIP2B1EZ-STD",
+   "productId": "cmty2jgcp002hidmeegmu8qly",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmty2lbyx00dyidmedaf20op2",
+   "sku": "PIPASTREDCBHB9-STD",
+   "productId": "cmty2lbu200dwidmelp1fbujw",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamml4j003oid40fmlsxi4o",
+   "sku": "PIPASTREDODQBN-STD",
+   "productId": "cmxamml0d003mid405i8n40xy",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxammlh3003sid40ehqpwcy3",
+   "sku": "PIPASTREDYEY5P-STD",
+   "productId": "cmxammlcx003qid40ixzxwvz6",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamngos00c4id40o6mws1qu",
+   "sku": "pvc tee-STD",
+   "productId": "cmxamngkl00c2id404boksy11",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamnh1n00c8id40o795ntyi",
+   "sku": "PIPSUPREDH7BSV-STD",
+   "productId": "cmxamngxa00c6id40cpjdnsj8",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamnhdy00ccid40740igozd",
+   "sku": "PIPSUPRED26JB2-STD",
+   "productId": "cmxamnh9w00caid40ra576ndj",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxammyda0070id4082w4uwjp",
+   "sku": "PIPASTUNIE01IM-STD",
+   "productId": "cmxammy8x006yid40pebbqaa4",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxammypx0074id40ne0qenkm",
+   "sku": "PIPASTUNIVF9M7-STD",
+   "productId": "cmxammylp0072id401mr7jne6",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxammz2f0078id405tda9d8m",
+   "sku": "PIPASTUNIZ170Q-STD",
+   "productId": "cmxammyya0076id40hlclsc2i",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmty2ryt20295idmei5mi5212",
+   "sku": "DJSHS-STD",
+   "productId": "cmty2ryow0293idmes5zza144",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmty2rt57027iidmeavt68vvy",
+   "sku": "M2GQK-STD",
+   "productId": "cmty2rt10027gidmef2mugh5t",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmty2qs5l01x9idmetjeexq3b",
+   "sku": "4AUUJ-STD",
+   "productId": "cmty2qs1d01x7idme9rms2zhp",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmty2qsvq01xhidme0ggl6vmf",
+   "sku": "X7P3F-STD",
+   "productId": "cmty2qsre01xfidmeihrvyfl5",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmty2qwi501ylidmev0lbi0ae",
+   "sku": "Z4YGS-STD",
+   "productId": "cmty2qwdw01yjidme0od8naf8",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmty2quos01y1idme3ngi9phj",
+   "sku": "5NWJ2-STD",
+   "productId": "cmty2qukj01xzidmepjawwqj6",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmty2lb0300dqidme6zrxxyc3",
+   "sku": "PIPASTENDM83BN-STD",
+   "productId": "cmty2lan500doidmeipboc1xb",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxammd8w001qid40p08lc2qy",
+   "sku": "PIPASTENDPNBE4-STD",
+   "productId": "cmxammd4p001oid40kc3tq4tp",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxar5er70017idbp0yy1n861",
+   "sku": "DOODORKAI259E4-STD",
+   "productId": "cmxar5emg0015idbppzia27ta",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxar5ed10013idbpc58hc8b8",
+   "sku": "DOODORKAI8ZSWF-STD",
+   "productId": "cmxar5e890011idbpfm60v0ol",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmty2kl420076idmev09p20n1",
+   "sku": "PIPASTREDO9CCP-STD",
+   "productId": "cmty2kkzr0074idmeokmuhhe6",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxammnld004aid40awpwkaig",
+   "sku": "PIPASTREDMT9AR-STD",
+   "productId": "cmxammnh70048id402fdrl9j0",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxammugd0060id40vhim4ajy",
+   "sku": "PIPASTTANR8PI0-STD",
+   "productId": "cmxammuca005yid40744wp777",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxammutt0064id40416aubmp",
+   "sku": "TANASTTANY9CCE-STD",
+   "productId": "cmxammup10062id40qzcab001",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxar5fjc001fidbp6ybxghse",
+   "sku": "DOODORTEXIQ7TL-STD",
+   "productId": "cmxar5fel001didbpjdi6ak5q",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxar5f58001bidbpr870dou0",
+   "sku": "DOODORTEXGMX84-STD",
+   "productId": "cmxar5f0k0019idbp1p43d4hr",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamnnq500e8id40w0of13mh",
+   "sku": "PIPSUPYTE24EEZ-STD",
+   "productId": "cmxamnnlu00e6id40hn293grc",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmty2kipi006qidmexp9eq3il",
+   "sku": "PIPSUPYTELWOUU-STD",
+   "productId": "cmty2kil3006oidmeijzls6qy",
+   "label": "Standard",
+   "isDefault": true
+  }
+ ]
+}
