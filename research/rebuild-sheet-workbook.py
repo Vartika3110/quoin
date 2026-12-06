@@ -34,6 +34,7 @@ _extract = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_extract)
 
 write_workbook = _extract.write_workbook
+clean_name = _extract.clean_name
 
 
 def pictures_per_sheet(path):
@@ -89,6 +90,13 @@ def main():
     parser.add_argument("run_dir", help="a directory holding catalogue-extract.json")
     parser.add_argument("--categories", help="categories.json for the dropdown")
     parser.add_argument(
+        "--name",
+        default="catalogue-extract",
+        help="stem for the .xlsx files. Excel refuses to hold two "
+             "workbooks of the same name at once, so a rebuild that is "
+             "meant to sit beside an open one needs its own stem.",
+    )
+    parser.add_argument(
         "--per-brand",
         action="store_true",
         help="also write one workbook per brand beside the combined one",
@@ -96,7 +104,12 @@ def main():
     args = parser.parse_args()
 
     run_dir = Path(args.run_dir)
-    manifest = json.loads((run_dir / "catalogue-extract.json").read_text())
+    # The extractor names the manifest after the workbook, so --name
+    # picks both. Fall back to the historic name for older runs.
+    manifest_path = run_dir / f"{args.name}.json"
+    if not manifest_path.exists():
+        manifest_path = run_dir / "catalogue-extract.json"
+    manifest = json.loads(manifest_path.read_text())
 
     categories = []
     if args.categories:
@@ -106,13 +119,35 @@ def main():
         else:
             categories = list(loaded)
 
+    # The names come out of the manifest the way the caption parser left
+    # them, and the parser has been corrected since. Cleaning here rather
+    # than re-reading five PDFs keeps the pictures, codes and prices
+    # exactly as they were extracted and verified, and changes only the
+    # text that was wrong.
+    cleaned = 0
+    emptied = []
+    for row in manifest["rows"]:
+        before = row.get("name") or ""
+        after = clean_name(before)
+        if after != before:
+            cleaned += 1
+            if not after:
+                emptied.append(row)
+            row["name"] = after
+    print(f"names cleaned: {cleaned} of {len(manifest['rows'])}"
+          f"  ({len(emptied)} left with no name at all)")
+    if cleaned:
+        manifest_path.write_text(
+            json.dumps(manifest, indent=1, ensure_ascii=False)
+        )
+
     by_brand = defaultdict(list)
     for row in manifest["rows"]:
         by_brand[row["brand"]].append(row)
 
     sources = manifest.get("sources", [])
 
-    combined = run_dir / "catalogue-extract.xlsx"
+    combined = run_dir / f"{args.name}.xlsx"
     write_workbook(combined, dict(by_brand), run_dir, categories, sources)
     counts = pictures_per_sheet(combined)
     print(f"{combined.name}  ({combined.stat().st_size / 1e6:.1f} MB)")
@@ -125,7 +160,7 @@ def main():
     if args.per_brand:
         for brand, rows in sorted(by_brand.items()):
             safe = re.sub(r"[^A-Za-z0-9]+", "-", brand).strip("-").lower()
-            path = run_dir / f"catalogue-{safe}.xlsx"
+            path = run_dir / f"{args.name}-{safe}.xlsx"
             write_workbook(path, {brand: rows}, run_dir, categories, sources)
             drawn = pictures_per_sheet(path).get(brand, 0)
             print(f"{path.name}  ({path.stat().st_size / 1e6:.1f} MB)  {drawn} pictures")

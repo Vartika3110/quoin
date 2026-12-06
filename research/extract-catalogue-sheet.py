@@ -141,6 +141,12 @@ PRICE = re.compile(
 #: case; this pattern is only the shape.
 CODE_SHAPE = re.compile(r"^(?:[A-Z][A-Z0-9./-]{2,23}|\d{5,12})$")
 
+#: A code that opens with a digit and carries letters — Grohe's finish
+#: suffixes do this, "38732SD0" and "2201100M", and neither branch above
+#: admits them. Seven characters at least, and never a measurement:
+#: "1000MM" has the same shape and is a size.
+DIGIT_LED_CODE = re.compile(r"^\d[A-Z0-9][A-Z0-9./-]{4,22}$")
+
 #: Word-like: a hyphenated pair of real words. "SOFT-CLOSE" is a feature
 #: printed in the same capitals as a code and must not become a SKU.
 WORDY_SEGMENT = re.compile(r"^[A-Z]{4,}$")
@@ -150,7 +156,14 @@ def is_code(token):
     """Whether a token is a product code rather than a word in capitals."""
     text = (token or "").strip(".,;:()")
     if not CODE_SHAPE.match(text):
-        return False
+        if not (DIGIT_LED_CODE.match(text) and any(c.isalpha() for c in text)):
+            return False
+        # "500MM" and "1000MM" have this shape and are sizes. A size is
+        # a few digits and a unit; "2201100M" is seven digits and a
+        # finish letter, which no catalogue prints as a dimension.
+        if MEASUREMENT.match(text) and len(re.sub(r"\D", "", text)) <= 4:
+            return False
+        return True
     if any(c.isdigit() for c in text):
         return True
 
@@ -192,6 +205,170 @@ FURNITURE = re.compile(
 MEASUREMENT = re.compile(r"^[\d\s.,x×/-]+(?:mm|cm|m|inch|in|ft|kg|g|l|ml)?$", re.I)
 
 
+#: Instructions to the reader, printed in the same block as the caption.
+#: These have to come out of the middle of a name, not be matched
+#: against the whole of one: Hindware sets "Scan to know more" inline
+#: beside two thirds of its products, and the name arrived as
+#: "ESSENCE NEO Soft Close Syphonic Vortex Flushing Scan to know more".
+READER_NOISE = re.compile(
+    r"\b(?:scan(?:\s+(?:to\s+know\s+more|to\s+know|for\s+\w+(?:\s+\w+)?"
+    r"|qr\s*code|here))?|know\s+more|click\s+here(?:\s+to\s+\w+)?"
+    r"|explore\s+the\s+video|watch\s+(?:the\s+)?video)\b",
+    re.I,
+)
+
+#: Grohe's marketing badges, printed as a pipe-separated strip under the
+#: photograph: "Must Buy | Concealed | 29002502". Everything from the
+#: badge on belongs to the page, not to the product.
+BADGE = re.compile(r"\s*\b(?:must\s*buy|new\s+launch|best\s*seller)\b.*$", re.I)
+
+#: A finish legend rather than a product: the strip of colour swatches a
+#: bathroom catalogue prints above a range. "Lever Body BGM" and "Blush
+#: Gold Bright PVD BGP" name a finish, not a thing anyone buys.
+FINISH_WORD = re.compile(
+    r"^(?:lever|body|handle|chrome|black|white|gold|blush|rose|matt|matte|"
+    r"bright|satin|brushed|antique|copper|bronze|nickel|brass|steel|"
+    r"stainless|pvd|graphite|gun|metal|grey|gray)$",
+    re.I,
+)
+#: The two-to-four letter suffix those legends end with - CHR, BGM, GMG.
+FINISH_CODE = re.compile(r"^[A-Z]{2,4}$")
+
+
+def undouble(text):
+    """"MMuusstt BBuuyy" -> "Must Buy".
+
+    One of these catalogues sets a badge twice, a pixel apart, for a
+    drop shadow, and the text layer keeps both copies interleaved. Every
+    character doubles, so `tidy`'s run-collapsing never sees the three
+    in a row it needs. A token qualifies only if the whole of it pairs
+    up, which prose does not.
+    """
+    out = []
+    for token in (text or "").split():
+        if len(token) >= 4 and len(token) % 2 == 0 and all(
+            token[i] == token[i + 1] for i in range(0, len(token), 2)
+        ):
+            out.append(token[::2])
+        else:
+            out.append(token)
+    return " ".join(out)
+
+
+def looks_like_finish(text):
+    """Whether a caption names a finish instead of a product."""
+    tokens = [t.strip(":,") for t in (text or "").split() if t.strip(":,")]
+    if not tokens or len(tokens) > 6:
+        return False
+    if any(c.isdigit() for c in text):
+        return False
+    if not any(FINISH_CODE.match(t) for t in tokens):
+        return False
+    return all(FINISH_WORD.match(t) or FINISH_CODE.match(t) for t in tokens)
+
+
+def cut_second_caption(text):
+    """Cut a name where the next product's caption was swept into it.
+
+    A grid of photographs gives every caption the same shape, so when
+    the band below one picture reaches the next one's text the join
+    shows: the series name starts again. "Atrio Three-Hole Basin Mixer
+    Atrio Three-Hole Wall-Mount Basin Mixer, M Size" is two products,
+    and the second "Atrio" is where one ends.
+
+    Only a repeat far enough in counts, and only of a capitalised
+    opening - a name that merely says "shower" twice is still one name.
+    """
+    tokens = (text or "").split()
+    if len(tokens) < 8:
+        return text
+    for width in (2, 1):
+        head = tokens[:width]
+        if not all(t[:1].isupper() for t in head):
+            continue
+        lowered = [t.lower().strip(",.") for t in tokens]
+        target = [t.lower().strip(",.") for t in head]
+        for i in range(4, len(tokens) - width + 1):
+            if lowered[i:i + width] == target:
+                return " ".join(tokens[:i])
+    return text
+
+
+#: Words that mean the line was a sentence on the page rather than the
+#: name of a thing: press copy, a certification blurb, a footnote.
+PROSE_GIVEAWAY = re.compile(
+    r"\b(?:we\s|our\s|you\s|your\s|please|recommend|warranty|launch(?:es|ed)?"
+    r"|india's|world's|equipped\s+with|certified\s+by|refer(?:ring)?\s+to)\b",
+    re.I,
+)
+
+
+def check_of(row):
+    """What a person should look at twice before selling this row.
+
+    A caption parser working across five different catalogue layouts
+    gets some rows wrong, and the useful thing is not to pretend
+    otherwise but to say which ones. Empty means nothing stood out.
+    """
+    name = (row.get("name") or "").strip()
+    code = (row.get("code") or "")
+    reasons = []
+    if not name:
+        reasons.append("no name on the page — name it by hand")
+    elif looks_like_finish(name):
+        reasons.append("a finish swatch, not a product")
+    elif PROSE_GIVEAWAY.search(name):
+        reasons.append("name reads as page text, not a product")
+    elif len(name.split()) < 2 and not any(c.isdigit() for c in name):
+        reasons.append("one-word name — check the page")
+    if re.match(r"^P\d{4}-\d", code):
+        reasons.append("no code printed — placeholder")
+    return "; ".join(reasons)
+
+
+#: The label a catalogue number is printed under, and the tail of a
+#: rupee figure. Both sit in the same text block as the name, and both
+#: survive the code and price patterns: "Cat. No.:" is not a code, and
+#: the "/-" left behind after "32,500" is not a price.
+LABEL_NOISE = re.compile(
+    r"\b(?:cat(?:alogue)?\.?\s*no\.?:?|art(?:icle)?\.?\s*no\.?:?"
+    r"|order\s*no\.?:?|item\s*code:?)|(?<![\w])/-",
+    re.I,
+)
+
+#: A footnote, not a name. These catalogues set the disclaimer in the
+#: same block as the last product on the page.
+FOOTNOTE = re.compile(
+    r"\*?\s*(?:the\s+)?(?:images?|colours?|colors?|products?)\s+shown\s+"
+    r"(?:are|is)\s+for\s+repre.*$",
+    re.I,
+)
+
+
+def clean_name(text):
+    """One product name out of whatever was printed around the picture.
+
+    Shared by the extractor and by anything that rebuilds a sheet from
+    an extraction manifest, so a name cleaned once is cleaned the same
+    way everywhere.
+    """
+    out = undouble(text or "")
+    out = BADGE.sub(" ", out)
+    out = FOOTNOTE.sub(" ", out)
+    out = READER_NOISE.sub(" ", out)
+    out = LABEL_NOISE.sub(" ", out)
+    out = re.sub(r"\s*\|\s*", " ", out)
+    out = tidy(out)
+    out = cut_second_caption(out)
+    # "Flushing Flushing": the same word twice running is the print
+    # flash again, or a caption that overlapped its neighbour by a word.
+    out = re.sub(r"\b(\w{3,})(\s+\1)+\b", r"\1", out, flags=re.I)
+    # Whatever the removals left standing on its own - the slash out of
+    # "Cat. No.: /", a stray dash - is punctuation, not a word.
+    out = " ".join(t for t in out.split() if any(c.isalnum() for c in t))
+    return tidy(out)
+
+
 def to_paise(raw):
     """'3,600' -> 360000. Integer paise, never float rupees.
 
@@ -209,13 +386,40 @@ def to_paise(raw):
         return None
 
 
+def undouble(token):
+    """One word a page printed twice over, character by character.
+
+    Grohe's price list sets its article numbers and some headings
+    doubled for a faux-bold, and they extract that way:
+    "3366226688000000" is 36268000. Collapsing runs does not recover it —
+    the doubling is in pairs, and a pair of zeros is indistinguishable
+    from one. A token is the doubled form only when *every* character is
+    paired, which a code or a word never is by accident at this length.
+    """
+    text = token or ""
+    if len(text) < 10 or len(text) % 2:
+        return token
+    if any(text[i] != text[i + 1] for i in range(0, len(text), 2)):
+        return token
+    halved = text[::2]
+    if len(set(halved)) < 2:
+        return token  # "00000000" is a run, not a doubled word
+    return halved
+
+
 def tidy(text):
     """Collapses whitespace and strips the doubled-letter print flash.
 
     Several of these catalogues overlay a "NNeeww" badge that extracts as
     doubled letters, and one sets its headings twice for a drop shadow.
     """
-    out = re.sub(r"\b(?:NN?ee?ww?|New)\b", " ", text or "")
+    # "EW" is the same badge with its N lost in the text layer — Grohe's
+    # price list prints "EW BauCosmopolitan" where the page reads "New".
+    # Uppercase only, and never a word of prose, so it is safe to drop.
+    # A glyph the PDF has no unicode mapping for extracts as "(cid:50)".
+    # It cannot be recovered, but it must not reach the sheet as itself.
+    out = re.sub(r"\(cid:\d+\)", "", text or "")
+    out = re.sub(r"\b(?:NN?ee?ww?|New|EW)\b", " ", out)
     out = re.sub(r"(.)\1{2,}", r"\1", out)
     # The same badge sometimes extracts a letter at a time — "N N e e w w".
     # Three or more single letters in a row is never prose.
@@ -263,15 +467,31 @@ def merge_boxes(boxes):
     return rects
 
 
-def product_pictures(page):
-    """The boxes on this page worth treating as product photography."""
+def product_pictures(page, min_pt=None, min_height_pt=None):
+    """The boxes on this page worth treating as product photography.
+
+    The floors are arguments because they are a property of the
+    catalogue, not of the world: a bathroom brand photographs taps the
+    size of a postage stamp, and Grohe prints angle valves and flush
+    plates at 34pt wide, well under what a tile catalogue needs to
+    exclude its icons. `--min-picture` moves them per run.
+    """
+    floor = MIN_IMAGE_PT if min_pt is None else min_pt
+    height_floor = MIN_IMAGE_HEIGHT_PT if min_height_pt is None else min_height_pt
     page_area = max(page.width * page.height, 1)
 
+    # The share test runs here, before the merge, as well as after it.
+    # A full-bleed background is not a product, and merging it with the
+    # cut-outs printed over it loses every one of them: Grohe's ceramics
+    # page has a room scene behind the right-hand column, and the column
+    # arrived as one rectangle the size of the page.
     candidates = [
         im
         for im in page.images
-        if (im["x1"] - im["x0"]) >= MIN_IMAGE_PT
-        and (im["bottom"] - im["top"]) >= MIN_IMAGE_PT
+        if (im["x1"] - im["x0"]) >= floor
+        and (im["bottom"] - im["top"]) >= floor
+        and ((im["x1"] - im["x0"]) * (im["bottom"] - im["top"])) / page_area
+        <= MAX_PAGE_SHARE
     ]
 
     merged = merge_boxes(candidates)
@@ -280,8 +500,8 @@ def product_pictures(page):
         for box in merged
         if ((box["x1"] - box["x0"]) * (box["bottom"] - box["top"])) / page_area
         <= MAX_PAGE_SHARE
-        and (box["x1"] - box["x0"]) >= MIN_IMAGE_PT
-        and (box["bottom"] - box["top"]) >= MIN_IMAGE_HEIGHT_PT
+        and (box["x1"] - box["x0"]) >= floor
+        and (box["bottom"] - box["top"]) >= height_floor
     ]
 
 
@@ -363,11 +583,21 @@ def row_words(words, box, pictures):
         if other["top"] <= bottom and top <= other["bottom"]:
             limit = min(limit, other["x0"])
 
+    # By the word's centre, not its left edge. A cut-out photograph
+    # carries transparent padding, so its box reaches a few points into
+    # the text column beside it — and a test on `x0` then drops the
+    # first word of every line. Hindware's "CORA (MATTE BLACK)" arrived
+    # as "(MATTE BLACK)", "Cat. No.: 92618" as "No.: 92618", and the
+    # model name was missing from two thirds of that catalogue.
+    # The far bound stays on `x0`: a word that starts before the next
+    # picture belongs to this one, and judging that by the centre drops
+    # the price where a QR code is printed between the two.
     inside = [
         w
         for w in words
         if top <= (w["top"] + w["bottom"]) / 2 <= bottom
-        and right <= w["x0"] < limit
+        and right <= (w["x0"] + w["x1"]) / 2
+        and w["x0"] < limit
     ]
     return sorted(inside, key=lambda w: (round(w["top"] / 3), w["x0"]))
 
@@ -457,7 +687,7 @@ def parse_caption(words):
             continue
         name_lines.append(candidate)
 
-    return code, price_paise, tidy(" ".join(name_lines[:3]))
+    return code, price_paise, clean_name(" ".join(name_lines[:3]))
 
 
 #: A word set in sentence case — the thing a size-and-finish caption has
@@ -855,7 +1085,16 @@ def is_identified(code, price_paise, name):
     return len([w for w in (name or "").split() if any(c.isalpha() for c in w)]) >= 3
 
 
-def extract_pdf(pdf_path, brand, out_dir, pages_spec, known_brands, keep_all=False):
+def extract_pdf(
+    pdf_path,
+    brand,
+    out_dir,
+    pages_spec,
+    known_brands,
+    keep_all=False,
+    min_pt=None,
+    min_height_pt=None,
+):
     """Every product-shaped picture in one PDF, with what its page says."""
     images_dir = out_dir / "images"
     thumbs_dir = out_dir / "thumbs"
@@ -892,7 +1131,10 @@ def extract_pdf(pdf_path, brand, out_dir, pages_spec, known_brands, keep_all=Fal
             except Exception:
                 words = page.extract_words()
 
-            pictures = product_pictures(page)
+            for word in words:
+                word["text"] = undouble(word["text"])
+
+            pictures = product_pictures(page, min_pt, min_height_pt)
             if not pictures:
                 continue
 
@@ -1035,28 +1277,52 @@ def extract_pdf(pdf_path, brand, out_dir, pages_spec, known_brands, keep_all=Fal
 
 
 def dedupe(rows):
-    """One row per picture per brand.
+    """One row per product per brand.
 
     A catalogue repeats a photograph — the same tap on its range page and
     again in the price list — and `save_image` already collapses those to
-    one file. Two rows pointing at one file would import as two products
-    with the same photograph, so the better-described one wins: a row
-    that found a real code and a price says more than one that found
-    neither.
+    one file. But one photograph is not one product: Grohe prints the
+    same hand shower for its 2-spray and 3-spray versions, two codes and
+    two prices under one picture, and keying on the picture threw one of
+    them away. So the code is the identity where there is one, and the
+    picture only stands in for rows that found none.
+
+    Where two rows do describe the same thing, the better-described one
+    wins: a row that found a real code and a price says more than one
+    that found neither.
     """
     best = {}
     for row in rows:
-        key = (row["brand"], row["image"])
+        coded = not row["code"].startswith("P0")
+        key = (row["brand"], row["code"]) if coded else (
+            row["brand"], "picture:" + row["image"]
+        )
         score = (
             bool(row["cataloguePricePaise"]),
-            not row["code"].startswith("P0"),
+            coded,
             bool(row["name"]),
             bool(row.get("variant")),
             len(row["name"]),
         )
         if key not in best or score > best[key][0]:
             best[key] = (score, row)
-    return [row for _, row in best.values()]
+
+    kept = [row for _, row in best.values()]
+    # A codeless row whose picture already belongs to a coded one is that
+    # same product, read twice: the repeat on the range page.
+    spoken_for = {
+        (row["brand"], row["image"])
+        for row in kept
+        if not row["code"].startswith("P0")
+    }
+    return [
+        row
+        for row in kept
+        if not (
+            row["code"].startswith("P0")
+            and (row["brand"], row["image"]) in spoken_for
+        )
+    ]
 
 
 # --- the workbook ---------------------------------------------------------
@@ -1075,6 +1341,7 @@ HEADERS = [
     ("Your price (₹)", 15),
     ("Page", 6),
     ("Image file", 26),
+    ("Check", 26),
     ("Notes", 40),
 ]
 
@@ -1245,9 +1512,12 @@ def write_workbook(path, by_brand, out_dir, categories, pdf_names):
             sheet.cell(
                 row=offset, column=column_of["Image file"], value=row["image"]
             )
+            sheet.cell(
+                row=offset, column=column_of["Check"], value=check_of(row)
+            )
             sheet.cell(row=offset, column=column_of["Notes"], value=row["notes"])
 
-            for label in ("Product name", "Series", "Notes"):
+            for label in ("Product name", "Series", "Check", "Notes"):
                 sheet.cell(row=offset, column=column_of[label]).alignment = Alignment(
                     wrap_text=True, vertical="center"
                 )
@@ -1307,6 +1577,20 @@ def main():
         help="keep pictures with no code, price or caption (banners too)",
     )
     parser.add_argument(
+        "--min-picture",
+        type=float,
+        default=MIN_IMAGE_PT,
+        help=f"smallest side of a product photograph, in PDF points "
+             f"(default {MIN_IMAGE_PT}). Lower it for a catalogue that "
+             f"prints slim fittings — angle valves, spouts, flush plates.",
+    )
+    parser.add_argument(
+        "--min-picture-height",
+        type=float,
+        default=MIN_IMAGE_HEIGHT_PT,
+        help=f"and the floor on height alone (default {MIN_IMAGE_HEIGHT_PT})",
+    )
+    parser.add_argument(
         "--name", default="catalogue-extract", help="stem for the .xlsx"
     )
     args = parser.parse_args()
@@ -1340,7 +1624,14 @@ def main():
         brand = args.brand[index] if args.brand else None
         print(f"reading {pdf_path.name}")
         brand, rows = extract_pdf(
-            pdf_path, brand, out_dir, args.pages, known_brands, args.keep_all
+            pdf_path,
+            brand,
+            out_dir,
+            args.pages,
+            known_brands,
+            args.keep_all,
+            args.min_picture,
+            args.min_picture_height
         )
         print(f"  {len(rows)} pictures with captions")
         all_rows.extend(rows)

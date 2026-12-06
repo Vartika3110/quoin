@@ -78,7 +78,14 @@ apply();
 
 def build(run_dir):
     run_dir = Path(run_dir)
-    rows = json.load(open(run_dir / "catalogue-extract.json"))["rows"]
+    # The manifest is named after the workbook, so a run built with
+    # --name keeps its own. Fall back to the historic name.
+    manifests = sorted(run_dir.glob("*.json"))
+    named = [m for m in manifests if m.name == "catalogue-extract.json"]
+    manifest = named[0] if named else (manifests[0] if manifests else None)
+    if manifest is None:
+        raise SystemExit(f"no extraction manifest in {run_dir}")
+    rows = json.load(open(manifest))["rows"]
     brands = sorted({r["brand"] for r in rows})
 
     parts = [

@@ -1,0 +1,432 @@
+{
+ "retiredAt": "2026-12-05T16:35:04.568Z",
+ "reason": "asked for on 2026-12-05: take Jaquar and Somany off the storefront for now",
+ "skus": [
+  {
+   "sku": "SHOJAQAQUA3PK6",
+   "name": "Aquamax Exposed Part Kit of Single Lever Shower Mixer (Ornamix Prime)",
+   "brand": "Jaquar",
+   "source": "handypanda"
+  },
+  {
+   "sku": "9354Q",
+   "name": "Jaquar Continental Single Towel Rail 600mm Long, ACN-CHR-1111SM",
+   "brand": "Jaquar",
+   "source": "homerun"
+  },
+  {
+   "sku": "TXTYV",
+   "name": "Jaquar Concealed Body for Single Lever Diverter",
+   "brand": "Jaquar",
+   "source": "homerun"
+  },
+  {
+   "sku": "V2PTB",
+   "name": "Jaquar Wall Mounted Single Lever Basin Mixer",
+   "brand": "Jaquar",
+   "source": "homerun"
+  },
+  {
+   "sku": "TM2MX",
+   "name": "Jaquar High-Flow Single Lever Diverter Exposed Parts Kit",
+   "brand": "Jaquar",
+   "source": "homerun"
+  },
+  {
+   "sku": "6LFPR",
+   "name": "Jaquar Shower Arm",
+   "brand": "Jaquar",
+   "source": "homerun"
+  },
+  {
+   "sku": "5EWBA",
+   "name": "Jaquar Florentine Prime Stop Cock & Flush Cock, FLP-CHR-5083KPM",
+   "brand": "Jaquar",
+   "source": "homerun"
+  },
+  {
+   "sku": "8DLET",
+   "name": "Jaquar Florentine Prime Sink Cock, FLP-CHR-5347PMD, Wall Mount",
+   "brand": "Jaquar",
+   "source": "homerun"
+  },
+  {
+   "sku": "SHOJAQCONOQVLI",
+   "name": "Concealed cistern body",
+   "brand": "Jaquar",
+   "source": "handypanda"
+  },
+  {
+   "sku": "SHOJAQOVEQAGEZ",
+   "name": "Overhead Shower",
+   "brand": "Jaquar",
+   "source": "handypanda"
+  },
+  {
+   "sku": "SHOJAQAQUBKKK5",
+   "name": "Aquamax Exposed Part Kit of Single Lever Shower Mixer (Aria)",
+   "brand": "Jaquar",
+   "source": "handypanda"
+  },
+  {
+   "sku": "SHOJAQAQUKKCHR",
+   "name": "Aquamax Exposed Part Kit of Single Lever Shower Mixer (Kubix Prime)",
+   "brand": "Jaquar",
+   "source": "handypanda"
+  },
+  {
+   "sku": "SHOJAQAQU1TOD9",
+   "name": "Aquamax Exposed Part Kit of Single Lever Shower Mixer (Lyric)",
+   "brand": "Jaquar",
+   "source": "handypanda"
+  },
+  {
+   "sku": "TAPJAQPIL226AC",
+   "name": "PIllar Cock Jaquar",
+   "brand": "Jaquar",
+   "source": "handypanda"
+  },
+  {
+   "sku": "SHOJAQSHO1PJP5",
+   "name": "Concealed Body for Single Lever High Flow Diverter",
+   "brand": "Jaquar",
+   "source": "handypanda"
+  },
+  {
+   "sku": "SHOJAQSHOB9U9O",
+   "name": "Shower head",
+   "brand": "Jaquar",
+   "source": "handypanda"
+  },
+  {
+   "sku": "TAPJAQCENB1OOD",
+   "name": "Center Hole Basin Mixture",
+   "brand": "Jaquar",
+   "source": "handypanda"
+  },
+  {
+   "sku": "SHOJAQAQU17U0F",
+   "name": "Aquamax Exposed Part Kit of Single Lever Shower Mixer (Alive)",
+   "brand": "Jaquar",
+   "source": "handypanda"
+  },
+  {
+   "sku": "SHOJAQWASV4ZWQ",
+   "name": "Washbasin diverter",
+   "brand": "Jaquar",
+   "source": "handypanda"
+  },
+  {
+   "sku": "SHOJAQSHOD1BB2",
+   "name": "Aquamax diverter",
+   "brand": "Jaquar",
+   "source": "handypanda"
+  },
+  {
+   "sku": "SHOJAQAQU52WIP",
+   "name": "Aquamax Exposed Part Kit of Single Lever Shower Mixer (Fusion)",
+   "brand": "Jaquar",
+   "source": "handypanda"
+  },
+  {
+   "sku": "HEAJAQHEAAN296",
+   "name": "Shower tube",
+   "brand": "Jaquar",
+   "source": "handypanda"
+  },
+  {
+   "sku": "HEAJAQHEA1I9GA",
+   "name": "Health Faucet",
+   "brand": "Jaquar",
+   "source": "handypanda"
+  },
+  {
+   "sku": "TAPJAQBIBFIMOK",
+   "name": "Bib cock long body",
+   "brand": "Jaquar",
+   "source": "handypanda"
+  },
+  {
+   "sku": "SANJAQCISC0K7E",
+   "name": "Cistern Plate",
+   "brand": "Jaquar",
+   "source": "handypanda"
+  },
+  {
+   "sku": "LIGJAQSURGSOCY",
+   "name": "Surface light",
+   "brand": "Jaquar",
+   "source": "handypanda"
+  },
+  {
+   "sku": "USG9V",
+   "name": "Jaquar Water Closet Set (Laguna series)",
+   "brand": "Jaquar",
+   "source": "homerun"
+  },
+  {
+   "sku": "8FHU5",
+   "name": "Jaquar shower set (with single lever diverter) - Opal Prime range",
+   "brand": "Jaquar",
+   "source": "homerun"
+  },
+  {
+   "sku": "CDDHY",
+   "name": "Jaquar Water Closet Set (Continental Series)",
+   "brand": "Jaquar",
+   "source": "homerun"
+  },
+  {
+   "sku": "V9HHV",
+   "name": "Jaquar Wash Basin Set (Laguna) + Wall Mounted Basin Mixer",
+   "brand": "Jaquar",
+   "source": "homerun"
+  },
+  {
+   "sku": "69CFP",
+   "name": "Jaquar Wash Basin Set + Wall Mounted Basin Mixer",
+   "brand": "Jaquar",
+   "source": "homerun"
+  },
+  {
+   "sku": "XFRPZ",
+   "name": "Jaquar accessories collection set",
+   "brand": "Jaquar",
+   "source": "homerun"
+  },
+  {
+   "sku": "RZF2R",
+   "name": "Jaquar Rimless Blind Installation Wall Hung WC | Kubix Prime",
+   "brand": "Jaquar",
+   "source": "homerun"
+  },
+  {
+   "sku": "PR8VR",
+   "name": "Jaquar Rimless Blind Installation Wall Hung WC, Laguna, LAS-WHT-91953BIUFSM",
+   "brand": "Jaquar",
+   "source": "homerun"
+  },
+  {
+   "sku": "HVS7M",
+   "name": "Jaquar Rimless Wall Hung WC With UF Soft Close, Continental, CNS-WHT-963UFSM",
+   "brand": "Jaquar",
+   "source": "homerun"
+  },
+  {
+   "sku": "7BSBN",
+   "name": "Jaquar Aquamax Concealed Body Shower Mixer",
+   "brand": "Jaquar",
+   "source": "homerun"
+  },
+  {
+   "sku": "VK7N4",
+   "name": "Jaquar Single Piece Slim Concealed Cistern, S-Type",
+   "brand": "Jaquar",
+   "source": "homerun"
+  },
+  {
+   "sku": "B4QJ9",
+   "name": "Jaquar white table top washbasin, Laguna (White), LAS-WHT-91905",
+   "brand": "Jaquar",
+   "source": "homerun"
+  },
+  {
+   "sku": "22R5S",
+   "name": "Jaquar Florentine Prime Wall Mixer with Shower Provision, Chrome, FLP-CHR-5273PM",
+   "brand": "Jaquar",
+   "source": "homerun"
+  },
+  {
+   "sku": "LPHV5",
+   "name": "Jaquar Aquamax Thermostatic Shower Mixer",
+   "brand": "Jaquar",
+   "source": "homerun"
+  },
+  {
+   "sku": "UCPQ4",
+   "name": "Jaquar Florentine Prime Basin Mixer",
+   "brand": "Jaquar",
+   "source": "homerun"
+  },
+  {
+   "sku": "JC8T8",
+   "name": "Jaquar Concealed Body for Wall Mounted Basin Mixer - Valve Only, ALD-CHR-233N",
+   "brand": "Jaquar",
+   "source": "homerun"
+  },
+  {
+   "sku": "MB8PY",
+   "name": "Jaquar Fusion Prime Sink Cock, Wall Mount, FUP-CHR-29347PM",
+   "brand": "Jaquar",
+   "source": "homerun"
+  },
+  {
+   "sku": "VPQJ9",
+   "name": "Jaquar Florentine Prime 2 Way Bib Cock with Wall Flange, FLP-CHR-5041PM",
+   "brand": "Jaquar",
+   "source": "homerun"
+  },
+  {
+   "sku": "4GV94",
+   "name": "Jaquar Ornamix Prime Bath Tub Spout with Wall Flange, SPJ-CHR-10429PM",
+   "brand": "Jaquar",
+   "source": "homerun"
+  },
+  {
+   "sku": "Y2DXG",
+   "name": "Jaquar Florentine Prime Kitchen Sink Cock, Chrome",
+   "brand": "Jaquar",
+   "source": "homerun"
+  },
+  {
+   "sku": "3FU76",
+   "name": "Jaquar Bath Tub Spout with Button attachment for Hand Shower with Wall Flange",
+   "brand": "Jaquar",
+   "source": "homerun"
+  },
+  {
+   "sku": "YE5SE",
+   "name": "Jaquar ABS Hand Shower",
+   "brand": "Jaquar",
+   "source": "homerun"
+  },
+  {
+   "sku": "JKDB4",
+   "name": "Jaquar Sink Cock with Pipe Swinging Spout (Wall Mounted Model) with Wall Flange",
+   "brand": "Jaquar",
+   "source": "homerun"
+  },
+  {
+   "sku": "4TRD9",
+   "name": "Jaquar Lyric Sink Cock, LYR-CHR-38347S, Wall Mount",
+   "brand": "Jaquar",
+   "source": "homerun"
+  },
+  {
+   "sku": "ER66G",
+   "name": "Jaquar Bottle Trap, ALD-CHR-769L300X190",
+   "brand": "Jaquar",
+   "source": "homerun"
+  },
+  {
+   "sku": "RPJMQ",
+   "name": "Jaquar ABS Hand Shower (Health Faucet), ALD-CHR-573",
+   "brand": "Jaquar",
+   "source": "homerun"
+  },
+  {
+   "sku": "5PQ83",
+   "name": "Jaquar Diverter Plate",
+   "brand": "Jaquar",
+   "source": "homerun"
+  },
+  {
+   "sku": "66X75-1",
+   "name": "Jaquar ABS Overhead Shower",
+   "brand": "Jaquar",
+   "source": "homerun"
+  },
+  {
+   "sku": "B9RAF",
+   "name": "Jaquar Premium Concealed Cistern Control Flush Plate, Chrome",
+   "brand": "Jaquar",
+   "source": "homerun"
+  },
+  {
+   "sku": "SMNBZ",
+   "name": "Jaquar Florentine Prime Waste Coupling",
+   "brand": "Jaquar",
+   "source": "homerun"
+  },
+  {
+   "sku": "MLGYM",
+   "name": "Jaquar Florentine Prime Angular Stop Cock",
+   "brand": "Jaquar",
+   "source": "homerun"
+  },
+  {
+   "sku": "CZGZG",
+   "name": "Jaquar Continental Towel Ring Round, ACN-CHR-1121BN",
+   "brand": "Jaquar",
+   "source": "homerun"
+  },
+  {
+   "sku": "U54DA",
+   "name": "Jaquar Shower Flexible Tube",
+   "brand": "Jaquar",
+   "source": "homerun"
+  },
+  {
+   "sku": "G3TUK",
+   "name": "Jaquar Continental Soap Dish Holder, ACN-CHR-1131N",
+   "brand": "Jaquar",
+   "source": "homerun"
+  },
+  {
+   "sku": "4MFST",
+   "name": "Jaquar Angular Stop Cock (REGULATING VALVE), AQT-CHR-3057",
+   "brand": "Jaquar",
+   "source": "homerun"
+  },
+  {
+   "sku": "SHOJAQCON125HW",
+   "name": "Aquamax Concealed Body",
+   "brand": "Jaquar",
+   "source": "handypanda"
+  },
+  {
+   "sku": "SHOJAQAQUUQO6L",
+   "name": "Aquamax Exposed Part Kit of Single Lever Shower Mixer (Opal Prime)",
+   "brand": "Jaquar",
+   "source": "handypanda"
+  },
+  {
+   "sku": "HEAJAQANGH6PXX",
+   "name": "Angle valve",
+   "brand": "Jaquar",
+   "source": "handypanda"
+  },
+  {
+   "sku": "B3G3X",
+   "name": "Jaquar Wall Bracket for Hand Shower, SHA-CHR-555",
+   "brand": "Jaquar",
+   "source": "homerun"
+  },
+  {
+   "sku": "HEAJAQCONMNRG5",
+   "name": "Concealed stop cock",
+   "brand": "Jaquar",
+   "source": "handypanda"
+  },
+  {
+   "sku": "K6KCM",
+   "name": "Jaquar shower set (with 3 way thermostatic diverter) - Kubix Prime range",
+   "brand": "Jaquar",
+   "source": "homerun"
+  },
+  {
+   "sku": "SHOJAQAQU0K7DR",
+   "name": "Aquamax Exposed Part Kit of Single Lever Shower Mixer (Vignette Prime)",
+   "brand": "Jaquar",
+   "source": "handypanda"
+  },
+  {
+   "sku": "TAPJAQSPOSXYFR",
+   "name": "Spout",
+   "brand": "Jaquar",
+   "source": "handypanda"
+  },
+  {
+   "sku": "YP8ZM",
+   "name": "Jaquar Continental Table Top Basin | White, 425x340x175mm | CNS-WHT-903",
+   "brand": "Jaquar",
+   "source": "homerun"
+  },
+  {
+   "sku": "TAPSOMWAY7TLLO",
+   "name": "2 Way Angle Valve",
+   "brand": "Somany",
+   "source": "handypanda"
+  }
+ ]
+}
