@@ -43,7 +43,6 @@ import type { WhatsAppMessage } from "@/lib/whatsapp/templates";
 
 interface VendorItems {
   items: string;
-  quantities: string;
   subtotalPaise: number;
 }
 
@@ -95,12 +94,6 @@ function formatItems(lines: { title: string; variantLabel: string; qty: number }
       return `• ${line.title}${variant} × ${line.qty}`;
     })
     .join("\n");
-}
-
-/** The vendor's `{{quantities}}`: the picking list, quantity first. */
-function formatQuantities(lines: { title: string; qty: number }[]): string {
-  if (lines.length === 0) return "—";
-  return lines.map((line) => `${line.qty} × ${line.title}`).join("\n");
 }
 
 function formatAddress(order: {
@@ -193,7 +186,6 @@ async function loadOrderContext(orderId: string): Promise<OrderContext | null> {
     if (own.length === 0) continue;
     itemsByVendor.set(vendorId, {
       items: formatItems(own),
-      quantities: formatQuantities(own),
       subtotalPaise: own.reduce((sum, line) => sum + line.linePaise, 0),
     });
   }
@@ -367,7 +359,6 @@ async function sendVendorOrder(
         /* The number on the parcel, so the rider can call ahead. */
         customerPhone: context.customerPhone ?? "not on file",
         orderItems: own.items,
-        quantities: own.quantities,
         /* This vendor's share, not the order total — telling a vendor who
            is sending one of five items that the order is worth ₹40,000
            is how a dispute starts. */

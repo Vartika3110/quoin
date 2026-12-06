@@ -19,7 +19,14 @@ const {
   stageForStatus,
 } = await import("@/lib/orders/lifecycle");
 
-const { TEMPLATE_NAME, MESSAGE_TYPE_LABEL, bodyParameters, buttonUrlSuffix, renderBody } =
+const {
+  TEMPLATE_NAME,
+  MESSAGE_TYPE_LABEL,
+  bodyParameters,
+  buttonUrlSuffix,
+  dispatchSuffixOf,
+  renderBody,
+} =
   await import("@/lib/whatsapp/templates");
 
 const { summariseWhatsApp } = await import("@/lib/data/whatsapp-notifications");
@@ -192,7 +199,6 @@ describe("WhatsApp templates", () => {
         customerName: "Asha",
         customerPhone: "+919876543210",
         orderItems: "• Basin mixer × 1",
-        quantities: "1 × Basin mixer",
         totalAmount: "4,200",
         paymentStatus: "Paid",
         deliveryAddress: "Asha, 14 Civil Lines, Gorakhpur",
@@ -201,12 +207,55 @@ describe("WhatsApp templates", () => {
     };
 
     const params = bodyParameters(message);
-    assert.equal(params.length, 8);
+    assert.equal(params.length, 7);
     assert.ok(
       !params.some((p) => p.includes("http")),
       "a URL in a body parameter is rejected by Meta on most templates",
     );
-    assert.equal(buttonUrlSuffix(message), "https://quoin.example/vendor/orders/abc");
+    /* The *path*, not the whole URL. Meta appends this to the prefix the
+       template is registered with (`https://quoin.co.in/{{1}}`), so
+       returning the absolute URL here — which this did until a vendor
+       was nearly messaged with it — produces
+       `https://quoin.co.in/https://quoin.co.in/vendor/orders/abc`. */
+    assert.equal(buttonUrlSuffix(message), "vendor/orders/abc");
+  });
+
+  it("keeps the body's link absolute while the button gets only the path", () => {
+    /* One field, two consumers. The text-mode body is tapped from inside
+       WhatsApp, where a relative path means nothing; the button is
+       appended to a registered prefix, where an absolute one doubles. */
+    const vars = {
+      orderId: "QN-AB23CD",
+      customerName: "Asha",
+      customerPhone: "+919876543210",
+      orderItems: "Basin mixer",
+      totalAmount: "4,200",
+      paymentStatus: "Paid",
+      deliveryAddress: "Asha, 14 Civil Lines, Gorakhpur",
+      dispatchPath: "https://quoin.example/vendor/orders/abc",
+    };
+    const message = { type: "NEW_VENDOR_ORDER" as const, vars };
+
+    assert.match(renderBody(message), /https:\/\/quoin\.example\/vendor\/orders\/abc/);
+    assert.equal(buttonUrlSuffix(message), "vendor/orders/abc");
+  });
+
+  it("trims a leading slash from a value that is already a path", () => {
+    assert.equal(dispatchSuffixOf("/vendor/orders/abc"), "vendor/orders/abc");
+    assert.equal(dispatchSuffixOf("vendor/orders/abc"), "vendor/orders/abc");
+  });
+
+  it("keeps query and hash, rather than silently dropping them", () => {
+    assert.equal(
+      dispatchSuffixOf("https://quoin.example/vendor/orders/abc?from=wa#top"),
+      "vendor/orders/abc?from=wa#top",
+    );
+  });
+
+  it("does not throw on a value it cannot parse", () => {
+    /* A lost vendor notification is a worse outcome than a cosmetically
+       wrong link, so this degrades rather than raising. */
+    assert.equal(dispatchSuffixOf("not a url"), "not a url");
   });
 
   it("gives the three one-line customer updates a single parameter: the order reference", () => {
@@ -261,7 +310,7 @@ describe("WhatsApp templates", () => {
     assert.equal((body.match(/₹/g) ?? []).length, 1);
   });
 
-  it("renders the vendor's message with their picking list and no customer email", () => {
+  it("renders the vendor's message with their items once, and no customer email", () => {
     const body = renderBody({
       type: "NEW_VENDOR_ORDER",
       vars: {
@@ -269,7 +318,6 @@ describe("WhatsApp templates", () => {
         customerName: "Asha",
         customerPhone: "+919876543210",
         orderItems: "• Basin mixer × 2",
-        quantities: "2 × Basin mixer",
         totalAmount: "4,200",
         paymentStatus: "Paid",
         deliveryAddress: "14 Civil Lines, Gorakhpur",
@@ -279,11 +327,22 @@ describe("WhatsApp templates", () => {
 
     assert.match(body, /NEW QUOIN ORDER/);
     assert.match(body, /Order: #QN-AB23CD/);
-    assert.match(body, /2 × Basin mixer/);
+    assert.match(body, /• Basin mixer × 2/);
     assert.match(body, /NEW ORDER/);
     assert.match(body, /https:\/\/quoin\.example\/vendor\/orders\/abc/);
     /* No accept step to mention — the vendor's only action is dispatch. */
     assert.ok(!/accept/i.test(body));
+
+    /* The items appear once. There used to be a second `Quantity:` block
+       carrying `2 × Basin mixer` — the same two facts, minus the variant
+       label — which made the vendor read the order twice and pushed the
+       template to eight variables. Meta refused it: "too many variables
+       for its length". */
+    assert.ok(!/Quantity:/.test(body), "the duplicate picking list is gone");
+    assert.equal(body.match(/Basin mixer/g)?.length, 1);
+
+    /* Static text that replaced it, and says what the button is for. */
+    assert.match(body, /Confirm dispatch once it is handed over to the rider/);
   });
 
   it("renders every message type without throwing, and never empty", () => {
@@ -299,7 +358,6 @@ describe("WhatsApp templates", () => {
           customerName: "A",
           customerPhone: "p",
           orderItems: "i",
-          quantities: "q",
           totalAmount: "1",
           paymentStatus: "Paid",
           deliveryAddress: "d",

@@ -72,17 +72,25 @@ export interface NewVendorOrderVars {
   customerName: string;
   customerPhone: string;
   orderItems: string;
-  /** `{{quantities}}` — the vendor's own lines only, as `2 × Title`. */
-  quantities: string;
   totalAmount: string;
   /** `{{payment_status}}` — "Paid" or "Payment pending". */
   paymentStatus: string;
   deliveryAddress: string;
   /**
-   * The vendor's dispatch link. Passed as the dynamic suffix of the
-   * template's URL button, *not* as a body parameter: Meta rejects a URL
-   * inside a body variable on most templates, and a button is also the
-   * one tap the vendor's whole workflow consists of.
+   * The vendor's dispatch link, **absolute**.
+   *
+   * Two consumers, wanting two different things, which is why this is
+   * one field and not two:
+   *
+   * - `renderBody` prints it whole, because the text-mode message is
+   *   tapped from inside WhatsApp where a relative path means nothing.
+   * - The template's URL button takes only the path, via
+   *   `dispatchSuffixOf` — Meta appends the parameter to a registered
+   *   prefix, so passing the whole URL doubles it.
+   *
+   * It goes in the button rather than a body parameter because Meta
+   * rejects a URL inside a body variable on most templates, and a button
+   * is the one tap the vendor's whole workflow consists of.
    */
   dispatchPath: string;
 }
@@ -140,7 +148,6 @@ export function bodyParameters(message: WhatsAppMessage): string[] {
         message.vars.customerName,
         message.vars.customerPhone,
         message.vars.orderItems,
-        message.vars.quantities,
         message.vars.totalAmount,
         message.vars.paymentStatus,
         message.vars.deliveryAddress,
@@ -155,11 +162,52 @@ export function bodyParameters(message: WhatsAppMessage): string[] {
 }
 
 /**
+ * The path part of a dispatch link, for a template's URL button.
+ *
+ * Meta's dynamic URL button is registered as a **prefix** —
+ * `https://quoin.co.in/{{1}}` — and the parameter is appended to it. So
+ * the parameter must be the part *after* the origin, not a whole URL.
+ *
+ * This existed as a bug for exactly as long as nobody had a vendor to
+ * message: `buttonUrlSuffix` returned `dispatchPath` unchanged, which is
+ * absolute by construction (`vendorDispatchUrl` builds it against
+ * `siteOrigin()`, because the same string is tapped from inside a
+ * free-form WhatsApp message where a relative path means nothing). Meta
+ * would have appended one to the other and produced
+ * `https://quoin.co.in/https://quoin.co.in/vendor/orders/<token>` — a
+ * dead link, on the one message whose entire purpose is a single tap.
+ *
+ * Derived here rather than passed as a second field on
+ * `NewVendorOrderVars`. Two fields for one link is two things to keep in
+ * step, and the one that is only read by Meta is the one that would
+ * silently rot.
+ *
+ * A value that is not an absolute URL is returned with any leading slash
+ * trimmed and nothing else done to it — that is already a suffix, and
+ * throwing here would turn a cosmetic mismatch into a lost vendor
+ * notification.
+ */
+export function dispatchSuffixOf(dispatchPath: string): string {
+  try {
+    const url = new URL(dispatchPath);
+    /* `pathname` always carries its leading slash; the registered prefix
+       already ends in one. Query and hash are kept — nothing uses them
+       today, and dropping them silently would be a trap for whoever
+       adds the first one. */
+    return `${url.pathname}${url.search}${url.hash}`.replace(/^\/+/, "");
+  } catch {
+    return dispatchPath.replace(/^\/+/, "");
+  }
+}
+
+/**
  * The dynamic suffix for a template's URL button, or null for a template
  * that has no button. Only the vendor's message does.
  */
 export function buttonUrlSuffix(message: WhatsAppMessage): string | null {
-  return message.type === "NEW_VENDOR_ORDER" ? message.vars.dispatchPath : null;
+  return message.type === "NEW_VENDOR_ORDER"
+    ? dispatchSuffixOf(message.vars.dispatchPath)
+    : null;
 }
 
 /** ---- The copy ---------------------------------------------------------- */
@@ -211,9 +259,6 @@ export function renderBody(message: WhatsAppMessage): string {
         "Items:",
         v.orderItems,
         "",
-        "Quantity:",
-        v.quantities,
-        "",
         "Total:",
         `₹${v.totalAmount}`,
         "",
@@ -225,6 +270,15 @@ export function renderBody(message: WhatsAppMessage): string {
         "",
         "Status:",
         "NEW ORDER",
+        "",
+        /* Static text, and load-bearing. Meta rejected this template as
+           having "too many variables for its length": the rule is a
+           ratio of variables to surrounding characters, and eight
+           variables against a column of two-word labels did not clear
+           it. Dropping `quantities` took it to seven; this line is the
+           other half, and unlike padding it tells the vendor what the
+           button is for. */
+        "Please pick and pack this order. Confirm dispatch once it is handed over to the rider.",
         "",
         `Dispatch this order: ${v.dispatchPath}`,
       ].join("\n");
@@ -264,6 +318,19 @@ export function renderBody(message: WhatsAppMessage): string {
         `Your Quoin order #${message.vars.orderId} has been cancelled.`,
         "",
         message.vars.refundNote,
+        "",
+        /* Not decoration, and not removable without breaking approval.
+           Meta rejects a template whose body ends on a variable — a
+           "dangling parameter" — and `{{2}}`, the refund note, was the
+           last line. Every other template here already ends on static
+           text by accident of how it reads; this one did not, and would
+           have been the one rejection in a batch of six.
+
+           Deliberately promises nothing. The refund line above is built
+           from the order's real payments and refunds, and following it
+           with an offer to reply would commit somebody to watching an
+           inbox nobody has agreed to watch. */
+        "Thank you for your patience.",
       ].join("\n");
   }
 }

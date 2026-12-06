@@ -276,30 +276,47 @@ Phone:
 Items:
 {{4}}
 
-Quantity:
-{{5}}
-
 Total:
-₹{{6}}
+₹{{5}}
 
 Payment:
-{{7}}
+{{6}}
 
 Delivery Address:
-{{8}}
+{{7}}
 
 Status:
 NEW ORDER
+
+Please pick and pack this order. Confirm dispatch once it is handed over to the rider.
 ```
 
 Plus **one URL button**, labelled "Dispatch order", of type *dynamic*,
-with base URL `https://<your-domain>/` — this app passes the whole
-absolute dispatch URL as the button's dynamic suffix.
+registered as `https://<your-domain>/{{1}}`.
+
+Meta **appends** the parameter to that prefix, so what this app passes is
+the path only — `vendor/orders/<token>` — via `dispatchSuffixOf`. It used
+to pass the whole absolute URL, which would have produced
+`https://<domain>/https://<domain>/vendor/orders/<token>`: a dead link on
+the one message whose entire purpose is a single tap. Nobody noticed
+because there has never been a vendor to message.
+
+`NewVendorOrderVars.dispatchPath` stays absolute, because `renderBody`
+prints it whole for the pre-approval text mode, where a relative path
+means nothing inside WhatsApp. The button's value is derived from it
+rather than carried beside it, so the two cannot drift.
 
 `{{1}}` order reference · `{{2}}` customer name · `{{3}}` customer phone ·
-`{{4}}` that vendor's items · `{{5}}` that vendor's picking list ·
-`{{6}}` that vendor's subtotal · `{{7}}` payment status ·
-`{{8}}` delivery address.
+`{{4}}` that vendor's items · `{{5}}` that vendor's subtotal ·
+`{{6}}` payment status · `{{7}}` delivery address.
+
+**Seven, and it was eight.** A `Quantity:` block carried the same lines
+as `Items:` with the quantity first and the variant label dropped — the
+vendor read their order twice, in two formats, one of them worse. Meta
+refused the template outright: *"This template has too many variables for
+its length."* Removing the duplicate took it to seven, and the closing
+instruction above is the rest of the ratio. It also says what the button
+is for, which padding would not have.
 
 #### 3. `order_dispatched_customer`
 
@@ -339,11 +356,42 @@ Thank you for shopping with Quoin!
 Your Quoin order #{{1}} has been cancelled.
 
 {{2}}
+
+Thank you for your patience.
 ```
 
 `{{2}}` is the refund line, built from the order's own payments and
 refunds by `cancellationNote` — never a promise the gateway has not been
 asked for.
+
+**The closing line is required, not decoration.** Meta rejects a template
+whose body ends on a variable — a "dangling parameter" — and `{{2}}` was
+the last line until it was added. The other five templates already end on
+static text by accident of how they read; this was the one that would
+have come back rejected.
+
+#### Sample values
+
+Meta asks for one sample per variable and will not let a template through
+without them — and a rejection cannot be appealed on a template that has
+variables and no samples. They are shown to a human reviewer and never
+used at runtime, so what matters is that the message *reads* correctly
+with them in place. Reviewers reject `test`, `abc` and `xxx`.
+
+| Template | Samples, in order |
+| :-- | :-- |
+| `order_placed_customer` | `Rohit Sharma` · `QO-P8498W` · `• Jaquar angle valve × 2` · `1,211` · `Rohit Sharma, 14 Civil Lines, near SBI, Gorakhpur, Uttar Pradesh 273001` |
+| `new_order_vendor` | `QO-P8498W` · `Rohit Sharma` · `+919876543210` · `• Jaquar angle valve × 2` · `1,590` · `Paid` · `Rohit Sharma, 14 Civil Lines, near SBI, Gorakhpur, Uttar Pradesh 273001` · button: `vendor/orders/abc123` |
+| `order_dispatched_customer` | `QO-P8498W` |
+| `order_out_for_delivery_customer` | `QO-P8498W` |
+| `order_delivered_customer` | `QO-P8498W` |
+| `order_cancelled_customer` | `QO-P8498W` · `Nothing was charged for this order.` |
+
+Two traps in that table. The totals carry **no `₹`** — the symbol is in
+the template body, immediately before the variable, so a sample
+containing one previews as `₹₹1,211`. And every sample is **one line**:
+Meta refuses a parameter containing a newline, a tab or more than four
+consecutive spaces, which is also why `formatAddress` joins with commas.
 
 **Do not create** `order_accepted`, `order_preparing` or `order_ready`
 templates. Those statuses do not exist.
