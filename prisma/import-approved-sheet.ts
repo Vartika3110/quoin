@@ -21,6 +21,7 @@ import { PRODUCT_SLUG_MAX_LENGTH } from "../src/lib/types/catalog";
  *
  *   npm run db:import-sheet -- approved.json --dry-run
  *   npm run db:import-sheet -- approved.json
+ *   npm run db:import-sheet -- approved.json --draft   # in, not yet live
  *
  * What it will not do, because each of these is somebody's decision and
  * not an import's:
@@ -30,6 +31,11 @@ import { PRODUCT_SLUG_MAX_LENGTH } from "../src/lib/types/catalog";
  * - **Invent a category.** A category that is not already in the
  *   storefront's navigation is refused rather than created, because the
  *   dropdown offered the real ones and a new one is a typo.
+ * - **Decide when something goes on sale.** `--draft` brings a range in
+ *   with its photographs and the catalogue's MRP recorded, and leaves it
+ *   switched off: a product nobody has priced is not a product a
+ *   customer should be able to buy, but it is worth having in the
+ *   catalogue with its pictures while the pricing is settled.
  * - **Claim stock or speed.** Everything arrives `SCHEDULED` with
  *   `stockTracked` left alone — an eighteen-minute promise is a fact
  *   about a dark store, which a PDF does not carry.
@@ -102,6 +108,7 @@ function key(value: string): string {
 async function main() {
   const dryRun = has("dry-run");
   const replaceImages = has("replace-images");
+  const draft = has("draft");
   const file = process.argv.slice(2).find((a) => !a.startsWith("--"));
   if (!file) {
     throw new Error("usage: db:import-sheet -- <approved.json> [--dry-run]");
@@ -176,6 +183,12 @@ async function main() {
     `${rows.length} approved row(s) · ${grouped.size} product(s) · ` +
       `${payload.declined?.length ?? 0} declined by the reader`,
   );
+  if (draft) {
+    console.info(
+      "draft: new products arrive switched off, with their photographs " +
+        "and the catalogue's MRP, and go live when they are priced",
+    );
+  }
   if (newBrands.length) {
     console.info(`new brand(s) to be created: ${newBrands.join(", ")}`);
   }
@@ -255,7 +268,10 @@ async function main() {
       categoryId: categoryId ?? null,
       pricingUnit: UNITS[key(row.unit)] ?? PricingUnit.PER_PIECE,
       gstRatePct: gst,
-      isActive: true,
+      /* A draft import never switches a product on. It will not switch
+         one off either: a product already selling is not taken off the
+         shelf by a re-run that happens to carry the flag. */
+      ...(draft ? (existing ? {} : { isActive: false }) : { isActive: true }),
     };
 
     let product;

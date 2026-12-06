@@ -124,5 +124,17 @@ next-env.d.ts
 # to a repository is publishing them.
 /research/data/handypanda-paints/
 
+# The same argument for the later scrapes and for the staging copies of
+# catalogue photography. The manifests stay — they are small, they say
+# where every picture came from, and the scripts rebuild the rest — but
+# the pictures themselves do not need to be in here twice: the ones
+# Quoin actually serves are committed under public/catalogue.
+/research/data/handypanda-supreme-astral/images/
+/research/data/handypanda-supreme-astral/thumbs/
+/research/data/handypanda-hettich-dorset/images/
+/research/data/handypanda-hettich-dorset/thumbs/
+/research/data/kohler-images/images/
+/research/data/kohler-import/images/
+
 # Database exports — rows, not schema, and full of personal data.
 /backups
