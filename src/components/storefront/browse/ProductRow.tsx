@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ProductImage } from "@/components/storefront/ProductImage";
 import { Badge } from "@/components/ui/Badge";
 import { Calendar, Chevron, Clock, Ruler, Truck } from "@/components/icons";
-import { INSTANT_DELIVERY_SHORT } from "@/lib/orders/delivery-estimate";
 import {
   BADGE_LABEL,
   PRICING_UNIT_LABEL,
@@ -25,13 +24,20 @@ import {
  * anyone working from a list is choosing variants deliberately.
  */
 
+/**
+ * Mirrors the card's map, including the `null`s — the list and the grid
+ * are the same product drawn two ways and must not disagree about how
+ * long it takes to arrive. They did: this row said "2 days" for the
+ * ordinary catalogue line while the card said "45 mins", neither figure
+ * backed by anything. Both are gone, and the only chips left are the
+ * ones that differ per line.
+ */
 const FULFILMENT: Record<
   FulfilmentType,
-  { label: (d?: number) => string; Icon: typeof Clock }
+  { label: (d?: number) => string | null; Icon: typeof Clock }
 > = {
-  /* Was a hard-coded "18 min" — see `INSTANT_DELIVERY_SHORT`. */
-  instant: { label: () => INSTANT_DELIVERY_SHORT, Icon: Clock },
-  scheduled: { label: (d) => `${d ?? 2} days`, Icon: Truck },
+  instant: { label: () => null, Icon: Clock },
+  scheduled: { label: (d) => (d && d > 0 ? `${d} days` : null), Icon: Truck },
   bookable: { label: () => "Book a slot", Icon: Calendar },
   made_to_order: { label: (d) => `Made to order · ${d ?? 7}d`, Icon: Ruler },
 };
@@ -45,6 +51,7 @@ export function ProductRow({
 }) {
   const price = resolvePrice(product, isPro);
   const fulfil = FULFILMENT[product.fulfilment];
+  const fulfilLabel = fulfil.label(product.leadTimeDays);
   const badge = product.badges[0];
   const sku = product.variants[0]?.sku;
 
@@ -78,10 +85,12 @@ export function ProductRow({
             {product.title}
           </span>
           <span className="mt-1 flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1 text-micro text-muted">
-              <fulfil.Icon className="size-3 text-accent" />
-              {fulfil.label(product.leadTimeDays)}
-            </span>
+            {fulfilLabel && (
+              <span className="inline-flex items-center gap-1 text-micro text-muted">
+                <fulfil.Icon className="size-3 text-accent" />
+                {fulfilLabel}
+              </span>
+            )}
             {badge && (
               <Badge tone="accent" size="sm">
                 {BADGE_LABEL[badge]}

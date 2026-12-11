@@ -21,10 +21,6 @@ import {
   Trash,
   Truck,
 } from "@/components/icons";
-import {
-  INSTANT_DELIVERY_SHORT,
-  SCHEDULED_DELIVERY_SHORT,
-} from "@/lib/orders/delivery-estimate";
 import { useCart } from "@/lib/store/cart";
 import { useWishlist } from "@/lib/store/wishlist";
 import {
@@ -53,10 +49,14 @@ import {
  * cut out on white and a white square on the cream ground needs a
  * hairline or it floats.
  *
- * Fulfilment is surfaced here, not hidden until checkout. The hero
- * promises 18 minutes; three of the four fulfilment types cannot honour
- * that, and showing each card's real promise is the single cheapest way to
- * stop the cart becoming an argument at the door.
+ * Fulfilment is surfaced here only when the card has something true to
+ * say. A chip that reads the same on all 2,500 products is not
+ * information, and the owner took the timing promise off the card on
+ * 11 December: a basin tap and a tonne of cement do not arrive in the
+ * same 45 minutes, and the card was promising both. What survives is the
+ * chip that differs per line — a booked slot, a made-to-order wait, or a
+ * lead time a product genuinely carries. Everything else draws nothing
+ * and lets the page breathe.
  *
  * Two things this card deliberately does **not** show:
  *
@@ -66,6 +66,12 @@ import {
  *  - **A discount flash**, unless the sell price is genuinely below MRP.
  *    Both catalogue imports set the two equal, so a permanent "0% OFF"
  *    would be on every card in the grid.
+ *  - **An availability line.** "In stock" was on every card, because
+ *    Quoin holds no inventory and buys from whichever vendor has the
+ *    line — so it was a fact about the business wearing the clothes of a
+ *    stock count. Taken off on the owner's instruction, 11 December. If
+ *    inventory is ever counted in, the honest badge is the negative one:
+ *    say when something *cannot* be had, and stay quiet otherwise.
  *
  * Quick add is a real add for single-variant products and a link to the
  * detail page for everything else. Guessing a variant — a pack size, a
@@ -73,20 +79,24 @@ import {
  * more tap.
  */
 
+/**
+ * `null` means "draw no chip". It is the answer for every line whose only
+ * timing story is the catalogue-wide one, which is now told on the
+ * product page and at checkout rather than stamped on 2,500 tiles.
+ */
 const FULFILMENT: Record<
   FulfilmentType,
-  { label: (d?: number) => string; Icon: typeof Clock }
+  { label: (d?: number) => string | null; Icon: typeof Clock }
 > = {
-  /* Was a hard-coded "18 min" — the promise the owner retired. From
-     `delivery-estimate.ts` now, like the branch below it. */
-  instant: { label: () => INSTANT_DELIVERY_SHORT, Icon: Clock },
+  /* No instant promise exists — `delivery-estimate.ts` records that the
+     owner retired the only one there was and has not replaced it. */
+  instant: { label: () => null, Icon: Clock },
   scheduled: {
-    /* From the one place the promise is written down — see
-       `delivery-estimate.ts`. A line that carries its own
-       `leadTimeDays` still wins: nothing does today, but the field
-       exists so a genuinely slow product can say so rather than inherit
-       the catalogue-wide promise. */
-    label: (d) => (d && d > 0 ? `${d} days` : SCHEDULED_DELIVERY_SHORT),
+    /* A line that carries its own `leadTimeDays` has something of its
+       own to say and says it. Nothing in the catalogue does today, but
+       the field exists so a genuinely slow product can warn about
+       itself. Without one, silence. */
+    label: (d) => (d && d > 0 ? `${d} days` : null),
     Icon: Truck,
   },
   bookable: { label: () => "Book a slot", Icon: Calendar },
@@ -100,7 +110,6 @@ export function ProductCard({
   /** Rating average, when the product has one. Today: nothing does. */
   rating,
   ratingCount,
-  inStock = true,
 }: {
   product: Product;
   isPro?: boolean;
@@ -115,16 +124,11 @@ export function ProductCard({
   fill?: boolean;
   rating?: number | null;
   ratingCount?: number;
-  /**
-   * Whether the line can be ordered. True for everything today — see
-   * the note where it renders — and a prop so that inventory, when it
-   * arrives, has somewhere to say otherwise.
-   */
-  inStock?: boolean;
 }) {
   const price = resolvePrice(product, isPro);
   const badge = product.badges[0];
   const fulfil = FULFILMENT[product.fulfilment];
+  const fulfilLabel = fulfil.label(product.leadTimeDays);
 
   const wishlist = useWishlist();
   const toast = useToast();
@@ -238,11 +242,16 @@ export function ProductCard({
             on a generated tile, to clear the "Illustration · actual
             product may vary" band that was pinned to `bottom-0` of the
             same box; with that band gone the bottom edge is the chip's
-            alone. */}
-          <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-sm border border-line-soft bg-surface/90 px-1.5 py-1 text-micro text-ink backdrop-blur-sm">
-            <fulfil.Icon className="size-3 text-accent" />
-            {fulfil.label(product.leadTimeDays)}
-          </span>
+            alone.
+
+            Absent entirely on the ordinary catalogue line, which is most
+            of them — see `FULFILMENT`. */}
+          {fulfilLabel && (
+            <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-sm border border-line-soft bg-surface/90 px-1.5 py-1 text-micro text-ink backdrop-blur-sm">
+              <fulfil.Icon className="size-3 text-accent" />
+              {fulfilLabel}
+            </span>
+          )}
         </div>
 
         {/* Straddling the picture's bottom edge, as the reference does.
@@ -274,22 +283,6 @@ export function ProductCard({
           href={`/p/${product.slug}`}
           className="flex flex-1 flex-col gap-1"
         >
-          {/* Availability, stated as the owner states it: Quoin holds no
-              inventory and buys from the vendor who has the line, so
-              everything in the catalogue can be ordered. It is a fact
-              about how the business works, not a reading of a stock
-              count — there is no stock count.
-
-              A prop rather than a literal so it cannot quietly become
-              one. `stockTracked` is false on every product today; on the
-              day a line is counted in, the caller passes the real answer
-              and this badge stops being able to lie. */}
-          {inStock && (
-            <span className="text-micro font-semibold text-success">
-              In stock
-            </span>
-          )}
-
           {product.brand && (
             <span className="truncate text-micro uppercase tracking-wide text-muted">
               {product.brand}

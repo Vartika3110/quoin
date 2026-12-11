@@ -8,9 +8,11 @@
  * you" is a poor answer when the business already knows the shape of its
  * own promise.
  *
- * The owner's instruction, 15 October, is that a scheduled order lands
- * **the same day, usually within 45 minutes**. That supersedes the
- * earlier three-hour figure for bulk goods, and the reason it can is
+ * The owner's instruction, 15 October, was that a scheduled order lands
+ * **the same day, usually within 45 minutes**; the minute figure came
+ * back off on 11 December, and the note further down says why. That
+ * superseded the earlier three-hour figure for bulk goods, and the
+ * reason same-day holds at all is
  * that Quoin holds no stock: an order is picked up from the vendor who
  * has it rather than waiting on a warehouse run. The constants below
  * are the only place the promise is written down, and every surface
@@ -52,16 +54,35 @@
  * paying.
  */
 
-/** The quick case, in minutes, and the figure the card chip shows. */
-export const SCHEDULED_DELIVERY_MINUTES = 45;
-
-/** The card chip. Short because it sits in a 60px pill over a picture. */
-export const SCHEDULED_DELIVERY_SHORT = `${SCHEDULED_DELIVERY_MINUTES} mins`;
+/**
+ * ## The 45 minutes is gone
+ *
+ * Taken off at the owner's instruction, 11 December, after a walk
+ * through the storefront showed what "usually within 45 minutes" looked
+ * like once it was applied to the whole catalogue: a figure stamped on
+ * every one of 2,500 tiles, on a tonne of cement and on a ₹1,97,400
+ * shower column alike. A promise that does not vary is not a promise,
+ * it is wallpaper, and the first customer it fails is the one who
+ * believed it.
+ *
+ * What is left is the part that is structurally true and was always the
+ * reason the figure could be quoted at all: Quoin holds no stock, so an
+ * order is collected from the vendor who has the line rather than
+ * waiting on a warehouse run, and it goes out the same day. "Today" is
+ * a promise operations can keep without knowing what is in the basket.
+ * A minute count is not.
+ *
+ * The card chip is gone with it — `ProductCard` and `ProductRow` now
+ * draw nothing for the ordinary catalogue line, so the two `_SHORT`
+ * constants that fed them have been deleted rather than reworded.
+ * Timing is told where there is room to qualify it: the product page,
+ * the cart and checkout.
+ */
 
 /** The product page's promise, where there is room for the whole of it. */
 export const SCHEDULED_DELIVERY_TITLE = "Delivered today";
 export const SCHEDULED_DELIVERY_BODY =
-  `Collected from the vendor who stocks it and delivered the same day — usually within ${SCHEDULED_DELIVERY_MINUTES} minutes.`;
+  "Collected from the vendor who stocks it and delivered the same day.";
 
 /**
  * The `instant` promise, which is deliberately the scheduled one.
@@ -80,20 +101,19 @@ export const SCHEDULED_DELIVERY_BODY =
  * their own, and that is the honest answer rather than a placeholder.
  * There is no instant promise to make: the business has retired the only
  * one it had and has not replaced it. Meanwhile the promise it *does*
- * make — today, usually within 45 minutes — is one an in-stock item can
- * only beat, so an `instant` product shown this is never over-promised.
+ * make — today — is one an in-stock item can only beat, so an `instant`
+ * product shown this is never over-promised.
  *
  * When there is a real instant promise again, it is these four lines
  * that change, and the storefront follows. That is the point of them
  * existing at all: the previous arrangement needed four files edited and
  * had already been missed once.
  */
-export const INSTANT_DELIVERY_SHORT = SCHEDULED_DELIVERY_SHORT;
 export const INSTANT_DELIVERY_TITLE = SCHEDULED_DELIVERY_TITLE;
 export const INSTANT_DELIVERY_BODY = SCHEDULED_DELIVERY_BODY;
 
-/** The browse chip that filters to in-stock-now items. */
-export const INSTANT_FILTER_LABEL = `In ${SCHEDULED_DELIVERY_MINUTES} minutes`;
+/** The browse facet. Was "In 45 minutes"; see the note above. */
+export const INSTANT_FILTER_LABEL = SCHEDULED_DELIVERY_TITLE;
 
 /**
  * Least certain first. The order is the whole rule: `estimateFor` walks
@@ -110,14 +130,13 @@ const BY_CONFIDENCE = [
   { fulfilment: "BOOKABLE", label: "Scheduled with the professional" },
   /* Everything in the catalogue. Same day, because nothing is held in
      a warehouse waiting for a run — see the note at the top. */
-  {
-    fulfilment: "SCHEDULED",
-    label: `Today — usually within ${SCHEDULED_DELIVERY_MINUTES} minutes`,
-  },
+  { fulfilment: "SCHEDULED", label: "Today" },
   /* Dark-store stock. The per-store figure lives on `Store.baseEtaMinutes`
-     and is quoted against an address; this is the catalogue-wide promise
-     the home page makes, and no product is INSTANT today. */
-  { fulfilment: "INSTANT", label: "Within about 18 minutes" },
+     and is quoted against an address, so a real one can be shown there
+     when a store exists; this is the catalogue-wide answer, and no
+     product is INSTANT today. It cannot be *slower* than scheduled, so
+     saying the same thing over-promises nothing. */
+  { fulfilment: "INSTANT", label: "Today" },
 ] as const;
 
 /** What an order with no lines we can read says. Also the answer for a

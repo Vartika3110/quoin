@@ -1769,31 +1769,35 @@ describe("saved-product stock state (productStockState)", () => {
   });
 });
 
-const { estimateFor, SCHEDULED_DELIVERY_MINUTES } = await import(
-  "@/lib/orders/delivery-estimate"
-);
+const { estimateFor } = await import("@/lib/orders/delivery-estimate");
 
 describe("delivery estimate (estimateFor)", () => {
-  it("promises the owner's three hours for bulk goods", () => {
-    /* 45 minutes, same day, at the owner's instruction on 15 October:
-       Quoin holds no stock, so an order is collected from the vendor
-       who has it rather than waiting on a warehouse run. This replaced
-       a three-hour bulk promise. */
-    assert.equal(SCHEDULED_DELIVERY_MINUTES, 45);
-    assert.equal(estimateFor(["SCHEDULED"]), "Today — usually within 45 minutes");
+  it("promises the owner's same day for bulk goods, and no minute count", () => {
+    /* Same day, at the owner's instruction on 15 October: Quoin holds
+       no stock, so an order is collected from the vendor who has it
+       rather than waiting on a warehouse run. That replaced a
+       three-hour bulk promise.
+
+       The "usually within 45 minutes" that rode along with it came back
+       off on 11 December — it was stamped unchanged on every one of
+       2,500 products, cement by the tonne included. Asserted as an
+       absence, because the figure's way back in is somebody reaching
+       for a number to make the sentence feel more precise. */
+    assert.equal(estimateFor(["SCHEDULED"]), "Today");
+    assert.doesNotMatch(estimateFor(["SCHEDULED"]), /minute|min\b/i);
   });
 
   it("is the same promise however many bulk lines there are", () => {
-    assert.equal(
-      estimateFor(["SCHEDULED", "SCHEDULED", "SCHEDULED"]),
-      "Today — usually within 45 minutes",
-    );
+    assert.equal(estimateFor(["SCHEDULED", "SCHEDULED", "SCHEDULED"]), "Today");
   });
 
   /* The whole catalogue is SCHEDULED today — 2,512 active products
      against one BOOKABLE service — so this is the live path. */
   it("covers a dark-store line when one ever exists", () => {
-    assert.equal(estimateFor(["INSTANT"]), "Within about 18 minutes");
+    /* Also "Today", and deliberately not the old "about 18 minutes":
+       dark-store stock cannot be slower than a vendor collection, so
+       the catalogue-wide answer over-promises nothing on it. */
+    assert.equal(estimateFor(["INSTANT"]), "Today");
   });
 
   it("takes the slowest line, never the quickest", () => {
@@ -1804,10 +1808,7 @@ describe("delivery estimate (estimateFor)", () => {
       estimateFor(["INSTANT", "SCHEDULED", "MADE_TO_ORDER"]),
       "Confirmed on call",
     );
-    assert.equal(
-      estimateFor(["INSTANT", "SCHEDULED"]),
-      "Today — usually within 45 minutes",
-    );
+    assert.equal(estimateFor(["INSTANT", "SCHEDULED"]), "Today");
   });
 
   it("does not promise a delivery window for a professional's slot", () => {
