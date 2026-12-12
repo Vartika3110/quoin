@@ -234,8 +234,22 @@ function Line({ line, stock }: { line: CartLine; stock: CartStock }) {
           </p>
         )}
 
+          {/* Wraps, because on a 375px phone it does not fit and the
+              consequence of pretending otherwise was a clipped delete
+              button. The stepper's floor is 126px (two 40px targets
+              around a qty readout), the price of a ₹1,97,400 line is
+              another 70, and the column is 209 — so the right-hand
+              group was overflowing by about 32px and the group card's
+              `overflow-hidden` cut through the bin icon *and* its 44px
+              hit area, leaving roughly 29px of it reachable.
+
+              Wrapping is the fix rather than shaving pixels off the
+              stepper, because no amount of shaving is safe against a
+              seven-figure line on a 320px screen. `ml-auto` keeps the
+              price and bin right-aligned on the second row, where
+              `justify-between` would otherwise drop them to the left. */}
         {lineState.state !== "available" ? (
-          <div className="mt-2.5 flex items-start justify-between gap-3">
+          <div className="mt-2.5 flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
             <LineStockActions
               stock={lineState}
               requested={stock.isRequested(line.variantId)}
@@ -245,7 +259,7 @@ function Line({ line, stock }: { line: CartLine; stock: CartStock }) {
             {removeButton}
           </div>
         ) : (
-          <div className="mt-2.5 flex items-center justify-between gap-3">
+          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
             {bookable ? (
               <span className="text-micro text-muted">One visit</span>
             ) : (
@@ -256,7 +270,11 @@ function Line({ line, stock }: { line: CartLine; stock: CartStock }) {
                 >
                   <Minus className="size-3.5" />
                 </StepButton>
-                <span className="nums min-w-11 text-center text-caption font-semibold text-ink">
+                {/* 36px, not 44. The step buttons either side are the
+                    44px targets; this is a readout nothing taps, and
+                    the 8px back is what keeps an ordinary ₹91 line on
+                    one row instead of wrapping by a single pixel. */}
+                <span className="nums min-w-9 text-center text-caption font-semibold text-ink">
                   {line.qty}
                 </span>
                 <StepButton
@@ -268,7 +286,7 @@ function Line({ line, stock }: { line: CartLine; stock: CartStock }) {
               </div>
             )}
 
-            <div className="flex items-center gap-3">
+            <div className="ml-auto flex items-center gap-3">
               <span className="nums text-body font-semibold text-ink">
                 {formatPrice(s.pricePaise * line.qty)}
               </span>

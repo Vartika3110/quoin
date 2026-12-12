@@ -70,10 +70,18 @@ export function CategoryCards({
                     the storefront. A department with no quotable floor
                     (see `getCategoryPriceFloors`) simply shows its name
                     and the chevron. */}
-                <span className="nums truncate">
+                {/* `shrink-0`, and never `truncate`. Two cards across a
+                    375px phone leaves about 80px here, and
+                    "From ₹2,129" plus the chevron wants more — so this
+                    rendered as "From ₹2,…", which is worse than no
+                    price at all: a clipped number still looks like a
+                    number. The chevron gives way instead. It is
+                    decoration on a card that is already one big link,
+                    and losing its last pixels costs nothing. */}
+                <span className="nums shrink-0">
                   {floor != null ? `From ${formatPrice(floor)}` : ""}
                 </span>
-                <Chevron className="size-3 shrink-0" />
+                <Chevron className="size-3 min-w-0 shrink" />
               </span>
             </span>
           </Link>

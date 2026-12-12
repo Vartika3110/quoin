@@ -54,12 +54,19 @@ export const TRUST = [
 export function TrustPills() {
   return (
     <div className="mx-auto w-full max-w-shell app:hidden lg:px-6">
-      {/* `-mx-5 px-5` lets the row bleed to the screen edge on a phone
-          while keeping the first and last pill off it, and `scroll-pl-5`
-          is what stops snap parking a pill flush against that edge — see
-          the note on `.rail` in globals.css. All three reset at `lg`,
+      {/* `px-5` is the gutter, and there is deliberately no `-mx-5`
+          beside it. That idiom — bleed out by the gutter, pad back in —
+          is for a rail inside a parent that *has* the gutter; this
+          parent has none below `lg` (see the `lg:px-6` above), so the
+          two cancelled to zero and the first pill sat hard against
+          x = 0 with its rounded border sliced by the screen edge. The
+          rail still runs edge to edge, because `px-5` is padding inside
+          the scroll box: pills slide under it and clip at the viewport
+          as you scroll, which is the effect that was wanted. The
+          `scroll-pl-5` stops snap parking one flush against that edge —
+          see the note on `.rail` in globals.css. Both reset at `lg`,
           where the row wraps and centres instead. */}
-      <ul className="rail -mx-5 gap-2 px-5 pb-6 scroll-pl-5 lg:mx-0 lg:flex-wrap lg:justify-center lg:gap-3 lg:overflow-visible lg:px-0 lg:pb-10 lg:scroll-pl-0">
+      <ul className="rail gap-2 px-5 pb-6 scroll-pl-5 lg:flex-wrap lg:justify-center lg:gap-3 lg:overflow-visible lg:px-0 lg:pb-10 lg:scroll-pl-0">
         {TRUST.map(({ Icon, label }) => (
           <li key={label}>
             <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-line-soft bg-surface px-3.5 py-2 text-micro text-muted lg:text-caption">
