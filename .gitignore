@@ -131,6 +131,8 @@ next-env.d.ts
 # Quoin actually serves are committed under public/catalogue.
 /research/data/handypanda-supreme-astral/images/
 /research/data/handypanda-supreme-astral/thumbs/
+/research/data/hindware-import/images/
+/research/data/astral-catalogues/photos-clean/
 /research/data/handypanda-hettich-dorset/images/
 /research/data/handypanda-hettich-dorset/thumbs/
 /research/data/kohler-images/images/
