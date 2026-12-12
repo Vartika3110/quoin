@@ -689,6 +689,13 @@ model ProductVariant {
   updatedAt DateTime @updatedAt
 
   @@index([productId])
+  /// Every sellable-product query asks "has this product an active
+  /// variant", and the storefront's price filter asks for active
+  /// variants under a figure. Neither had an index: the planner chose a
+  /// sequential scan, which is why this 1 MB table had been read 15.9
+  /// billion rows deep by December.
+  @@index([productId, isActive])
+  @@index([isActive, pricePaise])
   @@map("product_variants")
 }
 

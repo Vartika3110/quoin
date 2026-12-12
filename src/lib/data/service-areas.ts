@@ -1,3 +1,5 @@
+import { unstable_cache } from "next/cache";
+
 import { db } from "@/lib/db";
 
 /**
@@ -19,6 +21,19 @@ export interface ServiceAreaView {
   state: string;
   pincodes: string[];
 }
+
+/**
+ * How long a cached shell read may be stale, in seconds.
+ *
+ * `AppShell` renders on every page, and these two reads went with it:
+ * the counters showed 5.6 million full scans of `service_areas` and the
+ * same again of `stores` since August, which is one of each per page
+ * render on a shop that has not opened. Areas change when somebody adds
+ * a locality, which is not a thing that happens twice an hour.
+ *
+ * `revalidateTag("service-areas")` clears it the moment it does.
+ */
+const AREAS_TTL_SECONDS = 300;
 
 /** Every live area, for the "where we deliver" list. */
 export async function listServiceAreas(): Promise<ServiceAreaView[]> {
@@ -89,7 +104,13 @@ export interface AreaChoice {
  * cannot actually be delivered to — better to leave it off the list than
  * to let someone select it and find out later.
  */
-export async function listAreaChoices(): Promise<AreaChoice[]> {
+export const listAreaChoices = unstable_cache(
+  listAreaChoicesUncached,
+  ["service-areas", "area-choices"],
+  { revalidate: AREAS_TTL_SECONDS, tags: ["service-areas"] },
+);
+
+async function listAreaChoicesUncached(): Promise<AreaChoice[]> {
   const rows = await db.serviceArea.findMany({
     where: { isActive: true, store: { is: { isActive: true } } },
     orderBy: { name: "asc" },

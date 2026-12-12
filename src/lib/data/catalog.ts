@@ -8,6 +8,8 @@ import type {
   Variant,
 } from "@/lib/types/catalog";
 import { Prisma } from "@prisma/client";
+import { unstable_cache } from "next/cache";
+
 import { db } from "@/lib/db";
 import { env } from "@/lib/env";
 import { MONEY_MOVED_STATUSES } from "@/lib/orders/status-groups";
@@ -258,8 +260,28 @@ export async function getTabs(): Promise<CatalogTab[]> {
  */
 const NOT_A_DEPARTMENT = ["services"];
 
+/**
+ * How long the department menu may be stale, in seconds.
+ *
+ * `AppShell` calls `getCategories` on every page, and the tiles count
+ * products through `SELLABLE_PRODUCT`, so each render asked Postgres
+ * for every category *and* walked the variants table to count what is
+ * sellable in each. The counters since August: 6.0 million scans of
+ * `categories` and 5.3 million of `product_variants` — on a shop with
+ * no customers. The menu changes when an import runs.
+ *
+ * `revalidateTag("categories")` clears it when one does.
+ */
+const CATEGORIES_TTL_SECONDS = 300;
+
 /** Top-level categories only; children render inside a category page. */
-export async function getCategories(): Promise<Category[]> {
+export const getCategories = unstable_cache(
+  getCategoriesUncached,
+  ["catalog", "categories"],
+  { revalidate: CATEGORIES_TTL_SECONDS, tags: ["categories"] },
+);
+
+async function getCategoriesUncached(): Promise<Category[]> {
   const rows = await db.category.findMany({
     where: {
       isActive: true,
