@@ -1,1388 +1,860 @@
 [
  {
-  "brand": "Supreme",
-  "category": "CPVC, PVC & GI fittings",
+  "brand": "Hindware",
+  "category": "Bathware & Sanitary",
   "varying": [
    "Size"
   ],
-  "parentSku": "PIPSUPELB7446K",
-  "parentSlug": "supreme-elbow-pvc-1-inch-pipsupelb7446k",
-  "parentNameWas": "Elbow PVC 1 inch",
-  "parentName": "Elbow PVC",
+  "parentSku": "F850100",
+  "parentSlug": "hindware-extension-nipple-25mm-f850100",
+  "parentNameWas": "Extension Nipple 25MM",
+  "parentName": "Extension Nipple",
   "children": [
    {
-    "sku": "PIPSUPELB7446K",
-    "name": "Elbow PVC 1 inch",
-    "label": "1 inch",
+    "sku": "F850100",
+    "name": "Extension Nipple 25MM",
+    "label": "25mm",
     "isParent": true,
-    "price": 18.0
+    "price": 105.0
    },
    {
-    "sku": "PIPSUPELB0OQFW",
-    "name": "Elbow PVC 5/4 inch",
-    "label": "5/4 inch",
+    "sku": "F850101",
+    "name": "Extension Nipple 38MM",
+    "label": "38mm",
     "isParent": false,
-    "price": 20.0
+    "price": 145.0
    },
    {
-    "sku": "PIPSUPELBT5NSS",
-    "name": "Elbow PVC 1.5 inch",
-    "label": "1.5 inch",
-    "isParent": false,
-    "price": 22.0
-   },
-   {
-    "sku": "PIPSUPELBCHP7K",
-    "name": "Elbow PVC 2 inch",
-    "label": "2 inch",
-    "isParent": false,
-    "price": 38.0
-   },
-   {
-    "sku": "PIPSUPELBHGMOV",
-    "name": "Elbow PVC 2.5 inch",
-    "label": "2.5 inch",
-    "isParent": false,
-    "price": 44.0
-   },
-   {
-    "sku": "PIPSUPELB5MS0S",
-    "name": "Elbow PVC 3 inch",
-    "label": "3 inch",
-    "isParent": false,
-    "price": 75.0
-   },
-   {
-    "sku": "PIPSUPELBKJVS4",
-    "name": "Elbow PVC 4 inch",
-    "label": "4 inch",
-    "isParent": false,
-    "price": 191.0
-   },
-   {
-    "sku": "PIPSUPBENHIMIN",
-    "name": "Elbow PVC 6 inch",
-    "label": "6 inch",
-    "isParent": false,
-    "price": 270.0
-   }
-  ]
- },
- {
-  "brand": "Supreme",
-  "category": "CPVC, PVC & GI fittings",
-  "varying": [
-   "Size"
-  ],
-  "parentSku": "PIPSUPPIP41TBM",
-  "parentSlug": "supreme-pipe-1ft-pvc-pipsuppip41tbm",
-  "parentNameWas": "Pipe 1ft PVC 5/4 inch",
-  "parentName": "Pipe 1ft PVC",
-  "children": [
-   {
-    "sku": "PIPSUPPIPZGWDB",
-    "name": "Pipe 1ft PVC 1 inch",
-    "label": "1 inch",
-    "isParent": false,
-    "price": 14.0
-   },
-   {
-    "sku": "PIPSUPPIP41TBM",
-    "name": "Pipe 1ft PVC 5/4 inch",
-    "label": "5/4 inch",
-    "isParent": true,
-    "price": 31.0
-   },
-   {
-    "sku": "PIPSUPPIPE07QQ",
-    "name": "Pipe 1ft PVC 1.5 inch",
-    "label": "1.5 inch",
-    "isParent": false,
-    "price": 63.0
-   },
-   {
-    "sku": "PIPSUPPIP6Y2LJ",
-    "name": "Pipe 1ft PVC 2 inch",
-    "label": "2 inch",
-    "isParent": false,
-    "price": 35.0
-   },
-   {
-    "sku": "PIPSUPPIPNYPQ4",
-    "name": "Pipe 1ft PVC 2.5 inch",
-    "label": "2.5 inch",
-    "isParent": false,
-    "price": 47.0
-   },
-   {
-    "sku": "PIPSUPPIPQNFHZ",
-    "name": "Pipe 1ft PVC 3 inch",
-    "label": "3 inch",
-    "isParent": false,
-    "price": 55.0
-   },
-   {
-    "sku": "PIPSUPPIPVQQ07",
-    "name": "Pipe 1ft PVC 4 inch",
-    "label": "4 inch",
-    "isParent": false,
-    "price": 85.0
-   },
-   {
-    "sku": "PIPSUPPIPOHM79",
-    "name": "Pipe 1ft PVC 6 inch",
-    "label": "6 inch",
-    "isParent": false,
-    "price": 200.0
-   }
-  ]
- },
- {
-  "brand": "Supreme",
-  "category": "CPVC, PVC & GI fittings",
-  "varying": [
-   "Size"
-  ],
-  "parentSku": "PIPASTENDCW2KL",
-  "parentSlug": "supreme-end-cap-pvc-pipastendcw2kl",
-  "parentNameWas": "End Cap PVC 1.5 inch",
-  "parentName": "End Cap PVC",
-  "children": [
-   {
-    "sku": "PIPASTENDA5TIS",
-    "name": "End Cap PVC 5/4 inch",
-    "label": "5/4 inch",
-    "isParent": false,
-    "price": 41.0
-   },
-   {
-    "sku": "PIPASTENDCW2KL",
-    "name": "End Cap PVC 1.5 inch",
-    "label": "1.5 inch",
-    "isParent": true,
-    "price": 10.0
-   },
-   {
-    "sku": "PIPSUPENDMYJIF",
-    "name": "End Cap PVC 2 inch",
-    "label": "2 inch",
-    "isParent": false,
-    "price": 16.0
-   },
-   {
-    "sku": "PIPSUPENDH2224",
-    "name": "End Cap PVC 3 inch",
-    "label": "3 inch",
-    "isParent": false,
-    "price": 33.0
-   },
-   {
-    "sku": "PIPSUPENDBKYDJ",
-    "name": "End Cap PVC 4 inch",
-    "label": "4 inch",
-    "isParent": false,
-    "price": 62.0
-   },
-   {
-    "sku": "PIPSUPENDXZB8B",
-    "name": "End Cap PVC 6 inch",
-    "label": "6 inch",
-    "isParent": false,
-    "price": 130.0
-   }
-  ]
- },
- {
-  "brand": "Astral",
-  "category": "CPVC, PVC & GI fittings",
-  "varying": [
-   "Size"
-  ],
-  "parentSku": "PIPASTSOCWUT74",
-  "parentSlug": "astral-socket-coupler-cpvc-pipastsocwut74",
-  "parentNameWas": "Socket Coupler CPVC 3/4 inch",
-  "parentName": "Socket Coupler CPVC",
-  "children": [
-   {
-    "sku": "PIPASTSOCWJN5Q",
-    "name": "Socket Coupler CPVC 1/2 inch",
-    "label": "1/2 inch",
-    "isParent": false,
-    "price": 12.0
-   },
-   {
-    "sku": "PIPASTSOCWUT74",
-    "name": "Socket Coupler CPVC 3/4 inch",
-    "label": "3/4 inch",
-    "isParent": true,
-    "price": 14.0
-   },
-   {
-    "sku": "PIPASTCOUWAWP2",
-    "name": "Socket Coupler CPVC 1 inch",
-    "label": "1 inch",
-    "isParent": false,
-    "price": 22.0
-   },
-   {
-    "sku": "PIPASTCOUQ49LB",
-    "name": "Socket Coupler CPVC 5/4 inch",
-    "label": "5/4 inch",
-    "isParent": false,
-    "price": 46.0
-   },
-   {
-    "sku": "PIPASTSOCWILVX",
-    "name": "Socket Coupler CPVC 1.5 inch",
-    "label": "1.5 inch",
-    "isParent": false,
-    "price": 83.0
-   },
-   {
-    "sku": "PIPASTSOCKMO10",
-    "name": "Socket Coupler CPVC 2 inch",
-    "label": "2 inch",
-    "isParent": false,
-    "price": 167.0
-   }
-  ]
- },
- {
-  "brand": "Supreme",
-  "category": "CPVC, PVC & GI fittings",
-  "varying": [
-   "Size"
-  ],
-  "parentSku": "PIPSUPSOCT289X",
-  "parentSlug": "supreme-socket-coupler-pvc-pipsupsoct289x",
-  "parentNameWas": "Socket Coupler PVC 2 inch",
-  "parentName": "Socket Coupler PVC",
-  "children": [
-   {
-    "sku": "PIPSUPSOC8NE22",
-    "name": "Socket Coupler PVC 1 inch",
-    "label": "1 inch",
-    "isParent": false,
-    "price": 19.0
-   },
-   {
-    "sku": "PIPSUPSOCZ40D0",
-    "name": "Socket Coupler PVC 1.5 inch",
-    "label": "1.5 inch",
-    "isParent": false,
-    "price": 17.0
-   },
-   {
-    "sku": "PIPSUPSOCT289X",
-    "name": "Socket Coupler PVC 2 inch",
-    "label": "2 inch",
-    "isParent": true,
-    "price": 19.0
-   },
-   {
-    "sku": "PIPSUPSOC27CJO",
-    "name": "Socket Coupler PVC 2.5 inch",
-    "label": "2.5 inch",
-    "isParent": false,
-    "price": 45.0
-   },
-   {
-    "sku": "PIPSUPSOCBQD4B",
-    "name": "Socket Coupler PVC 3 inch",
-    "label": "3 inch",
-    "isParent": false,
-    "price": 39.0
-   },
-   {
-    "sku": "PIPSUPSOCUWBX1",
-    "name": "Socket Coupler PVC 4 inch",
-    "label": "4 inch",
-    "isParent": false,
-    "price": 85.0
-   }
-  ]
- },
- {
-  "brand": "Astral",
-  "category": "CPVC, PVC & GI fittings",
-  "varying": [
-   "Size"
-  ],
-  "parentSku": "PIPASTTEEC6TNT",
-  "parentSlug": "astral-tee-cpvc-pipastteec6tnt",
-  "parentNameWas": "Tee CPVC 1/2 inch",
-  "parentName": "Tee CPVC",
-  "children": [
-   {
-    "sku": "PIPASTTEEC6TNT",
-    "name": "Tee CPVC 1/2 inch",
-    "label": "1/2 inch",
-    "isParent": true,
-    "price": 19.0
-   },
-   {
-    "sku": "PIPASTTEEH65ZT",
-    "name": "Tee CPVC 3/4 inch",
-    "label": "3/4 inch",
-    "isParent": false,
-    "price": 27.0
-   },
-   {
-    "sku": "PIPASTTEESEB5L",
-    "name": "Tee CPVC 1 inch",
-    "label": "1 inch",
-    "isParent": false,
-    "price": 39.0
-   },
-   {
-    "sku": "PIPASTTEE1VKFU",
-    "name": "Tee CPVC 5/4 inch",
-    "label": "5/4 inch",
-    "isParent": false,
-    "price": 90.0
-   },
-   {
-    "sku": "PIPASTTEE1BFA8",
-    "name": "Tee CPVC 1.5 inch",
-    "label": "1.5 inch",
-    "isParent": false,
-    "price": 159.0
-   },
-   {
-    "sku": "PIPASTTEEM6BEG",
-    "name": "Tee CPVC 2 inch",
-    "label": "2 inch",
-    "isParent": false,
-    "price": 332.0
-   }
-  ]
- },
- {
-  "brand": "Supreme",
-  "category": "CPVC, PVC & GI fittings",
-  "varying": [
-   "Size"
-  ],
-  "parentSku": "PIPSUPBENT71OC",
-  "parentSlug": "supreme-bend-45-pvc-pipsupbent71oc",
-  "parentNameWas": "Bend 45 PVC 5/4 inch",
-  "parentName": "Bend 45 PVC",
-  "children": [
-   {
-    "sku": "PIPSUPBENT71OC",
-    "name": "Bend 45 PVC 5/4 inch",
-    "label": "5/4 inch",
-    "isParent": true,
-    "price": 17.0
-   },
-   {
-    "sku": "PIPSUPBEN3KHN7",
-    "name": "Bend 45 PVC 1.5 inch",
-    "label": "1.5 inch",
-    "isParent": false,
-    "price": 39.0
-   },
-   {
-    "sku": "PIPSUPBENZP057",
-    "name": "Bend 45 PVC 3 inch",
-    "label": "3 inch",
-    "isParent": false,
-    "price": 55.0
-   },
-   {
-    "sku": "PIPSUPBENQTB3G",
-    "name": "Bend 45 PVC 4 inch",
-    "label": "4 inch",
-    "isParent": false,
-    "price": 95.0
-   },
-   {
-    "sku": "PIPSUPHAL92SCU",
-    "name": "Bend 45 PVC 6 inch",
-    "label": "6 inch",
-    "isParent": false,
-    "price": 200.0
-   }
-  ]
- },
- {
-  "brand": "Dorset",
-  "category": "Hardware & locks",
-  "varying": [
-   "Size"
-  ],
-  "parentSku": "DRADORCHA61HMQ",
-  "parentSlug": "dorset-channel-12-inch-dradorcha61hmq",
-  "parentNameWas": "Channel 12 inch",
-  "parentName": "Channel",
-  "children": [
-   {
-    "sku": "DRADORCHA61HMQ",
-    "name": "Channel 12 inch",
-    "label": "12 inch",
-    "isParent": true,
-    "price": 189.0
-   },
-   {
-    "sku": "DRADORCHAVJ7IS",
-    "name": "Channel 14 inch",
-    "label": "14 inch",
-    "isParent": false,
-    "price": 223.0
-   },
-   {
-    "sku": "CHADOOCHACYESZ",
-    "name": "Channel 16 inch",
-    "label": "16 inch",
-    "isParent": false,
-    "price": 242.0
-   },
-   {
-    "sku": "CHADOOCHALNO24",
-    "name": "Channel 18 inch",
-    "label": "18 inch",
-    "isParent": false,
-    "price": 258.0
-   },
-   {
-    "sku": "CHADOOCHAP2MK4",
-    "name": "Channel 20 inch",
-    "label": "20 inch",
-    "isParent": false,
-    "price": 289.0
-   }
-  ]
- },
- {
-  "brand": "Astral",
-  "category": "CPVC, PVC & GI fittings",
-  "varying": [
-   "Size"
-  ],
-  "parentSku": "PIPASTELBN8UB2",
-  "parentSlug": "astral-elbow-cpvc-pipastelbn8ub2",
-  "parentNameWas": "Elbow CPVC 3/4 inch",
-  "parentName": "Elbow CPVC",
-  "children": [
-   {
-    "sku": "PIPASTELBN8UB2",
-    "name": "Elbow CPVC 3/4 inch",
-    "label": "3/4 inch",
-    "isParent": true,
-    "price": 16.0
-   },
-   {
-    "sku": "PIPASTELB445GI",
-    "name": "Elbow CPVC 1 inch",
-    "label": "1 inch",
-    "isParent": false,
-    "price": 31.0
-   },
-   {
-    "sku": "PIPASTELBWBRKU",
-    "name": "Elbow CPVC 5/4 inch",
-    "label": "5/4 inch",
-    "isParent": false,
-    "price": 71.0
-   },
-   {
-    "sku": "PIPASTELBRD5N4",
-    "name": "Elbow CPVC 1.5 inch",
-    "label": "1.5 inch",
-    "isParent": false,
-    "price": 133.0
-   },
-   {
-    "sku": "PIPASTELB0O2VP",
-    "name": "Elbow CPVC 2 inch",
-    "label": "2 inch",
-    "isParent": false,
-    "price": 263.0
-   }
-  ]
- },
- {
-  "brand": "Astral",
-  "category": "CPVC, PVC & GI fittings",
-  "varying": [
-   "Size"
-  ],
-  "parentSku": "PIPASTMTAO5FB4",
-  "parentSlug": "astral-mta-brass-cpvc-1-inch-pipastmtao5fb4",
-  "parentNameWas": "MTA Brass CPVC 1 inch",
-  "parentName": "MTA Brass CPVC",
-  "children": [
-   {
-    "sku": "PIPASTMTARA1LU",
-    "name": "MTA Brass CPVC 1/2 inch",
-    "label": "1/2 inch",
-    "isParent": false,
-    "price": 155.0
-   },
-   {
-    "sku": "PIPASTMTAYDK59",
-    "name": "MTA Brass CPVC 3/4 inch",
-    "label": "3/4 inch",
-    "isParent": false,
-    "price": 189.0
-   },
-   {
-    "sku": "PIPASTMTAO5FB4",
-    "name": "MTA Brass CPVC 1 inch",
-    "label": "1 inch",
-    "isParent": true,
-    "price": 354.0
-   },
-   {
-    "sku": "PIPASTMTAV5PJT",
-    "name": "MTA Brass CPVC 5/4 inch",
-    "label": "5/4 inch",
-    "isParent": false,
-    "price": 733.0
-   },
-   {
-    "sku": "PIPASTMTACB93M",
-    "name": "MTA Brass CPVC 2 inch",
-    "label": "2 inch",
-    "isParent": false,
-    "price": 1613.0
-   }
-  ]
- },
- {
-  "brand": "Astral",
-  "category": "CPVC, PVC & GI fittings",
-  "varying": [
-   "Size"
-  ],
-  "parentSku": "PIPASTPIP0SQUV",
-  "parentSlug": "astral-pipe-10ft-cpvc-pipastpip0squv",
-  "parentNameWas": "Pipe 10ft CPVC 3/4 inch",
-  "parentName": "Pipe 10ft CPVC",
-  "children": [
-   {
-    "sku": "PIPASTPIP0SQUV",
-    "name": "Pipe 10ft CPVC 3/4 inch",
-    "label": "3/4 inch",
-    "isParent": true,
-    "price": 225.0
-   },
-   {
-    "sku": "PIPASTPIP7ADTF",
-    "name": "Pipe 10ft CPVC 1 inch",
-    "label": "1 inch",
-    "isParent": false,
-    "price": 343.0
-   },
-   {
-    "sku": "PIPASTPIP0Z3D0",
-    "name": "Pipe 10ft CPVC 5/4 inch",
-    "label": "5/4 inch",
-    "isParent": false,
-    "price": 601.0
-   },
-   {
-    "sku": "PIPASTPIPGIX6L",
-    "name": "Pipe 10ft CPVC 1.5 inch",
-    "label": "1.5 inch",
-    "isParent": false,
-    "price": 772.0
-   },
-   {
-    "sku": "PIPASTPIPD5ENC",
-    "name": "Pipe 10ft CPVC 2 inch",
-    "label": "2 inch",
-    "isParent": false,
-    "price": 1340.0
-   }
-  ]
- },
- {
-  "brand": "Supreme",
-  "category": "CPVC, PVC & GI fittings",
-  "varying": [
-   "Size"
-  ],
-  "parentSku": "PIPSUPPIP4FNP6",
-  "parentSlug": "supreme-pipe-10ft-pvc-3-inch-pipsuppip4fnp6",
-  "parentNameWas": "Pipe 10ft PVC 3 inch",
-  "parentName": "Pipe 10ft PVC",
-  "children": [
-   {
-    "sku": "PIPSUPPIPRP5O3",
-    "name": "Pipe 10ft PVC 1.5 inch",
-    "label": "1.5 inch",
-    "isParent": false,
-    "price": 598.0
-   },
-   {
-    "sku": "PIPSUPPIPP2GYO",
-    "name": "Pipe 10ft PVC 2.5 inch",
-    "label": "2.5 inch",
-    "isParent": false,
-    "price": 667.0
-   },
-   {
-    "sku": "PIPSUPPIP4FNP6",
-    "name": "Pipe 10ft PVC 3 inch",
-    "label": "3 inch",
-    "isParent": true,
-    "price": 667.0
-   },
-   {
-    "sku": "PIPSUPPIPC6LU2",
-    "name": "Pipe 10ft PVC 4 inch",
-    "label": "4 inch",
-    "isParent": false,
-    "price": 889.0
-   },
-   {
-    "sku": "PIPSUPPIP8I9FO",
-    "name": "Pipe 10ft PVC 6 inch",
-    "label": "6 inch",
-    "isParent": false,
-    "price": 2056.0
-   }
-  ]
- },
- {
-  "brand": "Supreme",
-  "category": "CPVC, PVC & GI fittings",
-  "varying": [
-   "Pack"
-  ],
-  "parentSku": "PIPSUPUPVKEKGV",
-  "parentSlug": "supreme-solvent-pvc-60ml-pipsupupvkekgv",
-  "parentNameWas": "Solvent PVC 60ml",
-  "parentName": "Solvent PVC",
-  "children": [
-   {
-    "sku": "PIPSUPUPVKEKGV",
-    "name": "Solvent PVC 60ml",
-    "label": "60ml",
-    "isParent": true,
-    "price": 92.0
-   },
-   {
-    "sku": "PIPSUPUPVOXGQG",
-    "name": "Solvent PVC 100ml",
-    "label": "100ml",
-    "isParent": false,
-    "price": 129.0
-   },
-   {
-    "sku": "PIPSUPUPVO2PA0",
-    "name": "Solvent PVC 250ml",
-    "label": "250ml",
-    "isParent": false,
-    "price": 147.0
-   },
-   {
-    "sku": "PIPSUPUPV30W0X",
-    "name": "Solvent PVC 500ml",
-    "label": "500ml",
-    "isParent": false,
-    "price": 322.0
-   },
-   {
-    "sku": "PIPSUPUPVSV0H0",
-    "name": "Solvent PVC 1000ml",
-    "label": "1000ml",
-    "isParent": false,
-    "price": 572.0
-   }
-  ]
- },
- {
-  "brand": "Supreme",
-  "category": "CPVC, PVC & GI fittings",
-  "varying": [
-   "Size"
-  ],
-  "parentSku": "PIPSUPTEEXGR2V",
-  "parentSlug": "supreme-tee-pvc-pipsupteexgr2v",
-  "parentNameWas": "Tee PVC 2 inch",
-  "parentName": "Tee PVC",
-  "children": [
-   {
-    "sku": "PIPSUPTEEPNJMW",
-    "name": "Tee PVC 5/4 inch",
-    "label": "5/4 inch",
-    "isParent": false,
-    "price": 56.0
-   },
-   {
-    "sku": "PIPSUPTEEJD016",
-    "name": "Tee PVC 1.5 inch",
-    "label": "1.5 inch",
-    "isParent": false,
-    "price": 45.0
-   },
-   {
-    "sku": "PIPSUPTEEXGR2V",
-    "name": "Tee PVC 2 inch",
-    "label": "2 inch",
-    "isParent": true,
-    "price": 44.0
-   },
-   {
-    "sku": "PIPSUPTEE6HWT3",
-    "name": "Tee PVC 3 inch",
-    "label": "3 inch",
-    "isParent": false,
-    "price": 91.0
-   },
-   {
-    "sku": "PIPSUPTEEV8QS3",
-    "name": "Tee PVC 4 inch",
-    "label": "4 inch",
-    "isParent": false,
-    "price": 247.0
-   }
-  ]
- },
- {
-  "brand": "Astral",
-  "category": "CPVC, PVC & GI fittings",
-  "varying": [
-   "Size"
-  ],
-  "parentSku": "TANASTBALXM2AZ",
-  "parentSlug": "astral-ball-valve-long-handle-cpvc-1-inch-tanastbalxm2az",
-  "parentNameWas": "Ball Valve Long Handle CPVC 1 inch",
-  "parentName": "Ball Valve Long Handle CPVC",
-  "children": [
-   {
-    "sku": "TANASTBALWRM8R",
-    "name": "Ball Valve Long Handle CPVC 3/4 inch",
-    "label": "3/4 inch",
-    "isParent": false,
-    "price": 130.0
-   },
-   {
-    "sku": "TANASTBALXM2AZ",
-    "name": "Ball Valve Long Handle CPVC 1 inch",
-    "label": "1 inch",
-    "isParent": true,
-    "price": 244.0
-   },
-   {
-    "sku": "TANASTBALCVNQQ",
-    "name": "Ball Valve Long Handle CPVC 5/4 inch",
-    "label": "5/4 inch",
-    "isParent": false,
-    "price": 392.0
-   },
-   {
-    "sku": "PIPASTBALC0T8J",
-    "name": "Ball Valve Long Handle CPVC 1.5 inch",
-    "label": "1.5 inch",
-    "isParent": false,
-    "price": 699.0
-   }
-  ]
- },
- {
-  "brand": "Supreme",
-  "category": "CPVC, PVC & GI fittings",
-  "varying": [
-   "Size"
-  ],
-  "parentSku": "PIPSUPRED64BKP",
-  "parentSlug": "supreme-reducing-bush-pvc-pipsupred64bkp",
-  "parentNameWas": "Reducing Bush PVC 1.5*5/4 inch",
-  "parentName": "Reducing Bush PVC",
-  "children": [
-   {
-    "sku": "PIPSUPRED64BKP",
-    "name": "Reducing Bush PVC 1.5*5/4 inch",
-    "label": "1.5*5/4 inch",
-    "isParent": true,
-    "price": 26.0
-   },
-   {
-    "sku": "PIPSUPREDS5FFS",
-    "name": "Reducing Bush PVC 2.5*2 inch",
-    "label": "2.5*2 inch",
-    "isParent": false,
-    "price": 34.0
-   },
-   {
-    "sku": "PIPSUPREDMCYGE",
-    "name": "Reducing Bush PVC 3*2.5 inch",
-    "label": "3*2.5 inch",
-    "isParent": false,
-    "price": 34.0
-   },
-   {
-    "sku": "PIPSUPREDIZK9U",
-    "name": "Reducing Bush PVC 4*1.5 inch",
-    "label": "4*1.5 inch",
-    "isParent": false,
-    "price": 78.0
-   }
-  ]
- },
- {
-  "brand": "Astral",
-  "category": "CPVC, PVC & GI fittings",
-  "varying": [
-   "Pack"
-  ],
-  "parentSku": "PIPASTSOL5H7AH",
-  "parentSlug": "astral-solvent-cpvc-50ml-pipastsol5h7ah",
-  "parentNameWas": "Solvent CPVC 50ml",
-  "parentName": "Solvent CPVC",
-  "children": [
-   {
-    "sku": "PIPASTSOL5H7AH",
-    "name": "Solvent CPVC 50ml",
-    "label": "50ml",
-    "isParent": true,
-    "price": 109.0
-   },
-   {
-    "sku": "PIPASTSOLON40D",
-    "name": "Solvent CPVC 100ml",
-    "label": "100ml",
-    "isParent": false,
-    "price": 151.0
-   },
-   {
-    "sku": "PIPASTSOLY4PP8",
-    "name": "Solvent CPVC 200ml",
-    "label": "200ml",
-    "isParent": false,
-    "price": 267.0
-   },
-   {
-    "sku": "PIPASTSOLYMGQ2",
-    "name": "Solvent CPVC 500ml",
-    "label": "500ml",
-    "isParent": false,
-    "price": 535.0
-   }
-  ]
- },
- {
-  "brand": "Dorset",
-  "category": "Hardware & locks",
-  "varying": [
-   "Finish"
-  ],
-  "parentSku": "DOODORZAMABH5K",
-  "parentSlug": "dorset-zamor-mortise-handle-with-lock-cb-doodorzamabh5k",
-  "parentNameWas": "Zamor mortise handle with lock CB",
-  "parentName": "Zamor mortise handle with lock",
-  "children": [
-   {
-    "sku": "DOODORZAMNSMIJ",
-    "name": "Zamor mortise handle with lock Antique",
-    "label": "Antique",
-    "isParent": false,
-    "price": 1889.0
-   },
-   {
-    "sku": "DOODORZAMIC3G1",
-    "name": "Zamor mortise handle with lock Black",
-    "label": "Black",
-    "isParent": false,
-    "price": 2112.0
-   },
-   {
-    "sku": "DOODORZAMABH5K",
-    "name": "Zamor mortise handle with lock CB",
-    "label": "CB",
-    "isParent": true,
-    "price": 2223.0
-   },
-   {
-    "sku": "DOODORZAMZMXM0",
-    "name": "Zamor mortise handle with lock SN",
-    "label": "SN",
-    "isParent": false,
-    "price": 1889.0
-   }
-  ]
- },
- {
-  "brand": "Astral",
-  "category": "CPVC, PVC & GI fittings",
-  "varying": [
-   "Size"
-  ],
-  "parentSku": "PIPASTFTA54E49",
-  "parentSlug": "astral-fta-brass-cpvc-pipastfta54e49",
-  "parentNameWas": "FTA Brass CPVC 3/4 inch",
-  "parentName": "FTA Brass CPVC",
-  "children": [
-   {
-    "sku": "PIPASTFTA54E49",
-    "name": "FTA Brass CPVC 3/4 inch",
-    "label": "3/4 inch",
-    "isParent": true,
-    "price": 192.0
-   },
-   {
-    "sku": "PIPASTFTADQSL6",
-    "name": "FTA Brass CPVC 1 inch",
-    "label": "1 inch",
-    "isParent": false,
-    "price": 417.0
-   },
-   {
-    "sku": "PIPASTFTACBGBY",
-    "name": "FTA Brass CPVC 2 inch",
-    "label": "2 inch",
-    "isParent": false,
-    "price": 1396.0
-   }
-  ]
- },
- {
-  "brand": "Dorset",
-  "category": "Hardware & locks",
-  "varying": [
-   "Crank"
-  ],
-  "parentSku": "HINDOOHINBM5UH",
-  "parentSlug": "dorset-hinge-hindoohinbm5uh",
-  "parentNameWas": "Hinge 0 crank",
-  "parentName": "Hinge",
-  "children": [
-   {
-    "sku": "HINDOOHINBM5UH",
-    "name": "Hinge 0 crank",
-    "label": "0 crank",
-    "isParent": true,
-    "price": 160.0
-   },
-   {
-    "sku": "HINDORHINCM1RD",
-    "name": "Hinge 8 crank",
-    "label": "8 crank",
+    "sku": "F850102",
+    "name": "Extension Nipple 50MM",
+    "label": "50mm",
     "isParent": false,
     "price": 170.0
    },
    {
-    "sku": "HINDOOHINDZCF1",
-    "name": "Hinge 18 crank",
-    "label": "18 crank",
+    "sku": "F850103",
+    "name": "Extension Nipple 63MM",
+    "label": "63mm",
     "isParent": false,
-    "price": 236.0
+    "price": 200.0
+   },
+   {
+    "sku": "F850104",
+    "name": "Extension Nipple 76MM",
+    "label": "76mm",
+    "isParent": false,
+    "price": 260.0
+   }
+  ]
+ },
+ {
+  "brand": "Hindware",
+  "category": "Kitchen sinks & faucets",
+  "varying": [
+   "Finish"
+  ],
+  "parentSku": "F920002",
+  "parentSlug": "hindware-grey-flexible-kitchen-mixers-taps-f920002",
+  "parentNameWas": "Grey Flexible Kitchen Mixers & Taps",
+  "parentName": "Flexible Kitchen Mixers & Taps",
+  "children": [
+   {
+    "sku": "F920043",
+    "name": "Black Flexible Kitchen Mixers & Taps",
+    "label": "Black",
+    "isParent": false,
+    "price": 4125.0
+   },
+   {
+    "sku": "F920008",
+    "name": "Black Grey White Flexible Kitchen Mixers & Taps",
+    "label": "Black, Grey, White",
+    "isParent": false,
+    "price": 6525.0
+   },
+   {
+    "sku": "F920002",
+    "name": "Grey Flexible Kitchen Mixers & Taps",
+    "label": "Grey",
+    "isParent": true,
+    "price": 5025.0
+   },
+   {
+    "sku": "F920023",
+    "name": "Grey Black Flexible Kitchen Mixers & Taps",
+    "label": "Grey, Black",
+    "isParent": false,
+    "price": 4125.0
+   },
+   {
+    "sku": "F920001",
+    "name": "White Grey Black Flexible Kitchen Mixers & Taps",
+    "label": "White, Grey, Black",
+    "isParent": false,
+    "price": 5025.0
+   }
+  ]
+ },
+ {
+  "brand": "Hindware",
+  "category": "Bathware & Sanitary",
+  "varying": [
+   "Finish"
+  ],
+  "parentSku": "F160125",
+  "parentSlug": "hindware-single-flow-rain-shower-204mm-abs-chrome-plated-rubbit-cleaning-system-showers-grey-f160125",
+  "parentNameWas": "Single Flow Rain Shower - 204MM • ABS/Chrome Plated • Rubbit Cleaning System Showers, Grey",
+  "parentName": "Single Flow Rain Shower - 204MM • ABS/ Plated • Rubbit Cleaning System Showers",
+  "children": [
+   {
+    "sku": "F160124",
+    "name": "Single Flow Rain Shower - 204MM • ABS/Chrome Plated • Rubbit Cleaning System Showers, Black",
+    "label": "Chrome, Black",
+    "isParent": false,
+    "price": 2950.0
+   },
+   {
+    "sku": "F160125",
+    "name": "Single Flow Rain Shower - 204MM • ABS/Chrome Plated • Rubbit Cleaning System Showers, Grey",
+    "label": "Chrome, Grey",
+    "isParent": true,
+    "price": 2950.0
+   },
+   {
+    "sku": "F160123",
+    "name": "Single Flow Rain Shower - 204MM • ABS/Chrome Plated • Rubbit Cleaning System Showers, White",
+    "label": "Chrome, White",
+    "isParent": false,
+    "price": 2950.0
+   }
+  ]
+ },
+ {
+  "brand": "Kohler",
+  "category": "Bathware & Sanitary",
+  "varying": [
+   "Finish"
+  ],
+  "parentSku": "K-30306IN-7",
+  "parentSlug": "kohler-apt-round-true-rimless-wall-hung-toilet-with-quiet-close-uf-seat-cover-in-black-k-30306in-7",
+  "parentNameWas": "APT Round True rimless wall hung toilet with Quiet-Close UF seat cover in black",
+  "parentName": "APT Round True rimless wall hung toilet with Quiet-Close UF seat cover in",
+  "children": [
+   {
+    "sku": "K-30306IN-7",
+    "name": "APT Round True rimless wall hung toilet with Quiet-Close UF seat cover in black",
+    "label": "Black",
+    "isParent": true,
+    "price": 19500.0
+   },
+   {
+    "sku": "K-30306IN-0",
+    "name": "APT Round True rimless wall hung toilet with Quiet-Close UF seat cover in white",
+    "label": "White",
+    "isParent": false,
+    "price": 15500.0
+   }
+  ]
+ },
+ {
+  "brand": "Kohler",
+  "category": "Bathware & Sanitary",
+  "varying": [
+   "Finish"
+  ],
+  "parentSku": "K-32409IN-7",
+  "parentSlug": "kohler-apt-square-true-rimless-wall-hung-toilet-with-quiet-close-uf-seat-cover-in-black-k-32409in-7",
+  "parentNameWas": "APT Square True rimless wall hung toilet with Quiet-Close UF seat cover in black",
+  "parentName": "APT Square True rimless wall hung toilet with Quiet-Close UF seat cover in",
+  "children": [
+   {
+    "sku": "K-32409IN-7",
+    "name": "APT Square True rimless wall hung toilet with Quiet-Close UF seat cover in black",
+    "label": "Black",
+    "isParent": true,
+    "price": 20650.0
+   },
+   {
+    "sku": "K-32409IN-0",
+    "name": "APT Square True rimless wall hung toilet with Quiet-Close UF seat cover in white",
+    "label": "White",
+    "isParent": false,
+    "price": 16500.0
+   }
+  ]
+ },
+ {
+  "brand": "Hindware",
+  "category": "Bathware & Sanitary",
+  "varying": [
+   "Finish"
+  ],
+  "parentSku": "F850004PGD",
+  "parentSlug": "hindware-bottle-trap-32mm-addons-accessories-gold-f850004pgd",
+  "parentNameWas": "Bottle Trap 32MM Addons & Accessories Gold",
+  "parentName": "Bottle Trap 32MM Addons & Accessories",
+  "children": [
+   {
+    "sku": "F850004PGD",
+    "name": "Bottle Trap 32MM Addons & Accessories Gold",
+    "label": "Gold",
+    "isParent": true,
+    "price": 4125.0
+   },
+   {
+    "sku": "F850004RGD",
+    "name": "Bottle Trap 32MM Addons & Accessories Rose Gold",
+    "label": "Rose Gold",
+    "isParent": false,
+    "price": 4875.0
+   }
+  ]
+ },
+ {
+  "brand": "Hindware",
+  "category": "Bathware & Sanitary",
+  "varying": [
+   "Size"
+  ],
+  "parentSku": "F850003",
+  "parentSlug": "hindware-bottle-trap-32mm-with-225mm-175mm-long-wall-connection-pipe-wall-flange-drains-f850003",
+  "parentNameWas": "Bottle Trap 32MM With 225MM & 175MM Long Wall Connection Pipe & Wall Flange Drains",
+  "parentName": "Bottle Trap With & Long Wall Connection Pipe & Wall Flange Drains",
+  "children": [
+   {
+    "sku": "F850003",
+    "name": "Bottle Trap 32MM With 225MM & 175MM Long Wall Connection Pipe & Wall Flange Drains",
+    "label": "32mm, 225mm, 175mm",
+    "isParent": true,
+    "price": 2300.0
+   },
+   {
+    "sku": "F850004",
+    "name": "Bottle Trap 32MM With 300MM & 175MM Long Wall Connection Pipe & Wall Flange Drains",
+    "label": "32mm, 300mm, 175mm",
+    "isParent": false,
+    "price": 2500.0
+   }
+  ]
+ },
+ {
+  "brand": "Hindware",
+  "category": "Bathware & Sanitary",
+  "varying": [
+   "Size"
+  ],
+  "parentSku": "F160168",
+  "parentSlug": "hindware-ceiling-shower-300mm-x-300mm-showers-f160168",
+  "parentNameWas": "Ceiling Shower 300MM X 300MM Showers",
+  "parentName": "Ceiling Shower X Showers",
+  "children": [
+   {
+    "sku": "F160168",
+    "name": "Ceiling Shower 300MM X 300MM Showers",
+    "label": "300mm",
+    "isParent": true,
+    "price": 28600.0
+   },
+   {
+    "sku": "F160169",
+    "name": "Ceiling Shower 375MM X 250MM Showers",
+    "label": "375mm, 250mm",
+    "isParent": false,
+    "price": 30800.0
+   }
+  ]
+ },
+ {
+  "brand": "Hettich",
+  "category": "Hardware & locks",
+  "varying": [
+   "Size"
+  ],
+  "parentSku": "DRAHETCHAQSYHH",
+  "parentSlug": "hettich-channel-drahetchaqsyhh",
+  "parentNameWas": "Channel 18 inch",
+  "parentName": "Channel",
+  "children": [
+   {
+    "sku": "DRAHETCHAQSYHH",
+    "name": "Channel 18 inch",
+    "label": "18 inch",
+    "isParent": true,
+    "price": 310.0
+   },
+   {
+    "sku": "CHAHETCHAEIZZ7",
+    "name": "Channel 20 inch",
+    "label": "20 inch",
+    "isParent": false,
+    "price": 320.0
+   }
+  ]
+ },
+ {
+  "brand": "Hindware",
+  "category": "Bathware & Sanitary",
+  "varying": [
+   "Size"
+  ],
+  "parentSku": "F850096",
+  "parentSlug": "hindware-concealed-stop-cock-heavy-duty-15mm-f850096",
+  "parentNameWas": "Concealed Stop Cock Heavy Duty 15MM",
+  "parentName": "Concealed Stop Cock Heavy Duty",
+  "children": [
+   {
+    "sku": "F850096",
+    "name": "Concealed Stop Cock Heavy Duty 15MM",
+    "label": "15mm",
+    "isParent": true,
+    "price": 1375.0
+   },
+   {
+    "sku": "F850097",
+    "name": "Concealed Stop Cock Heavy Duty 20MM",
+    "label": "20mm",
+    "isParent": false,
+    "price": 1450.0
+   }
+  ]
+ },
+ {
+  "brand": "Hindware",
+  "category": "Bathware & Sanitary",
+  "varying": [
+   "Finish"
+  ],
+  "parentSku": "F850091PGD",
+  "parentSlug": "hindware-diverter-hi-flow-body-with-pvd-sleeve-addons-accessories-gold-f850091pgd",
+  "parentNameWas": "Diverter Hi-flow Body With Pvd Sleeve Addons & Accessories Gold",
+  "parentName": "Diverter Hi-flow Body With Pvd Sleeve Addons & Accessories",
+  "children": [
+   {
+    "sku": "F850091PGD",
+    "name": "Diverter Hi-flow Body With Pvd Sleeve Addons & Accessories Gold",
+    "label": "Gold",
+    "isParent": true,
+    "price": 7700.0
+   },
+   {
+    "sku": "F850091RGD",
+    "name": "Diverter Hi-flow Body With Pvd Sleeve Addons & Accessories Rose Gold",
+    "label": "Rose Gold",
+    "isParent": false,
+    "price": 7825.0
+   }
+  ]
+ },
+ {
+  "brand": "Kohler",
+  "category": "Bathware & Sanitary",
+  "varying": [
+   "Size"
+  ],
+  "parentSku": "K-5373IN-0",
+  "parentSlug": "kohler-forefront-575-mm-x-410-mm-rectangular-vessel-basin-without-faucet-hole-in-white-k-5373in-0",
+  "parentNameWas": "Forefront 575 mm x 410 mm rectangular vessel basin without faucet hole in white",
+  "parentName": "Forefront x rectangular vessel basin without faucet hole in white",
+  "children": [
+   {
+    "sku": "K-5373IN-0",
+    "name": "Forefront 575 mm x 410 mm rectangular vessel basin without faucet hole in white",
+    "label": "575 mm, 410 mm",
+    "isParent": true,
+    "price": 19000.0
+   },
+   {
+    "sku": "K-75375IN-0",
+    "name": "Forefront 890 mm x 397 mm rectangular vessel basin without faucet hole in white",
+    "label": "890 mm, 397 mm",
+    "isParent": false,
+    "price": 55000.0
+   }
+  ]
+ },
+ {
+  "brand": "Hindware",
+  "category": "Bathware & Sanitary",
+  "varying": [
+   "Finish"
+  ],
+  "parentSku": "F160150PGD",
+  "parentSlug": "hindware-hand-shower-round-body-hook-shower-gold-f160150pgd",
+  "parentNameWas": "Hand Shower Round Body & Hook Shower Gold",
+  "parentName": "Hand Shower Round Body & Hook Shower",
+  "children": [
+   {
+    "sku": "F160150PGD",
+    "name": "Hand Shower Round Body & Hook Shower Gold",
+    "label": "Gold",
+    "isParent": true,
+    "price": 8525.0
+   },
+   {
+    "sku": "F160150RGD",
+    "name": "Hand Shower Round Body & Hook Shower Rose Gold",
+    "label": "Rose Gold",
+    "isParent": false,
+    "price": 8925.0
+   }
+  ]
+ },
+ {
+  "brand": "Hindware",
+  "category": "Bathware & Sanitary",
+  "varying": [
+   "Finish"
+  ],
+  "parentSku": "F160181PGD",
+  "parentSlug": "hindware-health-faucet-with-1-25-mtr-hose-pipe-hook-addons-accessories-gold-f160181pgd",
+  "parentNameWas": "Health Faucet With 1.25 Mtr. Hose Pipe & Hook Addons & Accessories Gold",
+  "parentName": "Health Faucet With 1.25 Mtr. Hose Pipe & Hook Addons & Accessories",
+  "children": [
+   {
+    "sku": "F160181PGD",
+    "name": "Health Faucet With 1.25 Mtr. Hose Pipe & Hook Addons & Accessories Gold",
+    "label": "Gold",
+    "isParent": true,
+    "price": 7575.0
+   },
+   {
+    "sku": "F160181RGD",
+    "name": "Health Faucet With 1.25 Mtr. Hose Pipe & Hook Addons & Accessories Rose Gold",
+    "label": "Rose Gold",
+    "isParent": false,
+    "price": 8100.0
+   }
+  ]
+ },
+ {
+  "brand": "Hettich",
+  "category": "Hardware & locks",
+  "varying": [
+   "Crank"
+  ],
+  "parentSku": "HINHETHIN8XCAW",
+  "parentSlug": "hettich-hettich-onsys-4447i-hinge-hinhethin8xcaw",
+  "parentNameWas": "Hettich Onsys 4447i Hinge 0 crank",
+  "parentName": "Hettich Onsys 4447i Hinge",
+  "children": [
+   {
+    "sku": "HINHETHIN8XCAW",
+    "name": "Hettich Onsys 4447i Hinge 0 crank",
+    "label": "0 crank",
+    "isParent": true,
+    "price": 215.0
+   },
+   {
+    "sku": "HINHETHIN9SWR3",
+    "name": "Hettich Onsys 4447i Hinge 8 crank",
+    "label": "8 crank",
+    "isParent": false,
+    "price": 224.0
+   }
+  ]
+ },
+ {
+  "brand": "Hindware",
+  "category": "Bathware & Sanitary",
+  "varying": [
+   "Finish"
+  ],
+  "parentSku": "F160160PGD",
+  "parentSlug": "hindware-oh-shower-round-shower-gold-f160160pgd",
+  "parentNameWas": "OH Shower - Round Shower Gold",
+  "parentName": "OH Shower - Round Shower",
+  "children": [
+   {
+    "sku": "F160160PGD",
+    "name": "OH Shower - Round Shower Gold",
+    "label": "Gold",
+    "isParent": true,
+    "price": 12975.0
+   },
+   {
+    "sku": "F160162RGD",
+    "name": "OH Shower - Round Shower Rose Gold",
+    "label": "Rose Gold",
+    "isParent": false,
+    "price": 12975.0
    }
   ]
  },
  {
   "brand": "Supreme",
-  "category": "CPVC, PVC & GI fittings",
-  "varying": [
-   "Size"
-  ],
-  "parentSku": "PIPSUPNAHQMZR4",
-  "parentSlug": "supreme-nahani-trap-pvc-3-inch-pipsupnahqmzr4",
-  "parentNameWas": "Nahani Trap PVC 3 inch",
-  "parentName": "Nahani Trap PVC",
-  "children": [
-   {
-    "sku": "PIPSUPNTRP6KOW",
-    "name": "Nahani Trap PVC 2.5 inch",
-    "label": "2.5 inch",
-    "isParent": false,
-    "price": 65.0
-   },
-   {
-    "sku": "PIPSUPNAHQMZR4",
-    "name": "Nahani Trap PVC 3 inch",
-    "label": "3 inch",
-    "isParent": true,
-    "price": 96.0
-   },
-   {
-    "sku": "PIPSUPNAHLGCNX",
-    "name": "Nahani Trap PVC 4 inch",
-    "label": "4 inch",
-    "isParent": false,
-    "price": 97.0
-   }
-  ]
- },
- {
-  "brand": "Astral",
   "category": "CPVC, PVC & GI fittings",
   "varying": [
    "Length"
   ],
-  "parentSku": "PIPASTPIPNCHX7",
-  "parentSlug": "astral-pipe-10ft-pvc-pipastpipnchx7",
-  "parentNameWas": "Pipe 10ft PVC 4 inch",
-  "parentName": "Pipe PVC 4 inch",
+  "parentSku": "PIPSUPPIP41TBM",
+  "parentSlug": "supreme-pipe-1ft-pvc-pipsuppip41tbm",
+  "parentNameWas": "Pipe 1ft PVC",
+  "parentName": "Pipe PVC",
   "children": [
    {
-    "sku": "PIPASTPIPAMMDH",
-    "name": "Pipe 1ft PVC 4 inch",
+    "sku": "PIPSUPPIP41TBM",
+    "name": "Pipe 1ft PVC",
     "label": "1ft",
-    "isParent": false,
-    "price": 73.0
-   },
-   {
-    "sku": "PIPASTPIPNCHX7",
-    "name": "Pipe 10ft PVC 4 inch",
-    "label": "10ft",
     "isParent": true,
-    "price": 850.0
-   },
-   {
-    "sku": "PIPASTPIP2B1EZ",
-    "name": "Pipe 20ft PVC 4 inch",
-    "label": "20ft",
-    "isParent": false,
-    "price": 1475.0
-   }
-  ]
- },
- {
-  "brand": "Astral",
-  "category": "CPVC, PVC & GI fittings",
-  "varying": [
-   "Size"
-  ],
-  "parentSku": "PIPASTREDCBHB9",
-  "parentSlug": "astral-reducing-bush-cpvc-pipastredcbhb9",
-  "parentNameWas": "Reducing Bush CPVC 3/4*1/2 inch",
-  "parentName": "Reducing Bush CPVC",
-  "children": [
-   {
-    "sku": "PIPASTREDCBHB9",
-    "name": "Reducing Bush CPVC 3/4*1/2 inch",
-    "label": "3/4*1/2 inch",
-    "isParent": true,
-    "price": 12.0
-   },
-   {
-    "sku": "PIPASTREDODQBN",
-    "name": "Reducing Bush CPVC 1*3/4 inch",
-    "label": "1*3/4 inch",
-    "isParent": false,
-    "price": 19.0
-   },
-   {
-    "sku": "PIPASTREDYEY5P",
-    "name": "Reducing Bush CPVC 5/4*1 inch",
-    "label": "5/4*1 inch",
-    "isParent": false,
     "price": 31.0
+   },
+   {
+    "sku": "PIPSUPPIP4FNP6",
+    "name": "Pipe 10ft PVC",
+    "label": "10ft",
+    "isParent": false,
+    "price": 667.0
    }
   ]
  },
  {
-  "brand": "Supreme",
-  "category": "CPVC, PVC & GI fittings",
+  "brand": "Kohler",
+  "category": "Bathware & Sanitary",
   "varying": [
    "Size"
   ],
-  "parentSku": "pvc tee",
-  "parentSlug": "supreme-reducing-tee-pvc-3-2-inch-pvc-tee",
-  "parentNameWas": "Reducing Tee PVC 3*2 inch",
-  "parentName": "Reducing Tee PVC",
+  "parentSku": "K-73037IN-CL-CP",
+  "parentSlug": "kohler-rain-duet-edge-round-203mm-single-function-katalyst-rainhead-in-polished-chrome-k-73037in-cl-cp",
+  "parentNameWas": "Rain Duet Edge Round 203mm single function Katalyst rainhead in polished chrome",
+  "parentName": "Rain Duet Edge Round single function Katalyst rainhead in polished chrome",
   "children": [
    {
-    "sku": "pvc tee",
-    "name": "Reducing Tee PVC 3*2 inch",
-    "label": "3*2 inch",
+    "sku": "K-73037IN-CL-CP",
+    "name": "Rain Duet Edge Round 203mm single function Katalyst rainhead in polished chrome",
+    "label": "203mm",
     "isParent": true,
-    "price": 106.0
+    "price": 9900.0
    },
    {
-    "sku": "PIPSUPREDH7BSV",
-    "name": "Reducing Tee PVC 4*3 inch",
-    "label": "4*3 inch",
+    "sku": "K-73039IN-CL-CP",
+    "name": "Rain Duet Edge Round 254mm single function Katalyst rainhead in polished chrome",
+    "label": "254mm",
     "isParent": false,
-    "price": 155.0
-   },
-   {
-    "sku": "PIPSUPRED26JB2",
-    "name": "Reducing Tee PVC 6*4 inch",
-    "label": "6*4 inch",
-    "isParent": false,
-    "price": 370.0
+    "price": 14050.0
    }
   ]
  },
  {
-  "brand": "Astral",
-  "category": "CPVC, PVC & GI fittings",
+  "brand": "Kohler",
+  "category": "Bathware & Sanitary",
   "varying": [
    "Size"
   ],
-  "parentSku": "PIPASTUNIE01IM",
-  "parentSlug": "astral-union-cpvc-1-inch-pipastunie01im",
-  "parentNameWas": "Union CPVC 1 inch",
-  "parentName": "Union CPVC",
+  "parentSku": "K-73038IN-CL-CP",
+  "parentSlug": "kohler-rain-duet-edge-square-203mm-single-function-katalyst-rainhead-in-polished-chrome-k-73038in-cl-cp",
+  "parentNameWas": "Rain Duet Edge Square 203mm single function Katalyst rainhead in polished chrome",
+  "parentName": "Rain Duet Edge Square single function Katalyst rainhead in polished chrome",
   "children": [
    {
-    "sku": "PIPASTUNIE01IM",
-    "name": "Union CPVC 1 inch",
-    "label": "1 inch",
+    "sku": "K-73038IN-CL-CP",
+    "name": "Rain Duet Edge Square 203mm single function Katalyst rainhead in polished chrome",
+    "label": "203mm",
     "isParent": true,
-    "price": 91.0
+    "price": 10900.0
    },
    {
-    "sku": "PIPASTUNIVF9M7",
-    "name": "Union CPVC 1.5 inch",
-    "label": "1.5 inch",
+    "sku": "K-73040IN-CL-CP",
+    "name": "Rain Duet Edge Square 254mm single function Katalyst rainhead in polished chrome",
+    "label": "254mm",
     "isParent": false,
-    "price": 244.0
-   },
-   {
-    "sku": "PIPASTUNIZ170Q",
-    "name": "Union CPVC 2 inch",
-    "label": "2 inch",
-    "isParent": false,
-    "price": 440.0
+    "price": 15100.0
    }
   ]
  },
  {
-  "brand": "Asian Paints",
-  "category": "Paints & finishes",
+  "brand": "Hindware",
+  "category": "Bathware & Sanitary",
   "varying": [
    "Finish"
   ],
-  "parentSku": "M2GQK",
-  "parentSlug": "asian-paints-asian-paints-woodtech-melamyne-matt-m2gqk",
-  "parentNameWas": "Asian Paints WoodTech Melamyne Matt",
-  "parentName": "Asian Paints WoodTech Melamyne",
+  "parentSku": "F160147",
+  "parentSlug": "hindware-rain-shower-100mm-with-225mm-arm-square-showers-f160147",
+  "parentNameWas": "Rain Shower 100MM With 225MM Arm - Square Showers",
+  "parentName": "Rain Shower 100MM With 225MM Arm - Square Showers",
   "children": [
    {
-    "sku": "DJSHS",
-    "name": "Asian Paints WoodTech Melamyne Glossy",
-    "label": "Glossy",
-    "isParent": false,
-    "price": 370.0
+    "sku": "F160147",
+    "name": "Rain Shower 100MM With 225MM Arm - Square Showers",
+    "label": "Rain Shower 100MM With 225MM Arm - Square Showers",
+    "isParent": true,
+    "price": 1175.0
    },
    {
-    "sku": "M2GQK",
-    "name": "Asian Paints WoodTech Melamyne Matt",
-    "label": "Matt",
-    "isParent": true,
-    "price": 390.0
+    "sku": "F160148",
+    "name": "Rain Shower 100MM Black With 225MM Arm - Square Showers",
+    "label": "Black",
+    "isParent": false,
+    "price": 1175.0
    }
   ]
  },
  {
-  "brand": "Asian Paints",
-  "category": "Paints & finishes",
+  "brand": "Kohler",
+  "category": "Bathware & Sanitary",
+  "varying": [
+   "Size"
+  ],
+  "parentSku": "K-26855IN-AF",
+  "parentSlug": "kohler-rainmax-square-254mm-single-function-dual-core-rainhead-in-french-gold-k-26855in-af",
+  "parentNameWas": "RainMax Square 254mm single function dual core rainhead in french gold",
+  "parentName": "RainMax Square single function dual core rainhead in french gold",
+  "children": [
+   {
+    "sku": "K-26855IN-AF",
+    "name": "RainMax Square 254mm single function dual core rainhead in french gold",
+    "label": "254mm",
+    "isParent": true,
+    "price": 23900.0
+   },
+   {
+    "sku": "K-26856IN-AF",
+    "name": "RainMax Square 305mm single function dual core rainhead in french gold",
+    "label": "305mm",
+    "isParent": false,
+    "price": 28700.0
+   }
+  ]
+ },
+ {
+  "brand": "Hindware",
+  "category": "Bathware & Sanitary",
+  "varying": [
+   "Size"
+  ],
+  "parentSku": "F850094",
+  "parentSlug": "hindware-regular-body-of-concealed-stop-cock-suitable-for-15mm-pipe-line-with-protection-cap-f850094",
+  "parentNameWas": "Regular Body OF Concealed Stop Cock Suitable For 15MM Pipe Line With Protection Cap",
+  "parentName": "Regular Body OF Concealed Stop Cock Suitable For Pipe Line With Protection Cap",
+  "children": [
+   {
+    "sku": "F850094",
+    "name": "Regular Body OF Concealed Stop Cock Suitable For 15MM Pipe Line With Protection Cap",
+    "label": "15mm",
+    "isParent": true,
+    "price": 1190.0
+   },
+   {
+    "sku": "F850095",
+    "name": "Regular Body OF Concealed Stop Cock Suitable For 20MM Pipe Line With Protection Cap",
+    "label": "20mm",
+    "isParent": false,
+    "price": 1490.0
+   }
+  ]
+ },
+ {
+  "brand": "Hindware",
+  "category": "Bathware & Sanitary",
   "varying": [
    "Finish"
   ],
-  "parentSku": "X7P3F",
-  "parentSlug": "asian-paints-asian-paints-woodtech-pu-exterior-matt-x7p3f",
-  "parentNameWas": "Asian Paints WoodTech PU Exterior Matt",
-  "parentName": "Asian Paints WoodTech PU Exterior",
+  "parentSku": "F160165PGD",
+  "parentSlug": "hindware-shower-arm-round-shower-gold-f160165pgd",
+  "parentNameWas": "Shower Arm Round Shower Gold",
+  "parentName": "Shower Arm Round Shower",
   "children": [
    {
-    "sku": "4AUUJ",
-    "name": "Asian Paints WoodTech PU Exterior Glossy",
-    "label": "Glossy",
-    "isParent": false,
-    "price": 920.0
+    "sku": "F160165PGD",
+    "name": "Shower Arm Round Shower Gold",
+    "label": "Gold",
+    "isParent": true,
+    "price": 6025.0
    },
    {
-    "sku": "X7P3F",
-    "name": "Asian Paints WoodTech PU Exterior Matt",
-    "label": "Matt",
-    "isParent": true,
-    "price": 900.0
+    "sku": "F160163RGD",
+    "name": "Shower Arm Round Shower Rose Gold",
+    "label": "Rose Gold",
+    "isParent": false,
+    "price": 5075.0
    }
   ]
  },
  {
-  "brand": "Asian Paints",
-  "category": "Paints & finishes",
+  "brand": "Hindware",
+  "category": "Bathware & Sanitary",
   "varying": [
    "Finish"
   ],
-  "parentSku": "5NWJ2",
-  "parentSlug": "asian-paints-asian-paints-woodtech-pu-interior-matt-5nwj2",
-  "parentNameWas": "Asian Paints WoodTech PU Interior Matt",
-  "parentName": "Asian Paints WoodTech PU Interior",
+  "parentSku": "F860088PGD",
+  "parentSlug": "hindware-shower-drain-450mm-linear-pattern-drains-gold-f860088pgd",
+  "parentNameWas": "Shower DRAIN-450MM Linear Pattern Drains Gold",
+  "parentName": "Shower DRAIN-450MM Linear Pattern Drains",
   "children": [
    {
-    "sku": "Z4YGS",
-    "name": "Asian Paints WoodTech PU Interior Glossy",
-    "label": "Glossy",
-    "isParent": false,
-    "price": 800.0
+    "sku": "F860088PGD",
+    "name": "Shower DRAIN-450MM Linear Pattern Drains Gold",
+    "label": "Gold",
+    "isParent": true,
+    "price": 8450.0
    },
    {
-    "sku": "5NWJ2",
-    "name": "Asian Paints WoodTech PU Interior Matt",
-    "label": "Matt",
-    "isParent": true,
-    "price": 820.0
+    "sku": "F860086RGD",
+    "name": "Shower DRAIN-450MM Linear Pattern Drains Rose Gold",
+    "label": "Rose Gold",
+    "isParent": false,
+    "price": 9550.0
    }
   ]
  },
  {
-  "brand": "Astral",
-  "category": "CPVC, PVC & GI fittings",
+  "brand": "Hindware",
+  "category": "Bathware & Sanitary",
   "varying": [
-   "Size"
+   "Finish"
   ],
-  "parentSku": "PIPASTENDM83BN",
-  "parentSlug": "astral-end-cap-cpvc-pipastendm83bn",
-  "parentNameWas": "End Cap CPVC 3/4 inch",
-  "parentName": "End Cap CPVC",
+  "parentSku": "F860090PGD",
+  "parentSlug": "hindware-shower-drain-150-x-150mm-square-drains-gold-f860090pgd",
+  "parentNameWas": "Shower Drain- 150 X 150MM Square Drains Gold",
+  "parentName": "Shower Drain- 150 X 150MM Square Drains",
   "children": [
    {
-    "sku": "PIPASTENDM83BN",
-    "name": "End Cap CPVC 3/4 inch",
-    "label": "3/4 inch",
+    "sku": "F860090PGD",
+    "name": "Shower Drain- 150 X 150MM Square Drains Gold",
+    "label": "Gold",
     "isParent": true,
-    "price": 13.0
+    "price": 2175.0
    },
    {
-    "sku": "PIPASTENDPNBE4",
-    "name": "End Cap CPVC 1 inch",
-    "label": "1 inch",
+    "sku": "F860090RGD",
+    "name": "Shower Drain- 150 X 150MM Square Drains Rose Gold",
+    "label": "Rose Gold",
     "isParent": false,
-    "price": 20.0
+    "price": 2625.0
    }
   ]
  },
  {
-  "brand": "Dorset",
-  "category": "Hardware & locks",
+  "brand": "Kohler",
+  "category": "Bathware & Sanitary",
   "varying": [
-   "Size"
+   "Finish"
   ],
-  "parentSku": "DOODORKAI259E4",
-  "parentSlug": "dorset-kaira-mortise-handle-with-lock-8-inch-doodorkai259e4",
-  "parentNameWas": "Kaira mortise handle with lock 8 inch",
-  "parentName": "Kaira mortise handle with lock",
+  "parentSku": "K-28922IN-S-7",
+  "parentSlug": "kohler-spacity-rimless-wall-hung-toilet-with-quiet-close-slim-seat-cover-in-black-k-28922in-s-7",
+  "parentNameWas": "Spacity Rimless wall hung toilet with Quiet-Close slim seat cover in black",
+  "parentName": "Spacity Rimless wall hung toilet with Quiet-Close slim seat cover in",
   "children": [
    {
-    "sku": "DOODORKAI259E4",
-    "name": "Kaira mortise handle with lock 8 inch",
-    "label": "8 inch",
+    "sku": "K-28922IN-S-7",
+    "name": "Spacity Rimless wall hung toilet with Quiet-Close slim seat cover in black",
+    "label": "Black",
     "isParent": true,
-    "price": 1834.0
+    "price": 26500.0
    },
    {
-    "sku": "DOODORKAI8ZSWF",
-    "name": "Kaira mortise handle with lock 10 inch",
-    "label": "10 inch",
+    "sku": "K-28922IN-S-0",
+    "name": "Spacity Rimless wall hung toilet with Quiet-Close slim seat cover in white",
+    "label": "White",
     "isParent": false,
-    "price": 2389.0
+    "price": 21000.0
    }
   ]
  },
  {
-  "brand": "Astral",
-  "category": "CPVC, PVC & GI fittings",
+  "brand": "Kohler",
+  "category": "Bathware & Sanitary",
   "varying": [
-   "Size"
+   "Finish"
   ],
-  "parentSku": "PIPASTREDMT9AR",
-  "parentSlug": "astral-reducing-mta-brass-cpvc-1-3-4-inch-pipastredmt9ar",
-  "parentNameWas": "Reducing MTA Brass CPVC 1*3/4 inch",
-  "parentName": "Reducing MTA Brass CPVC",
+  "parentSku": "K-20217IN-S-7",
+  "parentSlug": "kohler-trace-true-rimless-wall-hung-toilet-with-quiet-close-uf-slim-seat-cover-in-black-k-20217in-s-7",
+  "parentNameWas": "Trace True rimless wall hung toilet with Quiet-Close UF slim seat cover in black",
+  "parentName": "Trace True rimless wall hung toilet with Quiet-Close UF slim seat cover in",
   "children": [
    {
-    "sku": "PIPASTREDO9CCP",
-    "name": "Reducing MTA Brass CPVC 3/4*1/2 inch",
-    "label": "3/4*1/2 inch",
-    "isParent": false,
-    "price": 149.0
+    "sku": "K-20217IN-S-7",
+    "name": "Trace True rimless wall hung toilet with Quiet-Close UF slim seat cover in black",
+    "label": "Black",
+    "isParent": true,
+    "price": 25000.0
    },
    {
-    "sku": "PIPASTREDMT9AR",
-    "name": "Reducing MTA Brass CPVC 1*3/4 inch",
-    "label": "1*3/4 inch",
-    "isParent": true,
-    "price": 215.0
+    "sku": "K-20217IN-S-0",
+    "name": "Trace True rimless wall hung toilet with Quiet-Close UF slim seat cover in white",
+    "label": "White",
+    "isParent": false,
+    "price": 20000.0
    }
   ]
  },
  {
-  "brand": "Astral",
-  "category": "CPVC, PVC & GI fittings",
+  "brand": "Kohler",
+  "category": "Bathware & Sanitary",
   "varying": [
    "Size"
   ],
-  "parentSku": "PIPASTTANR8PI0",
-  "parentSlug": "astral-tank-nipple-cpvc-1-inch-pipasttanr8pi0",
-  "parentNameWas": "Tank nipple CPVC 1 inch",
-  "parentName": "Tank nipple CPVC",
+  "parentSku": "K-20704-0",
+  "parentSlug": "kohler-veil-536-mm-x-357-mm-vessel-basin-without-faucet-hole-in-white-k-20704-0",
+  "parentNameWas": "Veil 536 mm x 357 mm vessel basin without faucet hole in white",
+  "parentName": "Veil x vessel basin without faucet hole in white",
   "children": [
    {
-    "sku": "PIPASTTANR8PI0",
-    "name": "Tank nipple CPVC 1 inch",
-    "label": "1 inch",
+    "sku": "K-20704-0",
+    "name": "Veil 536 mm x 357 mm vessel basin without faucet hole in white",
+    "label": "536 mm, 357 mm",
     "isParent": true,
-    "price": 83.0
+    "price": 48000.0
    },
    {
-    "sku": "TANASTTANY9CCE",
-    "name": "Tank nipple CPVC 2 inch",
-    "label": "2 inch",
+    "sku": "K-20705-0",
+    "name": "Veil 979 mm x 406 mm vessel basin without faucet hole in white",
+    "label": "979 mm, 406 mm",
     "isParent": false,
-    "price": 268.0
+    "price": 90000.0
    }
   ]
  },
  {
-  "brand": "Dorset",
-  "category": "Hardware & locks",
+  "brand": "Hindware",
+  "category": "Bathware & Sanitary",
   "varying": [
-   "Size"
+   "Finish"
   ],
-  "parentSku": "DOODORTEXIQ7TL",
-  "parentSlug": "dorset-texa-mortise-handle-with-lock-8-inch-doodortexiq7tl",
-  "parentNameWas": "Texa mortise handle with lock 8 inch",
-  "parentName": "Texa mortise handle with lock",
+  "parentSku": "F850002",
+  "parentSlug": "hindware-waste-coupling-32mm-drains-f850002",
+  "parentNameWas": "Waste Coupling 32MM Drains",
+  "parentName": "Waste Coupling 32MM Drains",
   "children": [
    {
-    "sku": "DOODORTEXIQ7TL",
-    "name": "Texa mortise handle with lock 8 inch",
-    "label": "8 inch",
+    "sku": "F850002",
+    "name": "Waste Coupling 32MM Drains",
+    "label": "Waste Coupling 32MM Drains",
     "isParent": true,
-    "price": 1834.0
+    "price": 670.0
    },
    {
-    "sku": "DOODORTEXGMX84",
-    "name": "Texa mortise handle with lock 10 inch",
-    "label": "10 inch",
+    "sku": "F860010",
+    "name": "Waste Coupling 32MM SS Drains",
+    "label": "SS",
     "isParent": false,
-    "price": 2389.0
+    "price": 500.0
    }
   ]
  },
  {
-  "brand": "Supreme",
-  "category": "CPVC, PVC & GI fittings",
+  "brand": "Hindware",
+  "category": "Bathware & Sanitary",
   "varying": [
-   "Size"
+   "Finish"
   ],
-  "parentSku": "PIPSUPYTELWOUU",
-  "parentSlug": "supreme-y-tee-pvc-pipsupytelwouu",
-  "parentNameWas": "Y Tee PVC 4 inch",
-  "parentName": "Y Tee PVC",
+  "parentSku": "F850002PGD",
+  "parentSlug": "hindware-waste-coupling-full-thread-32-mm-addons-accessories-gold-f850002pgd",
+  "parentNameWas": "Waste-coupling Full-thread 32 MM Addons & Accessories Gold",
+  "parentName": "Waste-coupling Full-thread 32 MM Addons & Accessories",
   "children": [
    {
-    "sku": "PIPSUPYTE24EEZ",
-    "name": "Y Tee PVC 3 inch",
-    "label": "3 inch",
-    "isParent": false,
-    "price": 112.0
+    "sku": "F850002PGD",
+    "name": "Waste-coupling Full-thread 32 MM Addons & Accessories Gold",
+    "label": "Gold",
+    "isParent": true,
+    "price": 1225.0
    },
    {
-    "sku": "PIPSUPYTELWOUU",
-    "name": "Y Tee PVC 4 inch",
-    "label": "4 inch",
-    "isParent": true,
-    "price": 172.0
+    "sku": "F850002RGD",
+    "name": "Waste-coupling Full-thread 32 MM Addons & Accessories Rose Gold",
+    "label": "Rose Gold",
+    "isParent": false,
+    "price": 1625.0
    }
   ]
  }

@@ -5,16 +5,73 @@ size and by length becomes a 10ft listing and a 1ft listing, because a
 10ft length and a 1ft offcut are different things to buy and a customer
 choosing from two rows at once can choose a pair that does not exist.
 """
-import importlib.util
 import json
 import re
 from collections import defaultdict
 
-HERE = ("/private/tmp/claude-501/-Users-gg-Desktop-Quion/"
-        "fb2fa438-e204-489c-b764-0e80288141e4/scratchpad/pc")
-spec = importlib.util.spec_from_file_location("grp", f"{HERE}/group.py")
-grp = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(grp)
+SRC = "/private/tmp/claude-501/-Users-gg-Desktop-Quion/fb2fa438-e204-489c-b764-0e80288141e4/scratchpad/live.json"
+
+# --- reading a product's name ---------------------------------------------
+#
+# Inlined rather than imported. This file used to load the reader from a
+# scratch directory, which worked on the machine that wrote it and
+# nowhere else — a committed script that cannot run on a fresh checkout
+# is not a script, it is a note.
+
+#: Each attribute is (label, pattern), longest reading first: "30 Kg
+#: Bag" is a pack and not a capacity, "1200mm" a sweep and not a length.
+ATTRIBUTES = [
+    ("Crank", r"\b(\d+)\s*crank\b"),
+    ("Modules", r"\b(\d+)\s*module[s]?\b"),
+    ("Pack", r"\bpack\s*of\s*(\d+)\b|\b(\d+)\s*nos?\s*/\s*pack\b"),
+    ("Pack", r"\b(\d+(?:\.\d+)?)\s*(kg|g|l|ltr|litre|liter|ml)\b\s*(?:bag|bucket|pack|tin)?"),
+    ("Wattage", r"\b(\d+(?:\.\d+)?)\s*w(?:att)?\b"),
+    ("Current", r"\b(\d+)\s*a\b(?!\w)"),
+    ("Length", r"\b(\d+(?:\.\d+)?)\s*(?:ft|feet|foot)\b"),
+    ("Length", r"\b(\d+(?:\.\d+)?)\s*(?:m|meter|metre|meters|metres)\b(?!m)"),
+    ("Size", r"\b(\d+(?:\.\d+)?|\d+/\d+)\s*[x*×]\s*(\d+(?:\.\d+)?|\d+/\d+)\s*inch\b"),
+    ("Size", r"\b(\d+(?:\.\d+)?|\d+/\d+)\s*inch\b"),
+    ("Size", r"\b(\d+(?:\.\d+)?)\s*mm\b"),
+    ("Capacity", r"\b(\d+(?:\.\d+)?)\s*kgs?\b"),
+]
+
+#: Colours and finishes as these catalogues spell them. A word counts
+#: only where the rest of the name matches too, so "White Wood Primer"
+#: does not become a finish of something else.
+FINISHES = [
+    "antique", "anthracite", "black chrome", "black matt", "black",
+    "brushed nickel", "chrome gloss", "chrome", "ivory", "brown", "beige",
+    "grey", "gray", "white", "silver", "zinc", "gold", "rose gold",
+    "stainless steel", "matt", "glossy", "gloss", "satin", "teracota",
+    "terracotta", "sn", "cb", "ss",
+]
+FINISH_RE = re.compile(r"\b(" + "|".join(sorted(FINISHES, key=len, reverse=True)) + r")\b")
+NOISE = re.compile(r"[(),.;:'\"®™]+")
+
+
+def read_attributes(name):
+    """Attributes pulled out of a name, and the name with them removed."""
+    text = " " + (name or "").lower() + " "
+    found = {}
+    for label, pattern in ATTRIBUTES:
+        for match in re.finditer(pattern, text, re.I):
+            found.setdefault(label, []).append(match.group(0).strip())
+            text = text[:match.start()] + " " * (match.end() - match.start()) + text[match.end():]
+    for match in FINISH_RE.finditer(text):
+        found.setdefault("Finish", []).append(match.group(1))
+    text = FINISH_RE.sub(" ", text)
+    return {k: ", ".join(dict.fromkeys(v)) for k, v in found.items()}, text
+
+
+def base_of(name, brand, text):
+    """What is left of a name once the attributes and the brand are out."""
+    text = NOISE.sub(" ", text)
+    if brand:
+        text = re.sub(rf"\b{re.escape(brand.lower())}\b", " ", text)
+    text = re.sub(r"\b(set|full set|pack|packet|bag|bucket|piece|pcs?|nos?)\b", " ", text)
+    text = re.sub(r"[-/]+", " ", text)
+    return re.sub(r"\s+", " ", text).strip()
+
 
 ATTR_ORDER = ["Size", "Length", "Pack", "Capacity", "Wattage", "Current",
               "Modules", "Crank", "Finish"]
@@ -77,17 +134,17 @@ def listing(brand, category, base, children, varying):
 
 
 def main():
-    products = json.load(open(grp.SRC))
+    products = json.load(open(SRC))
     rows = []
     for p in products:
-        attributes, remainder = grp.read_attributes(p["name"])
+        attributes, remainder = read_attributes(p["name"])
         variant = p["variants"][0] if p["variants"] else {}
         rows.append({
             "sku": p["sku"], "name": p["name"], "brand": p["brand"] or "(none)",
             "category": p["category"] or "(none)", "slug": p["slug"],
             "hasImage": p["hasImage"], "price": (variant.get("price") or 0) / 100,
             "attributes": attributes,
-            "base": grp.base_of(p["name"], p["brand"], remainder),
+            "base": base_of(p["name"], p["brand"], remainder),
         })
 
     groups = defaultdict(list)

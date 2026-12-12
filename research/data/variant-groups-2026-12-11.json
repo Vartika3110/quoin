@@ -1,0 +1,732 @@
+[
+ {
+  "brand": "Hindware",
+  "category": "Bathware & Sanitary",
+  "varying": [
+   "Size"
+  ],
+  "parentSku": "F850100",
+  "parentSlug": "hindware-extension-nipple-25mm-f850100",
+  "parentNameWas": "Extension Nipple 25MM",
+  "parentName": "Extension Nipple",
+  "children": [
+   {
+    "sku": "F850100",
+    "name": "Extension Nipple 25MM",
+    "label": "25mm",
+    "isParent": true,
+    "price": 105.0
+   },
+   {
+    "sku": "F850101",
+    "name": "Extension Nipple 38MM",
+    "label": "38mm",
+    "isParent": false,
+    "price": 145.0
+   },
+   {
+    "sku": "F850102",
+    "name": "Extension Nipple 50MM",
+    "label": "50mm",
+    "isParent": false,
+    "price": 170.0
+   },
+   {
+    "sku": "F850103",
+    "name": "Extension Nipple 63MM",
+    "label": "63mm",
+    "isParent": false,
+    "price": 200.0
+   },
+   {
+    "sku": "F850104",
+    "name": "Extension Nipple 76MM",
+    "label": "76mm",
+    "isParent": false,
+    "price": 260.0
+   }
+  ]
+ },
+ {
+  "brand": "Hindware",
+  "category": "Bathware & Sanitary",
+  "varying": [
+   "Finish"
+  ],
+  "parentSku": "F160125",
+  "parentSlug": "hindware-single-flow-rain-shower-204mm-abs-chrome-plated-rubbit-cleaning-system-showers-grey-f160125",
+  "parentNameWas": "Single Flow Rain Shower - 204MM • ABS/Chrome Plated • Rubbit Cleaning System Showers, Grey",
+  "parentName": "Single Flow Rain Shower - 204MM • ABS/ Plated • Rubbit Cleaning System Showers",
+  "children": [
+   {
+    "sku": "F160124",
+    "name": "Single Flow Rain Shower - 204MM • ABS/Chrome Plated • Rubbit Cleaning System Showers, Black",
+    "label": "Chrome, Black",
+    "isParent": false,
+    "price": 2950.0
+   },
+   {
+    "sku": "F160125",
+    "name": "Single Flow Rain Shower - 204MM • ABS/Chrome Plated • Rubbit Cleaning System Showers, Grey",
+    "label": "Chrome, Grey",
+    "isParent": true,
+    "price": 2950.0
+   },
+   {
+    "sku": "F160123",
+    "name": "Single Flow Rain Shower - 204MM • ABS/Chrome Plated • Rubbit Cleaning System Showers, White",
+    "label": "Chrome, White",
+    "isParent": false,
+    "price": 2950.0
+   }
+  ]
+ },
+ {
+  "brand": "Kohler",
+  "category": "Bathware & Sanitary",
+  "varying": [
+   "Finish"
+  ],
+  "parentSku": "K-30306IN-7",
+  "parentSlug": "kohler-apt-round-true-rimless-wall-hung-toilet-with-quiet-close-uf-seat-cover-in-black-k-30306in-7",
+  "parentNameWas": "APT Round True rimless wall hung toilet with Quiet-Close UF seat cover in black",
+  "parentName": "APT Round True rimless wall hung toilet with Quiet-Close UF seat cover in",
+  "children": [
+   {
+    "sku": "K-30306IN-7",
+    "name": "APT Round True rimless wall hung toilet with Quiet-Close UF seat cover in black",
+    "label": "Black",
+    "isParent": true,
+    "price": 19500.0
+   },
+   {
+    "sku": "K-30306IN-0",
+    "name": "APT Round True rimless wall hung toilet with Quiet-Close UF seat cover in white",
+    "label": "White",
+    "isParent": false,
+    "price": 15500.0
+   }
+  ]
+ },
+ {
+  "brand": "Kohler",
+  "category": "Bathware & Sanitary",
+  "varying": [
+   "Finish"
+  ],
+  "parentSku": "K-32409IN-7",
+  "parentSlug": "kohler-apt-square-true-rimless-wall-hung-toilet-with-quiet-close-uf-seat-cover-in-black-k-32409in-7",
+  "parentNameWas": "APT Square True rimless wall hung toilet with Quiet-Close UF seat cover in black",
+  "parentName": "APT Square True rimless wall hung toilet with Quiet-Close UF seat cover in",
+  "children": [
+   {
+    "sku": "K-32409IN-7",
+    "name": "APT Square True rimless wall hung toilet with Quiet-Close UF seat cover in black",
+    "label": "Black",
+    "isParent": true,
+    "price": 20650.0
+   },
+   {
+    "sku": "K-32409IN-0",
+    "name": "APT Square True rimless wall hung toilet with Quiet-Close UF seat cover in white",
+    "label": "White",
+    "isParent": false,
+    "price": 16500.0
+   }
+  ]
+ },
+ {
+  "brand": "Hindware",
+  "category": "Bathware & Sanitary",
+  "varying": [
+   "Finish"
+  ],
+  "parentSku": "F850004PGD",
+  "parentSlug": "hindware-bottle-trap-32mm-addons-accessories-gold-f850004pgd",
+  "parentNameWas": "Bottle Trap 32MM Addons & Accessories Gold",
+  "parentName": "Bottle Trap 32MM Addons & Accessories",
+  "children": [
+   {
+    "sku": "F850004PGD",
+    "name": "Bottle Trap 32MM Addons & Accessories Gold",
+    "label": "Gold",
+    "isParent": true,
+    "price": 4125.0
+   },
+   {
+    "sku": "F850004RGD",
+    "name": "Bottle Trap 32MM Addons & Accessories Rose Gold",
+    "label": "Rose Gold",
+    "isParent": false,
+    "price": 4875.0
+   }
+  ]
+ },
+ {
+  "brand": "Hindware",
+  "category": "Bathware & Sanitary",
+  "varying": [
+   "Size"
+  ],
+  "parentSku": "F160168",
+  "parentSlug": "hindware-ceiling-shower-300mm-x-300mm-showers-f160168",
+  "parentNameWas": "Ceiling Shower 300MM X 300MM Showers",
+  "parentName": "Ceiling Shower X Showers",
+  "children": [
+   {
+    "sku": "F160168",
+    "name": "Ceiling Shower 300MM X 300MM Showers",
+    "label": "300mm",
+    "isParent": true,
+    "price": 28600.0
+   },
+   {
+    "sku": "F160169",
+    "name": "Ceiling Shower 375MM X 250MM Showers",
+    "label": "375mm, 250mm",
+    "isParent": false,
+    "price": 30800.0
+   }
+  ]
+ },
+ {
+  "brand": "Hettich",
+  "category": "Hardware & locks",
+  "varying": [
+   "Size"
+  ],
+  "parentSku": "DRAHETCHAQSYHH",
+  "parentSlug": "hettich-channel-drahetchaqsyhh",
+  "parentNameWas": "Channel 18 inch",
+  "parentName": "Channel",
+  "children": [
+   {
+    "sku": "DRAHETCHAQSYHH",
+    "name": "Channel 18 inch",
+    "label": "18 inch",
+    "isParent": true,
+    "price": 310.0
+   },
+   {
+    "sku": "CHAHETCHAEIZZ7",
+    "name": "Channel 20 inch",
+    "label": "20 inch",
+    "isParent": false,
+    "price": 320.0
+   }
+  ]
+ },
+ {
+  "brand": "Hindware",
+  "category": "Bathware & Sanitary",
+  "varying": [
+   "Size"
+  ],
+  "parentSku": "F850096",
+  "parentSlug": "hindware-concealed-stop-cock-heavy-duty-15mm-f850096",
+  "parentNameWas": "Concealed Stop Cock Heavy Duty 15MM",
+  "parentName": "Concealed Stop Cock Heavy Duty",
+  "children": [
+   {
+    "sku": "F850096",
+    "name": "Concealed Stop Cock Heavy Duty 15MM",
+    "label": "15mm",
+    "isParent": true,
+    "price": 1375.0
+   },
+   {
+    "sku": "F850097",
+    "name": "Concealed Stop Cock Heavy Duty 20MM",
+    "label": "20mm",
+    "isParent": false,
+    "price": 1450.0
+   }
+  ]
+ },
+ {
+  "brand": "Hindware",
+  "category": "Bathware & Sanitary",
+  "varying": [
+   "Finish"
+  ],
+  "parentSku": "F850091PGD",
+  "parentSlug": "hindware-diverter-hi-flow-body-with-pvd-sleeve-addons-accessories-gold-f850091pgd",
+  "parentNameWas": "Diverter Hi-flow Body With Pvd Sleeve Addons & Accessories Gold",
+  "parentName": "Diverter Hi-flow Body With Pvd Sleeve Addons & Accessories",
+  "children": [
+   {
+    "sku": "F850091PGD",
+    "name": "Diverter Hi-flow Body With Pvd Sleeve Addons & Accessories Gold",
+    "label": "Gold",
+    "isParent": true,
+    "price": 7700.0
+   },
+   {
+    "sku": "F850091RGD",
+    "name": "Diverter Hi-flow Body With Pvd Sleeve Addons & Accessories Rose Gold",
+    "label": "Rose Gold",
+    "isParent": false,
+    "price": 7825.0
+   }
+  ]
+ },
+ {
+  "brand": "Kohler",
+  "category": "Bathware & Sanitary",
+  "varying": [
+   "Size"
+  ],
+  "parentSku": "K-5373IN-0",
+  "parentSlug": "kohler-forefront-575-mm-x-410-mm-rectangular-vessel-basin-without-faucet-hole-in-white-k-5373in-0",
+  "parentNameWas": "Forefront 575 mm x 410 mm rectangular vessel basin without faucet hole in white",
+  "parentName": "Forefront x rectangular vessel basin without faucet hole in white",
+  "children": [
+   {
+    "sku": "K-5373IN-0",
+    "name": "Forefront 575 mm x 410 mm rectangular vessel basin without faucet hole in white",
+    "label": "575 mm, 410 mm",
+    "isParent": true,
+    "price": 19000.0
+   },
+   {
+    "sku": "K-75375IN-0",
+    "name": "Forefront 890 mm x 397 mm rectangular vessel basin without faucet hole in white",
+    "label": "890 mm, 397 mm",
+    "isParent": false,
+    "price": 55000.0
+   }
+  ]
+ },
+ {
+  "brand": "Hindware",
+  "category": "Bathware & Sanitary",
+  "varying": [
+   "Finish"
+  ],
+  "parentSku": "F160150PGD",
+  "parentSlug": "hindware-hand-shower-round-body-hook-shower-gold-f160150pgd",
+  "parentNameWas": "Hand Shower Round Body & Hook Shower Gold",
+  "parentName": "Hand Shower Round Body & Hook Shower",
+  "children": [
+   {
+    "sku": "F160150PGD",
+    "name": "Hand Shower Round Body & Hook Shower Gold",
+    "label": "Gold",
+    "isParent": true,
+    "price": 8525.0
+   },
+   {
+    "sku": "F160150RGD",
+    "name": "Hand Shower Round Body & Hook Shower Rose Gold",
+    "label": "Rose Gold",
+    "isParent": false,
+    "price": 8925.0
+   }
+  ]
+ },
+ {
+  "brand": "Hindware",
+  "category": "Bathware & Sanitary",
+  "varying": [
+   "Finish"
+  ],
+  "parentSku": "F160181PGD",
+  "parentSlug": "hindware-health-faucet-with-1-25-mtr-hose-pipe-hook-addons-accessories-gold-f160181pgd",
+  "parentNameWas": "Health Faucet With 1.25 Mtr. Hose Pipe & Hook Addons & Accessories Gold",
+  "parentName": "Health Faucet With 1.25 Mtr. Hose Pipe & Hook Addons & Accessories",
+  "children": [
+   {
+    "sku": "F160181PGD",
+    "name": "Health Faucet With 1.25 Mtr. Hose Pipe & Hook Addons & Accessories Gold",
+    "label": "Gold",
+    "isParent": true,
+    "price": 7575.0
+   },
+   {
+    "sku": "F160181RGD",
+    "name": "Health Faucet With 1.25 Mtr. Hose Pipe & Hook Addons & Accessories Rose Gold",
+    "label": "Rose Gold",
+    "isParent": false,
+    "price": 8100.0
+   }
+  ]
+ },
+ {
+  "brand": "Hettich",
+  "category": "Hardware & locks",
+  "varying": [
+   "Crank"
+  ],
+  "parentSku": "HINHETHIN8XCAW",
+  "parentSlug": "hettich-hettich-onsys-4447i-hinge-hinhethin8xcaw",
+  "parentNameWas": "Hettich Onsys 4447i Hinge 0 crank",
+  "parentName": "Hettich Onsys 4447i Hinge",
+  "children": [
+   {
+    "sku": "HINHETHIN8XCAW",
+    "name": "Hettich Onsys 4447i Hinge 0 crank",
+    "label": "0 crank",
+    "isParent": true,
+    "price": 215.0
+   },
+   {
+    "sku": "HINHETHIN9SWR3",
+    "name": "Hettich Onsys 4447i Hinge 8 crank",
+    "label": "8 crank",
+    "isParent": false,
+    "price": 224.0
+   }
+  ]
+ },
+ {
+  "brand": "Hindware",
+  "category": "Bathware & Sanitary",
+  "varying": [
+   "Finish"
+  ],
+  "parentSku": "F160160PGD",
+  "parentSlug": "hindware-oh-shower-round-shower-gold-f160160pgd",
+  "parentNameWas": "OH Shower - Round Shower Gold",
+  "parentName": "OH Shower - Round Shower",
+  "children": [
+   {
+    "sku": "F160160PGD",
+    "name": "OH Shower - Round Shower Gold",
+    "label": "Gold",
+    "isParent": true,
+    "price": 12975.0
+   },
+   {
+    "sku": "F160162RGD",
+    "name": "OH Shower - Round Shower Rose Gold",
+    "label": "Rose Gold",
+    "isParent": false,
+    "price": 12975.0
+   }
+  ]
+ },
+ {
+  "brand": "Supreme",
+  "category": "CPVC, PVC & GI fittings",
+  "varying": [
+   "Length"
+  ],
+  "parentSku": "PIPSUPPIP41TBM",
+  "parentSlug": "supreme-pipe-1ft-pvc-pipsuppip41tbm",
+  "parentNameWas": "Pipe 1ft PVC",
+  "parentName": "Pipe PVC",
+  "children": [
+   {
+    "sku": "PIPSUPPIP41TBM",
+    "name": "Pipe 1ft PVC",
+    "label": "1ft",
+    "isParent": true,
+    "price": 31.0
+   },
+   {
+    "sku": "PIPSUPPIP4FNP6",
+    "name": "Pipe 10ft PVC",
+    "label": "10ft",
+    "isParent": false,
+    "price": 667.0
+   }
+  ]
+ },
+ {
+  "brand": "Kohler",
+  "category": "Bathware & Sanitary",
+  "varying": [
+   "Size"
+  ],
+  "parentSku": "K-73037IN-CL-CP",
+  "parentSlug": "kohler-rain-duet-edge-round-203mm-single-function-katalyst-rainhead-in-polished-chrome-k-73037in-cl-cp",
+  "parentNameWas": "Rain Duet Edge Round 203mm single function Katalyst rainhead in polished chrome",
+  "parentName": "Rain Duet Edge Round single function Katalyst rainhead in polished chrome",
+  "children": [
+   {
+    "sku": "K-73037IN-CL-CP",
+    "name": "Rain Duet Edge Round 203mm single function Katalyst rainhead in polished chrome",
+    "label": "203mm",
+    "isParent": true,
+    "price": 9900.0
+   },
+   {
+    "sku": "K-73039IN-CL-CP",
+    "name": "Rain Duet Edge Round 254mm single function Katalyst rainhead in polished chrome",
+    "label": "254mm",
+    "isParent": false,
+    "price": 14050.0
+   }
+  ]
+ },
+ {
+  "brand": "Kohler",
+  "category": "Bathware & Sanitary",
+  "varying": [
+   "Size"
+  ],
+  "parentSku": "K-73038IN-CL-CP",
+  "parentSlug": "kohler-rain-duet-edge-square-203mm-single-function-katalyst-rainhead-in-polished-chrome-k-73038in-cl-cp",
+  "parentNameWas": "Rain Duet Edge Square 203mm single function Katalyst rainhead in polished chrome",
+  "parentName": "Rain Duet Edge Square single function Katalyst rainhead in polished chrome",
+  "children": [
+   {
+    "sku": "K-73038IN-CL-CP",
+    "name": "Rain Duet Edge Square 203mm single function Katalyst rainhead in polished chrome",
+    "label": "203mm",
+    "isParent": true,
+    "price": 10900.0
+   },
+   {
+    "sku": "K-73040IN-CL-CP",
+    "name": "Rain Duet Edge Square 254mm single function Katalyst rainhead in polished chrome",
+    "label": "254mm",
+    "isParent": false,
+    "price": 15100.0
+   }
+  ]
+ },
+ {
+  "brand": "Kohler",
+  "category": "Bathware & Sanitary",
+  "varying": [
+   "Size"
+  ],
+  "parentSku": "K-26855IN-AF",
+  "parentSlug": "kohler-rainmax-square-254mm-single-function-dual-core-rainhead-in-french-gold-k-26855in-af",
+  "parentNameWas": "RainMax Square 254mm single function dual core rainhead in french gold",
+  "parentName": "RainMax Square single function dual core rainhead in french gold",
+  "children": [
+   {
+    "sku": "K-26855IN-AF",
+    "name": "RainMax Square 254mm single function dual core rainhead in french gold",
+    "label": "254mm",
+    "isParent": true,
+    "price": 23900.0
+   },
+   {
+    "sku": "K-26856IN-AF",
+    "name": "RainMax Square 305mm single function dual core rainhead in french gold",
+    "label": "305mm",
+    "isParent": false,
+    "price": 28700.0
+   }
+  ]
+ },
+ {
+  "brand": "Hindware",
+  "category": "Bathware & Sanitary",
+  "varying": [
+   "Size"
+  ],
+  "parentSku": "F850094",
+  "parentSlug": "hindware-regular-body-of-concealed-stop-cock-suitable-for-15mm-pipe-line-with-protection-cap-f850094",
+  "parentNameWas": "Regular Body OF Concealed Stop Cock Suitable For 15MM Pipe Line With Protection Cap",
+  "parentName": "Regular Body OF Concealed Stop Cock Suitable For Pipe Line With Protection Cap",
+  "children": [
+   {
+    "sku": "F850094",
+    "name": "Regular Body OF Concealed Stop Cock Suitable For 15MM Pipe Line With Protection Cap",
+    "label": "15mm",
+    "isParent": true,
+    "price": 1190.0
+   },
+   {
+    "sku": "F850095",
+    "name": "Regular Body OF Concealed Stop Cock Suitable For 20MM Pipe Line With Protection Cap",
+    "label": "20mm",
+    "isParent": false,
+    "price": 1490.0
+   }
+  ]
+ },
+ {
+  "brand": "Hindware",
+  "category": "Bathware & Sanitary",
+  "varying": [
+   "Finish"
+  ],
+  "parentSku": "F160165PGD",
+  "parentSlug": "hindware-shower-arm-round-shower-gold-f160165pgd",
+  "parentNameWas": "Shower Arm Round Shower Gold",
+  "parentName": "Shower Arm Round Shower",
+  "children": [
+   {
+    "sku": "F160165PGD",
+    "name": "Shower Arm Round Shower Gold",
+    "label": "Gold",
+    "isParent": true,
+    "price": 6025.0
+   },
+   {
+    "sku": "F160163RGD",
+    "name": "Shower Arm Round Shower Rose Gold",
+    "label": "Rose Gold",
+    "isParent": false,
+    "price": 5075.0
+   }
+  ]
+ },
+ {
+  "brand": "Hindware",
+  "category": "Bathware & Sanitary",
+  "varying": [
+   "Finish"
+  ],
+  "parentSku": "F860088PGD",
+  "parentSlug": "hindware-shower-drain-450mm-linear-pattern-drains-gold-f860088pgd",
+  "parentNameWas": "Shower DRAIN-450MM Linear Pattern Drains Gold",
+  "parentName": "Shower DRAIN-450MM Linear Pattern Drains",
+  "children": [
+   {
+    "sku": "F860088PGD",
+    "name": "Shower DRAIN-450MM Linear Pattern Drains Gold",
+    "label": "Gold",
+    "isParent": true,
+    "price": 8450.0
+   },
+   {
+    "sku": "F860086RGD",
+    "name": "Shower DRAIN-450MM Linear Pattern Drains Rose Gold",
+    "label": "Rose Gold",
+    "isParent": false,
+    "price": 9550.0
+   }
+  ]
+ },
+ {
+  "brand": "Hindware",
+  "category": "Bathware & Sanitary",
+  "varying": [
+   "Finish"
+  ],
+  "parentSku": "F860090PGD",
+  "parentSlug": "hindware-shower-drain-150-x-150mm-square-drains-gold-f860090pgd",
+  "parentNameWas": "Shower Drain- 150 X 150MM Square Drains Gold",
+  "parentName": "Shower Drain- 150 X 150MM Square Drains",
+  "children": [
+   {
+    "sku": "F860090PGD",
+    "name": "Shower Drain- 150 X 150MM Square Drains Gold",
+    "label": "Gold",
+    "isParent": true,
+    "price": 2175.0
+   },
+   {
+    "sku": "F860090RGD",
+    "name": "Shower Drain- 150 X 150MM Square Drains Rose Gold",
+    "label": "Rose Gold",
+    "isParent": false,
+    "price": 2625.0
+   }
+  ]
+ },
+ {
+  "brand": "Kohler",
+  "category": "Bathware & Sanitary",
+  "varying": [
+   "Finish"
+  ],
+  "parentSku": "K-28922IN-S-7",
+  "parentSlug": "kohler-spacity-rimless-wall-hung-toilet-with-quiet-close-slim-seat-cover-in-black-k-28922in-s-7",
+  "parentNameWas": "Spacity Rimless wall hung toilet with Quiet-Close slim seat cover in black",
+  "parentName": "Spacity Rimless wall hung toilet with Quiet-Close slim seat cover in",
+  "children": [
+   {
+    "sku": "K-28922IN-S-7",
+    "name": "Spacity Rimless wall hung toilet with Quiet-Close slim seat cover in black",
+    "label": "Black",
+    "isParent": true,
+    "price": 26500.0
+   },
+   {
+    "sku": "K-28922IN-S-0",
+    "name": "Spacity Rimless wall hung toilet with Quiet-Close slim seat cover in white",
+    "label": "White",
+    "isParent": false,
+    "price": 21000.0
+   }
+  ]
+ },
+ {
+  "brand": "Kohler",
+  "category": "Bathware & Sanitary",
+  "varying": [
+   "Finish"
+  ],
+  "parentSku": "K-20217IN-S-7",
+  "parentSlug": "kohler-trace-true-rimless-wall-hung-toilet-with-quiet-close-uf-slim-seat-cover-in-black-k-20217in-s-7",
+  "parentNameWas": "Trace True rimless wall hung toilet with Quiet-Close UF slim seat cover in black",
+  "parentName": "Trace True rimless wall hung toilet with Quiet-Close UF slim seat cover in",
+  "children": [
+   {
+    "sku": "K-20217IN-S-7",
+    "name": "Trace True rimless wall hung toilet with Quiet-Close UF slim seat cover in black",
+    "label": "Black",
+    "isParent": true,
+    "price": 25000.0
+   },
+   {
+    "sku": "K-20217IN-S-0",
+    "name": "Trace True rimless wall hung toilet with Quiet-Close UF slim seat cover in white",
+    "label": "White",
+    "isParent": false,
+    "price": 20000.0
+   }
+  ]
+ },
+ {
+  "brand": "Kohler",
+  "category": "Bathware & Sanitary",
+  "varying": [
+   "Size"
+  ],
+  "parentSku": "K-20704-0",
+  "parentSlug": "kohler-veil-536-mm-x-357-mm-vessel-basin-without-faucet-hole-in-white-k-20704-0",
+  "parentNameWas": "Veil 536 mm x 357 mm vessel basin without faucet hole in white",
+  "parentName": "Veil x vessel basin without faucet hole in white",
+  "children": [
+   {
+    "sku": "K-20704-0",
+    "name": "Veil 536 mm x 357 mm vessel basin without faucet hole in white",
+    "label": "536 mm, 357 mm",
+    "isParent": true,
+    "price": 48000.0
+   },
+   {
+    "sku": "K-20705-0",
+    "name": "Veil 979 mm x 406 mm vessel basin without faucet hole in white",
+    "label": "979 mm, 406 mm",
+    "isParent": false,
+    "price": 90000.0
+   }
+  ]
+ },
+ {
+  "brand": "Hindware",
+  "category": "Bathware & Sanitary",
+  "varying": [
+   "Finish"
+  ],
+  "parentSku": "F850002PGD",
+  "parentSlug": "hindware-waste-coupling-full-thread-32-mm-addons-accessories-gold-f850002pgd",
+  "parentNameWas": "Waste-coupling Full-thread 32 MM Addons & Accessories Gold",
+  "parentName": "Waste-coupling Full-thread 32 MM Addons & Accessories",
+  "children": [
+   {
+    "sku": "F850002PGD",
+    "name": "Waste-coupling Full-thread 32 MM Addons & Accessories Gold",
+    "label": "Gold",
+    "isParent": true,
+    "price": 1225.0
+   },
+   {
+    "sku": "F850002RGD",
+    "name": "Waste-coupling Full-thread 32 MM Addons & Accessories Rose Gold",
+    "label": "Rose Gold",
+    "isParent": false,
+    "price": 1625.0
+   }
+  ]
+ }
+]

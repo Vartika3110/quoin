@@ -1,0 +1,757 @@
+{
+ "writtenAt": "2026-12-11T15:49:54.886Z",
+ "plan": "research/data/variant-groups-2026-12-06.json",
+ "products": [
+  {
+   "sku": "F850100",
+   "name": "Extension Nipple 25MM",
+   "isActive": true
+  },
+  {
+   "sku": "F850101",
+   "name": "Extension Nipple 38MM",
+   "isActive": true
+  },
+  {
+   "sku": "F850102",
+   "name": "Extension Nipple 50MM",
+   "isActive": true
+  },
+  {
+   "sku": "F850103",
+   "name": "Extension Nipple 63MM",
+   "isActive": true
+  },
+  {
+   "sku": "F850104",
+   "name": "Extension Nipple 76MM",
+   "isActive": true
+  },
+  {
+   "sku": "F160125",
+   "name": "Single Flow Rain Shower - 204MM • ABS/Chrome Plated • Rubbit Cleaning System Showers, Grey",
+   "isActive": true
+  },
+  {
+   "sku": "F160124",
+   "name": "Single Flow Rain Shower - 204MM • ABS/Chrome Plated • Rubbit Cleaning System Showers, Black",
+   "isActive": true
+  },
+  {
+   "sku": "F160123",
+   "name": "Single Flow Rain Shower - 204MM • ABS/Chrome Plated • Rubbit Cleaning System Showers, White",
+   "isActive": true
+  },
+  {
+   "sku": "K-30306IN-7",
+   "name": "APT Round True rimless wall hung toilet with Quiet-Close UF seat cover in black",
+   "isActive": true
+  },
+  {
+   "sku": "K-30306IN-0",
+   "name": "APT Round True rimless wall hung toilet with Quiet-Close UF seat cover in white",
+   "isActive": true
+  },
+  {
+   "sku": "K-32409IN-7",
+   "name": "APT Square True rimless wall hung toilet with Quiet-Close UF seat cover in black",
+   "isActive": true
+  },
+  {
+   "sku": "K-32409IN-0",
+   "name": "APT Square True rimless wall hung toilet with Quiet-Close UF seat cover in white",
+   "isActive": true
+  },
+  {
+   "sku": "F850004PGD",
+   "name": "Bottle Trap 32MM Addons & Accessories Gold",
+   "isActive": true
+  },
+  {
+   "sku": "F850004RGD",
+   "name": "Bottle Trap 32MM Addons & Accessories Rose Gold",
+   "isActive": true
+  },
+  {
+   "sku": "F160168",
+   "name": "Ceiling Shower 300MM X 300MM Showers",
+   "isActive": true
+  },
+  {
+   "sku": "F160169",
+   "name": "Ceiling Shower 375MM X 250MM Showers",
+   "isActive": true
+  },
+  {
+   "sku": "DRAHETCHAQSYHH",
+   "name": "Channel 18 inch",
+   "isActive": true
+  },
+  {
+   "sku": "CHAHETCHAEIZZ7",
+   "name": "Channel 20 inch",
+   "isActive": true
+  },
+  {
+   "sku": "F850096",
+   "name": "Concealed Stop Cock Heavy Duty 15MM",
+   "isActive": true
+  },
+  {
+   "sku": "F850097",
+   "name": "Concealed Stop Cock Heavy Duty 20MM",
+   "isActive": true
+  },
+  {
+   "sku": "F850091PGD",
+   "name": "Diverter Hi-flow Body With Pvd Sleeve Addons & Accessories Gold",
+   "isActive": true
+  },
+  {
+   "sku": "F850091RGD",
+   "name": "Diverter Hi-flow Body With Pvd Sleeve Addons & Accessories Rose Gold",
+   "isActive": true
+  },
+  {
+   "sku": "K-5373IN-0",
+   "name": "Forefront 575 mm x 410 mm rectangular vessel basin without faucet hole in white",
+   "isActive": true
+  },
+  {
+   "sku": "K-75375IN-0",
+   "name": "Forefront 890 mm x 397 mm rectangular vessel basin without faucet hole in white",
+   "isActive": true
+  },
+  {
+   "sku": "F160150PGD",
+   "name": "Hand Shower Round Body & Hook Shower Gold",
+   "isActive": true
+  },
+  {
+   "sku": "F160150RGD",
+   "name": "Hand Shower Round Body & Hook Shower Rose Gold",
+   "isActive": true
+  },
+  {
+   "sku": "F160181PGD",
+   "name": "Health Faucet With 1.25 Mtr. Hose Pipe & Hook Addons & Accessories Gold",
+   "isActive": true
+  },
+  {
+   "sku": "F160181RGD",
+   "name": "Health Faucet With 1.25 Mtr. Hose Pipe & Hook Addons & Accessories Rose Gold",
+   "isActive": true
+  },
+  {
+   "sku": "HINHETHIN8XCAW",
+   "name": "Hettich Onsys 4447i Hinge 0 crank",
+   "isActive": true
+  },
+  {
+   "sku": "HINHETHIN9SWR3",
+   "name": "Hettich Onsys 4447i Hinge 8 crank",
+   "isActive": true
+  },
+  {
+   "sku": "F160160PGD",
+   "name": "OH Shower - Round Shower Gold",
+   "isActive": true
+  },
+  {
+   "sku": "F160162RGD",
+   "name": "OH Shower - Round Shower Rose Gold",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPPIP41TBM",
+   "name": "Pipe 1ft PVC",
+   "isActive": true
+  },
+  {
+   "sku": "PIPSUPPIP4FNP6",
+   "name": "Pipe 10ft PVC",
+   "isActive": true
+  },
+  {
+   "sku": "K-73037IN-CL-CP",
+   "name": "Rain Duet Edge Round 203mm single function Katalyst rainhead in polished chrome",
+   "isActive": true
+  },
+  {
+   "sku": "K-73039IN-CL-CP",
+   "name": "Rain Duet Edge Round 254mm single function Katalyst rainhead in polished chrome",
+   "isActive": true
+  },
+  {
+   "sku": "K-73038IN-CL-CP",
+   "name": "Rain Duet Edge Square 203mm single function Katalyst rainhead in polished chrome",
+   "isActive": true
+  },
+  {
+   "sku": "K-73040IN-CL-CP",
+   "name": "Rain Duet Edge Square 254mm single function Katalyst rainhead in polished chrome",
+   "isActive": true
+  },
+  {
+   "sku": "K-26855IN-AF",
+   "name": "RainMax Square 254mm single function dual core rainhead in french gold",
+   "isActive": true
+  },
+  {
+   "sku": "K-26856IN-AF",
+   "name": "RainMax Square 305mm single function dual core rainhead in french gold",
+   "isActive": true
+  },
+  {
+   "sku": "F850094",
+   "name": "Regular Body OF Concealed Stop Cock Suitable For 15MM Pipe Line With Protection Cap",
+   "isActive": true
+  },
+  {
+   "sku": "F850095",
+   "name": "Regular Body OF Concealed Stop Cock Suitable For 20MM Pipe Line With Protection Cap",
+   "isActive": true
+  },
+  {
+   "sku": "F160165PGD",
+   "name": "Shower Arm Round Shower Gold",
+   "isActive": true
+  },
+  {
+   "sku": "F160163RGD",
+   "name": "Shower Arm Round Shower Rose Gold",
+   "isActive": true
+  },
+  {
+   "sku": "F860088PGD",
+   "name": "Shower DRAIN-450MM Linear Pattern Drains Gold",
+   "isActive": true
+  },
+  {
+   "sku": "F860086RGD",
+   "name": "Shower DRAIN-450MM Linear Pattern Drains Rose Gold",
+   "isActive": true
+  },
+  {
+   "sku": "F860090PGD",
+   "name": "Shower Drain- 150 X 150MM Square Drains Gold",
+   "isActive": true
+  },
+  {
+   "sku": "F860090RGD",
+   "name": "Shower Drain- 150 X 150MM Square Drains Rose Gold",
+   "isActive": true
+  },
+  {
+   "sku": "K-28922IN-S-7",
+   "name": "Spacity Rimless wall hung toilet with Quiet-Close slim seat cover in black",
+   "isActive": true
+  },
+  {
+   "sku": "K-28922IN-S-0",
+   "name": "Spacity Rimless wall hung toilet with Quiet-Close slim seat cover in white",
+   "isActive": true
+  },
+  {
+   "sku": "K-20217IN-S-7",
+   "name": "Trace True rimless wall hung toilet with Quiet-Close UF slim seat cover in black",
+   "isActive": true
+  },
+  {
+   "sku": "K-20217IN-S-0",
+   "name": "Trace True rimless wall hung toilet with Quiet-Close UF slim seat cover in white",
+   "isActive": true
+  },
+  {
+   "sku": "K-20704-0",
+   "name": "Veil 536 mm x 357 mm vessel basin without faucet hole in white",
+   "isActive": true
+  },
+  {
+   "sku": "K-20705-0",
+   "name": "Veil 979 mm x 406 mm vessel basin without faucet hole in white",
+   "isActive": true
+  },
+  {
+   "sku": "F850002PGD",
+   "name": "Waste-coupling Full-thread 32 MM Addons & Accessories Gold",
+   "isActive": true
+  },
+  {
+   "sku": "F850002RGD",
+   "name": "Waste-coupling Full-thread 32 MM Addons & Accessories Rose Gold",
+   "isActive": true
+  }
+ ],
+ "variants": [
+  {
+   "id": "cmxj5plsk00tyidinu24hohdy",
+   "sku": "F850100-STD",
+   "productId": "cmxj5plnr00twidinik475pfj",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxj5pk4k00tiidinw0w23yiw",
+   "sku": "F850101-STD",
+   "productId": "cmxj5pjzr00tgidinnu0fldbf",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxj5pkjr00tmidinm3hrz7oe",
+   "sku": "F850102-STD",
+   "productId": "cmxj5pkeo00tkidinpxo26lzg",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxj5pkyj00tqidinms02cnu8",
+   "sku": "F850103-STD",
+   "productId": "cmxj5pktk00toidin7i1t5qwb",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxj5pld800tuidinsvs61eco",
+   "sku": "F850104-STD",
+   "productId": "cmxj5pl8900tsidina0dw8fsk",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxj5p9k200qqidin305lc9re",
+   "sku": "F160124-STD",
+   "productId": "cmxj5p9f100qoidin1u2es1ue",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxj5p9za00quidingkimavk4",
+   "sku": "F160125-STD",
+   "productId": "cmxj5p9u400qsidin9o8qfv34",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxj5p94w00qmidina0f2amm3",
+   "sku": "F160123-STD",
+   "productId": "cmxj5p8zn00qkidinwlevyryo",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxc7gz2e002ridh5igz6f13w",
+   "sku": "K-30306IN-7-STD",
+   "productId": "cmxc7gyy8002pidh586kiu8h3",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxc7gzf7002vidh5a9wzs624",
+   "sku": "K-30306IN-0-STD",
+   "productId": "cmxc7gzb0002tidh5zm4g1s6w",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxc7gxyr002fidh5xmgolm0y",
+   "sku": "K-32409IN-7-STD",
+   "productId": "cmxc7gxub002didh5azx3wk96",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxc7gybu002jidh5ifasnyw1",
+   "sku": "K-32409IN-0-STD",
+   "productId": "cmxc7gy7k002hidh5z52eacik",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxj5nwvw00dyidin2bdmn7s8",
+   "sku": "F850004PGD-STD",
+   "productId": "cmxj5nwqv00dwidin5sz8ce36",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxj5nfgi009eidingyquao2y",
+   "sku": "F850004RGD-STD",
+   "productId": "cmxj5nfbf009cidin0nk29a31",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxj5p7un00qaidinyy5n932r",
+   "sku": "F160168-STD",
+   "productId": "cmxj5p7pj00q8idinmihg9oab",
+   "label": "4Mist+Rain",
+   "isDefault": true
+  },
+  {
+   "id": "cmxj5p8a800qeidin15cxscqh",
+   "sku": "F160169-STD",
+   "productId": "cmxj5p85500qcidin5ugf9d0s",
+   "label": "2Mist+Rain",
+   "isDefault": true
+  },
+  {
+   "id": "cmty2n11500u6idme2u0gah9e",
+   "sku": "DRAHETCHAQSYHH-STD",
+   "productId": "cmty2n0x100u4idmente7kp36",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxar5i3h0021idbpohgk4ug3",
+   "sku": "CHAHETCHAEIZZ7-STD",
+   "productId": "cmxar5hyq001zidbpnhe2ms1w",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxj5ph7100sqidin2inf96ox",
+   "sku": "F850096-STD",
+   "productId": "cmxj5ph2300soidin6ewbdtc4",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxj5phm800suidingqv6mme8",
+   "sku": "F850097-STD",
+   "productId": "cmxj5phh600ssidiny7fr04a1",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxj5nwgw00duidins4u8xdec",
+   "sku": "F850091PGD-STD",
+   "productId": "cmxj5nwbw00dsidinytpuarxh",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxj5nf1c009aidinunqw0f59",
+   "sku": "F850091RGD-STD",
+   "productId": "cmxj5new90098idinbnajcqb3",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxc7ha840067idh56masuend",
+   "sku": "K-5373IN-0-STD",
+   "productId": "cmxc7ha3u0065idh5czu3vxkr",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxc7h8fv005nidh5ji672gt3",
+   "sku": "K-75375IN-0-STD",
+   "productId": "cmxc7h8bk005lidh5z2fm1u6w",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxj5nusa00deidinh1wugo4i",
+   "sku": "F160150PGD-STD",
+   "productId": "cmxj5numx00dcidintke9kaqk",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxj5ndaz008uidin4rql3uh1",
+   "sku": "F160150RGD-STD",
+   "productId": "cmxj5nd5s008sidin9kmbram4",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxj5nw1z00dqidinhdvbice5",
+   "sku": "F160181PGD-STD",
+   "productId": "cmxj5nvww00doidin22h1nqv5",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxj5nem80096idinqlfm1u5m",
+   "sku": "F160181RGD-STD",
+   "productId": "cmxj5neh30094idinzcvjxl0w",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmty2n1q400ueidmevvcf5n4a",
+   "sku": "HINHETHIN8XCAW-STD",
+   "productId": "cmty2n1m300ucidmebwiqjl31",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxar5ivj0027idbpwqagwt4t",
+   "sku": "HINHETHIN9SWR3-STD",
+   "productId": "cmxar5iqd0025idbp08pljin5",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxj5nucw00daidin91d251xi",
+   "sku": "F160160PGD-STD",
+   "productId": "cmxj5nu7t00d8idinvrydz5y2",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxj5ncvq008qidinvjsyav1h",
+   "sku": "F160162RGD-STD",
+   "productId": "cmxj5ncqr008oidinwpnjlxmr",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmty2l48w00bxidmer7fytcqq",
+   "sku": "PIPSUPPIP41TBM-STD",
+   "productId": "cmty2l44c00bvidmexj5203kz",
+   "label": "5/4 inch",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamnbhn00aoid40q7th617z",
+   "sku": "PIPSUPPIPZGWDB-STD",
+   "productId": "cmty2l44c00bvidmexj5203kz",
+   "label": "1 inch",
+   "isDefault": false
+  },
+  {
+   "id": "cmxamnd7u00b6id4096g23wht",
+   "sku": "PIPSUPPIPE07QQ-STD",
+   "productId": "cmty2l44c00bvidmexj5203kz",
+   "label": "1.5 inch",
+   "isDefault": false
+  },
+  {
+   "id": "cmxamnc6s00auid40r5pldrxy",
+   "sku": "PIPSUPPIP6Y2LJ-STD",
+   "productId": "cmty2l44c00bvidmexj5203kz",
+   "label": "2 inch",
+   "isDefault": false
+  },
+  {
+   "id": "cmxamncj700ayid40qei1qzod",
+   "sku": "PIPSUPPIPNYPQ4-STD",
+   "productId": "cmty2l44c00bvidmexj5203kz",
+   "label": "2.5 inch",
+   "isDefault": false
+  },
+  {
+   "id": "cmxamncvl00b2id40lv0erly8",
+   "sku": "PIPSUPPIPQNFHZ-STD",
+   "productId": "cmty2l44c00bvidmexj5203kz",
+   "label": "3 inch",
+   "isDefault": false
+  },
+  {
+   "id": "cmxamndka00baid40zxawzp3b",
+   "sku": "PIPSUPPIPVQQ07-STD",
+   "productId": "cmty2l44c00bvidmexj5203kz",
+   "label": "4 inch",
+   "isDefault": false
+  },
+  {
+   "id": "cmxamndwt00beid40604pukzc",
+   "sku": "PIPSUPPIPOHM79-STD",
+   "productId": "cmty2l44c00bvidmexj5203kz",
+   "label": "6 inch",
+   "isDefault": false
+  },
+  {
+   "id": "cmxamnagf00acid40svb1bbe7",
+   "sku": "PIPSUPPIP4FNP6-STD",
+   "productId": "cmxamnac900aaid40y0x5zjet",
+   "label": "3 inch",
+   "isDefault": true
+  },
+  {
+   "id": "cmxamn9q200a4id40qsi2yx3h",
+   "sku": "PIPSUPPIPRP5O3-STD",
+   "productId": "cmxamnac900aaid40y0x5zjet",
+   "label": "1.5 inch",
+   "isDefault": false
+  },
+  {
+   "id": "cmxamna3l00a8id40sfxr7k9r",
+   "sku": "PIPSUPPIPP2GYO-STD",
+   "productId": "cmxamnac900aaid40y0x5zjet",
+   "label": "2.5 inch",
+   "isDefault": false
+  },
+  {
+   "id": "cmxamnast00agid40thskdh2p",
+   "sku": "PIPSUPPIPC6LU2-STD",
+   "productId": "cmxamnac900aaid40y0x5zjet",
+   "label": "4 inch",
+   "isDefault": false
+  },
+  {
+   "id": "cmxamnb5700akid40zgrhl3yt",
+   "sku": "PIPSUPPIP8I9FO-STD",
+   "productId": "cmxamnac900aaid40y0x5zjet",
+   "label": "6 inch",
+   "isDefault": false
+  },
+  {
+   "id": "cmxc7i0iu00ebidh5yqfb1x00",
+   "sku": "K-73037IN-CL-CP-STD",
+   "productId": "cmxc7i0em00e9idh5d0ygm51w",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxc7hyw700dvidh5th0g1zyw",
+   "sku": "K-73039IN-CL-CP-STD",
+   "productId": "cmxc7hyrz00dtidh5g2iym2zj",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxc7i04u00e7idh5rfljrp80",
+   "sku": "K-73038IN-CL-CP-STD",
+   "productId": "cmxc7hzwu00e5idh5pzcq99ym",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxc7hyjf00dridh5xhl1ezcj",
+   "sku": "K-73040IN-CL-CP-STD",
+   "productId": "cmxc7hyf300dpidh55lr2xc3u",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxc7j11z00plidh51qm5z0f1",
+   "sku": "K-26855IN-AF-STD",
+   "productId": "cmxc7j0xr00pjidh5yrmc03ei",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxc7j0ob00phidh5addverr3",
+   "sku": "K-26856IN-AF-STD",
+   "productId": "cmxc7j0jy00pfidh5eqp7tc2w",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxj5pgcm00siidin56aslo2y",
+   "sku": "F850094-STD",
+   "productId": "cmxj5pg7o00sgidine3dw8feq",
+   "label": "W/o Exposed Parts",
+   "isDefault": true
+  },
+  {
+   "id": "cmxj5pgrn00smidinyfj3u55t",
+   "sku": "F850095-STD",
+   "productId": "cmxj5pgmt00skidinuxh2mkwg",
+   "label": "W/o Exposed Parts",
+   "isDefault": true
+  },
+  {
+   "id": "cmxj5nvmo00dmidinweok1eho",
+   "sku": "F160165PGD-STD",
+   "productId": "cmxj5nvho00dkidindcw1ka73",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxj5ne6t0092idint4ica4hu",
+   "sku": "F160163RGD-STD",
+   "productId": "cmxj5ne1p0090idinh70oxbf5",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxj5nyke00eeidinj2b915jv",
+   "sku": "F860088PGD-STD",
+   "productId": "cmxj5nyf600ecidingz3aj3el",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxj5niz200aaidinwlm203bm",
+   "sku": "F860086RGD-STD",
+   "productId": "cmxj5niu300a8idinxr08tcic",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxj5ny5700eaidinroj7j7pk",
+   "sku": "F860090PGD-STD",
+   "productId": "cmxj5ny0300e8idinv9smudp8",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxj5nik700a6idincvjroh3e",
+   "sku": "F860090RGD-STD",
+   "productId": "cmxj5niew00a4idindeg516uy",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxc7gwiz001zidh5iipjkzz6",
+   "sku": "K-28922IN-S-7-STD",
+   "productId": "cmxc7gwep001xidh5wtz4m3nq",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxc7gwvz0023idh5x2amtz5g",
+   "sku": "K-28922IN-S-0-STD",
+   "productId": "cmxc7gwrp0021idh5bl28cpxp",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxc7gvsn001ridh5izzuuq2u",
+   "sku": "K-20217IN-S-7-STD",
+   "productId": "cmxc7gvo2001pidh505vk4utu",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxc7gw5z001vidh5gxzi70ns",
+   "sku": "K-20217IN-S-0-STD",
+   "productId": "cmxc7gw1q001tidh5c34n5pfy",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxc7h826005jidh5uy5l7a6l",
+   "sku": "K-20704-0-STD",
+   "productId": "cmxc7h7xz005hidh5jouwnzt8",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxc7h7ck005bidh58o7oz2et",
+   "sku": "K-20705-0-STD",
+   "productId": "cmxc7h78c0059idh5jkcu82fr",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxj5nxb100e2idinwiq16iu3",
+   "sku": "F850002PGD-STD",
+   "productId": "cmxj5nx5u00e0idin1guk21c0",
+   "label": "Standard",
+   "isDefault": true
+  },
+  {
+   "id": "cmxj5nfvj009iidinuq6cdbpg",
+   "sku": "F850002RGD-STD",
+   "productId": "cmxj5nfqg009gidin5cxy2x86",
+   "label": "Standard",
+   "isDefault": true
+  }
+ ]
+}
